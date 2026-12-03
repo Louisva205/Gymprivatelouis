@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0D0F12">
+  <title>Octágono Fit — v1.0</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0D0F12;
+      --card: #171A21;
+      --card-elev: #1F242D;
+      --border: #282E3A;
+      --accent: #E63946;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+      --silver: #CBD5E1;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overscroll-behavior-y: none;
+    }
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg);
+      position: relative;
+      padding-bottom: 132px;
+    }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; }
+    .card-elev { background: var(--card-elev); border: 1px solid var(--border); border-radius: 14px; }
+    .btn-accent { background: var(--accent); color: #FFFFFF; font-weight: 600; border-radius: 12px; transition: transform 0.1s ease, opacity 0.15s ease; }
+    .btn-accent:active { transform: scale(0.98); opacity: 0.9; }
+    .btn-ghost { background: var(--card-elev); color: var(--text); border: 1px solid var(--border); font-weight: 500; border-radius: 12px; }
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 480px;
+      background: rgba(23, 26, 33, 0.96); backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      padding-bottom: env(safe-area-inset-bottom, 6px);
+      z-index: 40;
+    }
+    .floating-pill {
+      position: fixed; bottom: 74px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 28px); max-width: 452px;
+      background: #1B2029; border: 1.5px solid var(--accent);
+      border-radius: 999px; box-shadow: 0 10px 28px rgba(0,0,0,0.55); z-index: 45;
+    }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.72); backdrop-filter: blur(4px);
+      z-index: 60; display: flex; align-items: flex-end; justify-content: center;
+    }
+    .modal-sheet {
+      width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto;
+      background: var(--card); border-top: 1px solid var(--border);
+      border-radius: 22px 22px 0 0; padding: 18px 16px 28px;
+    }
+    .muscle-zone { cursor: pointer; transition: opacity 0.15s ease, stroke-width 0.15s ease; }
+    .muscle-zone:hover { opacity: 0.85; }
+    .muscle-zone.is-selected { stroke: #FFFFFF !important; stroke-width: 2 !important; }
+    input[type="number"], input[type="text"], input[type="email"], input[type="password"], select, textarea {
+      background: #0F1217; border: 1px solid var(--border); color: var(--text);
+      border-radius: 10px; padding: 8px 10px; font-size: 14px; outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .toast {
+      position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+      background: #1F242D; color: #F1F5F9; border: 1px solid #333B4A;
+      padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 500;
+      z-index: 90; box-shadow: 0 8px 24px rgba(0,0,0,0.45); max-width: 92vw; text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div id="toast-root"></div>
+
+  <div class="app-shell">
+    <header class="sticky top-0 z-30 bg-[#0D0F12]/95 backdrop-blur border-b border-[#282E3A] px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-xl bg-[#E63946] flex items-center justify-center shrink-0">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"></polygon>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm font-bold tracking-tight truncate">OCTÁGONO FIT</h1>
+          <p id="header-user-sub" class="text-[11px] text-[#94A3B8] truncate">Modo local · v1.0</p>
+        </div>
+      </div>
+      <button id="btn-header-profile" type="button" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[#171A21] border border-[#282E3A] text-xs font-medium text-[#CBD5E1] shrink-0">
+        <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#E63946]"></i>
+        <span id="header-profile-name" class="max-w-[115px] truncate">Gym Completo</span>
+      </button>
+    </header>
+
+    <main id="main-view" class="px-4 pt-4 space-y-4"></main>
+
+    <div id="floating-pill" class="floating-pill hidden px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#E63946] animate-pulse shrink-0"></span>
+        <div class="min-w-0">
+          <div id="pill-title" class="text-xs font-semibold truncate">Sesión en curso</div>
+          <div id="pill-timer" class="text-[11px] text-[#CBD5E1] font-mono">00:00</div>
+        </div>
+      </div>
+      <span class="px-2.5 py-1 rounded-full bg-[#E63946] text-white text-[11px] font-semibold shrink-0">Volver</span>
+    </div>
+
+    <nav class="bottom-nav">
+      <div class="grid grid-cols-5 px-1 pt-1.5 pb-1">
+        <button type="button" data-tab="hoy" class="nav-btn flex flex-col items-center gap-0.5 py-1 rounded-xl text-[#94A3B8]">
+          <i data-lucide="flame" class="w-5 h-5"></i><span class="text-[10px] font-medium">Hoy</span>
+        </button>
+        <button type="button" data-tab="entrenar" class="nav-btn flex flex-col items-center gap-0.5 py-1 rounded-xl text-[#94A3B8]">
+          <i data-lucide="dumbbell" class="w-5 h-5"></i><span class="text-[10px] font-medium">Entrenar</span>
+        </button>
+        <button type="button" data-tab="nutricion" class="nav-btn flex flex-col items-center gap-0.5 py-1 rounded-xl text-[#94A3B8]">
+          <i data-lucide="utensils" class="w-5 h-5"></i><span class="text-[10px] font-medium">Nutrición</span>
+        </button>
+        <button type="button" data-tab="progreso" class="nav-btn flex flex-col items-center gap-0.5 py-1 rounded-xl text-[#94A3B8]">
+          <i data-lucide="activity" class="w-5 h-5"></i><span class="text-[10px] font-medium">Progreso</span>
+        </button>
+        <button type="button" data-tab="mas" class="nav-btn flex flex-col items-center gap-0.5 py-1 rounded-xl text-[#94A3B8]">
+          <i data-lucide="sliders" class="w-5 h-5"></i><span class="text-[10px] font-medium">Más</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <div id="modal-root"></div>
+
+  <script>
+    // =========================================================================
+    // 0. CONFIGURACIÓN OPCIONAL PARA PUBLICACIÓN MULTIUSUARIO (GITHUB PAGES)
+    // Si subes este archivo como index.html a GitHub Pages para compartirlo con
+    // cercanos, pega aquí tu Project URL y Anon Key (es segura por RLS) y así
+    // tus amigos solo verán la pantalla de Iniciar Sesión / Crear Cuenta.
+    // =========================================================================
+    const PRESET_SUPABASE_URL = '';
+    const PRESET_SUPABASE_ANON_KEY = '';
+
+    // =========================================================================
+    // 1. CONSTANTES DE DOMINIO
+    // =========================================================================
+    const MUSCLES = [
+      { id: 'cuello', label: 'Cuello' },
+      { id: 'pectoral', label: 'Pectoral' },
+      { id: 'dorsales', label: 'Dorsales' },
+      { id: 'espalda_alta', label: 'Espalda alta / Trapecio' },
+      { id: 'lumbares', label: 'Lumbares' },
+      { id: 'hombro_ant', label: 'Hombro anterior' },
+      { id: 'hombro_lat', label: 'Hombro lateral' },
+      { id: 'hombro_post', label: 'Hombro posterior' },
+      { id: 'biceps', label: 'Bíceps' },
+      { id: 'triceps', label: 'Tríceps' },
+      { id: 'antebrazo', label: 'Antebrazo / Agarre' },
+      { id: 'abdomen', label: 'Abdomen' },
+      { id: 'oblicuos', label: 'Oblicuos' },
+      { id: 'cuadriceps', label: 'Cuádriceps' },
+      { id: 'isquiotibiales', label: 'Isquiotibiales' },
+      { id: 'gluteos', label: 'Glúteos' },
+      { id: 'pantorrillas', label: 'Pantorrillas' },
+      { id: 'tibial_anterior', label: 'Tibial anterior' }
+    ];
+    const MUSCLE_MAP = Object.fromEntries(MUSCLES.map(m => [m.id, m]));
+
+    const EQUIPMENT_LIST = [
+      { id: 'barra', label: 'Barra olímpica' },
+      { id: 'banca_plana', label: 'Banca plana' },
+      { id: 'banca_inclinada', label: 'Banca inclinada' },
+      { id: 'rack', label: 'Rack / Jaula' },
+      { id: 'mancuernas', label: 'Mancuernas' },
+      { id: 'polea_alta', label: 'Polea alta' },
+      { id: 'polea_baja', label: 'Polea baja / Cruce' },
+      { id: 'maquina_discos_unilateral', label: 'Máq. discos unilateral (espalda)' },
+      { id: 'maquina_pecho_convergente', label: 'Máq. discos convergente (pecho)' },
+      { id: 'prensa_45', label: 'Prensa 45°' },
+      { id: 'hack_squat', label: 'Hack Squat / Pendular' },
+      { id: 'maquina_pierna', label: 'Máq. Extensión / Curl femoral' },
+      { id: 'barra_dominadas', label: 'Barra de dominadas' },
+      { id: 'paralelas', label: 'Paralelas / Fondos' },
+      { id: 'kettlebell', label: 'Kettlebell (pesa rusa)' },
+      { id: 'saco_box', label: 'Saco de box / MMA' },
+      { id: 'arnes_cuello', label: 'Arnés / Disco de cuello' },
+      { id: 'peso_corporal', label: 'Peso corporal' }
+    ];
+    const DAYS_ES = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+    const MEAL_BLOCKS = ['Desayuno', 'Almuerzo', 'Cena', 'Pre/Post'];
+
+    // =========================================================================
+    // 2. CATÁLOGOS BASE (ENTRENAMIENTO + ALIMENTOS Y PLATOS TÍPICOS PERÚ)
+    // =========================================================================
+    const DEFAULT_PROFILES = [
+      { id: 'gym_completo', nombre: 'Gym Completo (Discos + Poleas)', equipos: EQUIPMENT_LIST.map(e => e.id), es_activo: true },
+      { id: 'gym_clasico', nombre: 'Gym Clásico (Poleas + Libres)', equipos: ['barra','banca_plana','banca_inclinada','rack','mancuernas','polea_alta','polea_baja','prensa_45','maquina_pierna','barra_dominadas','paralelas','kettlebell','peso_corporal'], es_activo: false },
+      { id: 'casa_mma', nombre: 'Casa (Mancuernas + KB + Saco)', equipos: ['mancuernas','kettlebell','saco_box','barra_dominadas','peso_corporal'], es_activo: false }
+    ];
+
+    const DEFAULT_EXERCISES = [
+      { id:'press_banca_barra', nombre:'Press de banca con barra', tipo:'fuerza', modo_registro:'peso_reps', patron:'empuje_horizontal', equipo_requerido:['barra','banca_plana','rack'], musculos_pct:{pectoral:55,triceps:25,hombro_ant:20}, descanso_default_seg:150, sustitutos_ids:['press_banca_mancuernas','press_maquina_convergente','flexiones_lastradas'] },
+      { id:'press_banca_mancuernas', nombre:'Press de banca con mancuernas', tipo:'fuerza', modo_registro:'peso_reps', patron:'empuje_horizontal', equipo_requerido:['mancuernas','banca_plana'], musculos_pct:{pectoral:65,triceps:20,hombro_ant:15}, descanso_default_seg:120, sustitutos_ids:['press_banca_barra','press_maquina_convergente','flexiones_lastradas'] },
+      { id:'press_maquina_convergente', nombre:'Press pecho máq. discos unilateral', tipo:'fuerza', modo_registro:'peso_reps', patron:'empuje_horizontal', equipo_requerido:['maquina_pecho_convergente'], musculos_pct:{pectoral:65,triceps:20,hombro_ant:15}, descanso_default_seg:120, sustitutos_ids:['press_banca_mancuernas','press_banca_barra'] },
+      { id:'press_inclinado_mancuernas', nombre:'Press inclinado con mancuernas', tipo:'fuerza', modo_registro:'peso_reps', patron:'empuje_inclinado', equipo_requerido:['mancuernas','banca_inclinada'], musculos_pct:{pectoral:55,hombro_ant:25,triceps:20}, descanso_default_seg:120, sustitutos_ids:['press_inclinado_barra','press_maquina_convergente'] },
+      { id:'press_inclinado_barra', nombre:'Press inclinado con barra', tipo:'fuerza', modo_registro:'peso_reps', patron:'empuje_inclinado', equipo_requerido:['barra','banca_inclinada','rack'], musculos_pct:{pectoral:50,hombro_ant:25,triceps:25}, descanso_default_seg:135, sustitutos_ids:['press_inclinado_mancuernas','press_maquina_convergente'] },
+      { id:'cruces_polea', nombre:'Cruces en polea (Chest Fly)', tipo:'fuerza', modo_registro:'peso_reps', patron:'aislamiento_pecho', equipo_requerido:['polea_baja'], musculos_pct:{pectoral:85,hombro_ant:15}, descanso_default_seg:75, sustitutos_ids:['aperturas_mancuernas'] },
+      { id:'aperturas_mancuernas', nombre:'Aperturas con mancuernas', tipo:'fuerza', modo_registro:'peso_reps', patron:'aislamiento_pecho', equipo_requerido:['mancuernas','banca_plana'], musculos_pct:{pectoral:85,hombro_ant:15}, descanso_default_seg:75, sustitutos_ids:['cruces_polea'] },
+      { id:'fondos_paralelas', nombre:'Fondos en paralelas', tipo:'fuerza', modo_registro:'corporal_reps', patron:'empuje_horizontal', equipo_requerido:['paralelas'], musculos_pct:{pectoral:45,triceps:35,hombro_ant:20}, descanso_default_seg:120, sustitutos_ids:['press_banca_mancuernas','flexiones_lastradas'] },
+      { id:'flexiones_lastradas', nombre:'Flexiones explosivas / lastradas', tipo:'funcional', modo_registro:'corporal_reps', patron:'empuje_horizontal', equipo_requerido:['peso_corporal'], musculos_pct:{pectoral:55,triceps:25,hombro_ant:10,abdomen:10}, descanso_default_seg:75, sustitutos_ids:['press_banca_mancuernas','fondos_paralelas'] },
+      { id:'jalon_discos_unilateral', nombre:'Jalón máquina discos iso-lateral', tipo:'fuerza', modo_registro:'peso_reps', patron:'traccion_vertical', equipo_requerido:['maquina_discos_unilateral'], musculos_pct:{dorsales:60,espalda_alta:15,biceps:15,antebrazo:10}, descanso_default_seg:120, sustitutos_ids:['jalon_polea_neutro','jalon_polea_ancho','dominadas'] },
+      { id:'jalon_polea_ancho', nombre:'Jalón en polea alta agarre ancho', tipo:'fuerza', modo_registro:'peso_reps', patron:'traccion_vertical', equipo_requerido:['polea_alta'], musculos_pct:{dorsales:55,espalda_alta:20,biceps:15,antebrazo:10}, descanso_default_seg:105, sustitutos_ids:['jalon_discos_unilateral','jalon_polea_neutro','dominadas'] },
+      { id:'jalon_polea_neutro', nombre:'Jalón en polea alta agarre neutro', tipo:'fuerza', modo_registro:'peso_reps', patron:'traccion_vertical', equipo_requerido:['polea_alta'], musculos_pct:{dorsales:60,biceps:20,espalda_alta:10,antebrazo:10}, descanso_default_seg:105, sustitutos_ids:['jalon_discos_unilateral','dominadas'] },
+      { id:'dominadas', nombre:'Dominadas pronas / lastradas', tipo:'fuerza', modo_registro:'corporal_reps', patron:'traccion_vertical', equipo_requerido:['barra_dominadas'], musculos_pct:{dorsales:55,biceps:20,espalda_alta:15,antebrazo:10}, descanso_default_seg:150, sustitutos_ids:['jalon_discos_unilateral','jalon_polea_neutro'] },
+      { id:'remo_discos_unilateral', nombre:'Remo en máquina discos unilateral', tipo:'fuerza', modo_registro:'peso_reps', patron:'traccion_horizontal_alta', equipo_requerido:['maquina_discos_unilateral'], musculos_pct:{espalda_alta:55,dorsales:20,hombro_post:15,biceps:10}, descanso_default_seg:120, sustitutos_ids:['remo_barra','remo_polea_baja','remo_mancuerna'] },
+      { id:'remo_barra', nombre:'Remo con barra', tipo:'fuerza', modo_registro:'peso_reps', patron:'traccion_horizontal_alta', equipo_requerido:['barra'], musculos_pct:{espalda_alta:45,dorsales:25,lumbares:15,biceps:10,antebrazo:5}, descanso_default_seg:135, sustitutos_ids:['remo_discos_unilateral','remo_mancuerna','remo_polea_baja'] },
+      { id:'remo_polea_baja', nombre:'Remo sentado en polea baja', tipo:'fuerza', modo_registro:'peso_reps', patron:'traccion_horizontal_dorsal', equipo_requerido:['polea_baja'], musculos_pct:{dorsales:50,espalda_alta:25,biceps:15,antebrazo:10}, descanso_default_seg:105, sustitutos_ids:['remo_discos_unilateral','remo_mancuerna'] },
+      { id:'remo_mancuerna', nombre:'Remo unilateral con mancuerna', tipo:'fuerza', modo_registro:'peso_reps', patron:'traccion_horizontal_dorsal', equipo_requerido:['mancuernas'], musculos_pct:{dorsales:55,espalda_alta:20,biceps:15,antebrazo:10}, descanso_default_seg:90, sustitutos_ids:['remo_polea_baja','remo_discos_unilateral'] },
+      { id:'face_pull', nombre:'Face Pull en polea (espalda alta)', tipo:'fuerza', modo_registro:'peso_reps', patron:'hombro_posterior', equipo_requerido:['polea_alta'], musculos_pct:{hombro_post:50,espalda_alta:40,biceps:10}, descanso_default_seg:75, sustitutos_ids:['pajaros_mancuernas'] },
+      { id:'peso_muerto_conv', nombre:'Peso muerto convencional', tipo:'fuerza', modo_registro:'peso_reps', patron:'bisagra_cadera', equipo_requerido:['barra'], musculos_pct:{lumbares:25,gluteos:25,isquiotibiales:25,espalda_alta:15,antebrazo:10}, descanso_default_seg:180, sustitutos_ids:['peso_muerto_rumano','kb_swing'] },
+      { id:'press_militar_barra', nombre:'Press militar con barra de pie', tipo:'fuerza', modo_registro:'peso_reps', patron:'empuje_vertical', equipo_requerido:['barra','rack'], musculos_pct:{hombro_ant:50,hombro_lat:20,triceps:20,abdomen:10}, descanso_default_seg:150, sustitutos_ids:['press_hombro_mancuernas','kb_clean_press'] },
+      { id:'press_hombro_mancuernas', nombre:'Press de hombro con mancuernas', tipo:'fuerza', modo_registro:'peso_reps', patron:'empuje_vertical', equipo_requerido:['mancuernas'], musculos_pct:{hombro_ant:55,hombro_lat:25,triceps:20}, descanso_default_seg:120, sustitutos_ids:['press_militar_barra','kb_clean_press'] },
+      { id:'elevaciones_lat_mancuerna', nombre:'Elevaciones laterales mancuernas', tipo:'fuerza', modo_registro:'peso_reps', patron:'hombro_lateral', equipo_requerido:['mancuernas'], musculos_pct:{hombro_lat:85,espalda_alta:15}, descanso_default_seg:75, sustitutos_ids:['elevaciones_lat_polea'] },
+      { id:'elevaciones_lat_polea', nombre:'Elevaciones laterales polea baja', tipo:'fuerza', modo_registro:'peso_reps', patron:'hombro_lateral', equipo_requerido:['polea_baja'], musculos_pct:{hombro_lat:90,espalda_alta:10}, descanso_default_seg:75, sustitutos_ids:['elevaciones_lat_mancuerna'] },
+      { id:'pajaros_mancuernas', nombre:'Pájaros con mancuernas (post.)', tipo:'fuerza', modo_registro:'peso_reps', patron:'hombro_posterior', equipo_requerido:['mancuernas'], musculos_pct:{hombro_post:70,espalda_alta:30}, descanso_default_seg:75, sustitutos_ids:['face_pull'] },
+      { id:'curl_barra', nombre:'Curl de bíceps con barra', tipo:'fuerza', modo_registro:'peso_reps', patron:'flexion_codo', equipo_requerido:['barra'], musculos_pct:{biceps:80,antebrazo:20}, descanso_default_seg:90, sustitutos_ids:['curl_mancuernas','curl_martillo'] },
+      { id:'curl_mancuernas', nombre:'Curl alterno con mancuernas', tipo:'fuerza', modo_registro:'peso_reps', patron:'flexion_codo', equipo_requerido:['mancuernas'], musculos_pct:{biceps:80,antebrazo:20}, descanso_default_seg:75, sustitutos_ids:['curl_barra','curl_martillo'] },
+      { id:'curl_martillo', nombre:'Curl martillo (bíceps + antebrazo)', tipo:'fuerza', modo_registro:'peso_reps', patron:'flexion_codo', equipo_requerido:['mancuernas'], musculos_pct:{biceps:55,antebrazo:45}, descanso_default_seg:75, sustitutos_ids:['curl_mancuernas','curl_barra'] },
+      { id:'ext_triceps_polea', nombre:'Extensión tríceps polea (cuerda)', tipo:'fuerza', modo_registro:'peso_reps', patron:'extension_codo', equipo_requerido:['polea_alta'], musculos_pct:{triceps:90,antebrazo:10}, descanso_default_seg:75, sustitutos_ids:['press_frances'] },
+      { id:'press_frances', nombre:'Press francés con mancuernas', tipo:'fuerza', modo_registro:'peso_reps', patron:'extension_codo', equipo_requerido:['mancuernas','banca_plana'], musculos_pct:{triceps:90,antebrazo:10}, descanso_default_seg:90, sustitutos_ids:['ext_triceps_polea'] },
+      { id:'paseo_granjero', nombre:'Paseo del granjero (agarre)', tipo:'funcional', modo_registro:'peso_tiempo', patron:'agarre_carga', equipo_requerido:['mancuernas'], musculos_pct:{antebrazo:45,espalda_alta:30,oblicuos:15,abdomen:10}, descanso_default_seg:90, sustitutos_ids:[] },
+      { id:'flexion_cuello', nombre:'Flexión / Extensión cuello (MMA)', tipo:'fuerza', modo_registro:'peso_reps', patron:'cuello', equipo_requerido:['arnes_cuello'], musculos_pct:{cuello:90,espalda_alta:10}, descanso_default_seg:60, sustitutos_ids:['cuello_isometrico'] },
+      { id:'cuello_isometrico', nombre:'Isométricos de cuello / puente', tipo:'funcional', modo_registro:'corporal_tiempo', patron:'cuello', equipo_requerido:['peso_corporal'], musculos_pct:{cuello:85,espalda_alta:15}, descanso_default_seg:60, sustitutos_ids:['flexion_cuello'] },
+      { id:'rueda_abdominal', nombre:'Rueda abdominal / Ab-Wheel', tipo:'funcional', modo_registro:'corporal_reps', patron:'core_ant', equipo_requerido:['peso_corporal'], musculos_pct:{abdomen:70,oblicuos:15,dorsales:15}, descanso_default_seg:75, sustitutos_ids:['plancha_lastrada'] },
+      { id:'plancha_lastrada', nombre:'Plancha frontal / lastrada', tipo:'funcional', modo_registro:'corporal_tiempo', patron:'core_ant', equipo_requerido:['peso_corporal'], musculos_pct:{abdomen:70,oblicuos:20,hombro_ant:10}, descanso_default_seg:60, sustitutos_ids:['rueda_abdominal'] },
+      { id:'russian_twist', nombre:'Giros rusos con kettlebell', tipo:'funcional', modo_registro:'peso_reps', patron:'core_rotacion', equipo_requerido:['kettlebell'], musculos_pct:{oblicuos:65,abdomen:35}, descanso_default_seg:60, sustitutos_ids:[] },
+      { id:'sentadilla_libre', nombre:'Sentadilla libre con barra', tipo:'fuerza', modo_registro:'peso_reps', patron:'dominante_rodilla', equipo_requerido:['barra','rack'], musculos_pct:{cuadriceps:50,gluteos:30,lumbares:10,abdomen:10}, descanso_default_seg:180, sustitutos_ids:['hack_squat','prensa_45','goblet_squat'] },
+      { id:'prensa_45', nombre:'Prensa de piernas 45°', tipo:'fuerza', modo_registro:'peso_reps', patron:'dominante_rodilla', equipo_requerido:['prensa_45'], musculos_pct:{cuadriceps:65,gluteos:25,isquiotibiales:10}, descanso_default_seg:135, sustitutos_ids:['sentadilla_libre','hack_squat','zancadas_bulgaras'] },
+      { id:'hack_squat', nombre:'Hack Squat / Pendular', tipo:'fuerza', modo_registro:'peso_reps', patron:'dominante_rodilla', equipo_requerido:['hack_squat'], musculos_pct:{cuadriceps:70,gluteos:25,abdomen:5}, descanso_default_seg:135, sustitutos_ids:['prensa_45','sentadilla_libre','zancadas_bulgaras'] },
+      { id:'zancadas_bulgaras', nombre:'Sentadilla búlgara con mancuernas', tipo:'fuerza', modo_registro:'peso_reps', patron:'unilateral_pierna', equipo_requerido:['mancuernas'], musculos_pct:{cuadriceps:50,gluteos:40,isquiotibiales:10}, descanso_default_seg:105, sustitutos_ids:['prensa_45','goblet_squat'] },
+      { id:'peso_muerto_rumano', nombre:'Peso muerto rumano', tipo:'fuerza', modo_registro:'peso_reps', patron:'bisagra_cadera', equipo_requerido:['barra'], musculos_pct:{isquiotibiales:45,gluteos:35,lumbares:15,antebrazo:5}, descanso_default_seg:150, sustitutos_ids:['kb_swing','curl_femoral'] },
+      { id:'curl_femoral', nombre:'Curl femoral sentado / tumbado', tipo:'fuerza', modo_registro:'peso_reps', patron:'aislamiento_isquios', equipo_requerido:['maquina_pierna'], musculos_pct:{isquiotibiales:90,pantorrillas:10}, descanso_default_seg:75, sustitutos_ids:['peso_muerto_rumano','kb_swing'] },
+      { id:'gemelos_pie', nombre:'Elevación de talones de pie', tipo:'fuerza', modo_registro:'peso_reps', patron:'pantorrillas', equipo_requerido:['mancuernas'], musculos_pct:{pantorrillas:90,tibial_anterior:10}, descanso_default_seg:60, sustitutos_ids:[] },
+      { id:'tib_raises', nombre:'Elevación tibial anterior (Tib Raises)', tipo:'fuerza', modo_registro:'corporal_reps', patron:'tibial', equipo_requerido:['peso_corporal'], musculos_pct:{tibial_anterior:90,pantorrillas:10}, descanso_default_seg:60, sustitutos_ids:[] },
+      { id:'kb_swing', nombre:'Kettlebell Swing', tipo:'funcional', modo_registro:'peso_reps', patron:'bisagra_cadera', equipo_requerido:['kettlebell'], musculos_pct:{gluteos:40,isquiotibiales:30,abdomen:15,lumbares:10,antebrazo:5}, descanso_default_seg:75, sustitutos_ids:['peso_muerto_rumano'] },
+      { id:'goblet_squat', nombre:'Goblet Squat con Kettlebell', tipo:'funcional', modo_registro:'peso_reps', patron:'dominante_rodilla', equipo_requerido:['kettlebell'], musculos_pct:{cuadriceps:50,gluteos:30,abdomen:15,espalda_alta:5}, descanso_default_seg:90, sustitutos_ids:['sentadilla_libre','zancadas_bulgaras'] },
+      { id:'kb_clean_press', nombre:'Kettlebell Clean & Press', tipo:'funcional', modo_registro:'peso_reps', patron:'empuje_vertical', equipo_requerido:['kettlebell'], musculos_pct:{hombro_ant:30,gluteos:25,triceps:15,oblicuos:15,antebrazo:15}, descanso_default_seg:90, sustitutos_ids:['press_hombro_mancuernas'] },
+      { id:'mma_saco_boxeo', nombre:'Saco pesado — Boxeo y combinaciones', tipo:'mma', modo_registro:'rounds', patron:'combate_golpeo', equipo_requerido:['saco_box'], musculos_pct:{hombro_ant:25,hombro_lat:15,abdomen:20,oblicuos:15,triceps:15,antebrazo:10}, descanso_default_seg:60, sustitutos_ids:['mma_sombra'] },
+      { id:'mma_saco_patadas', nombre:'Saco bajo — Patadas y Low Kicks', tipo:'mma', modo_registro:'rounds', patron:'combate_patadas', equipo_requerido:['saco_box'], musculos_pct:{tibial_anterior:25,pantorrillas:20,cuadriceps:20,gluteos:20,oblicuos:15}, descanso_default_seg:60, sustitutos_ids:['mma_sombra'] },
+      { id:'mma_sombra', nombre:'Sombra técnica (Striking + Footwork)', tipo:'mma', modo_registro:'rounds', patron:'combate_golpeo', equipo_requerido:['peso_corporal'], musculos_pct:{hombro_ant:25,pantorrillas:25,tibial_anterior:15,oblicuos:20,abdomen:15}, descanso_default_seg:60, sustitutos_ids:['mma_saco_boxeo'] },
+      { id:'mma_grappling', nombre:'Grappling / Clinch y derribos', tipo:'mma', modo_registro:'rounds', patron:'combate_grappling', equipo_requerido:['peso_corporal'], musculos_pct:{cuello:20,espalda_alta:20,antebrazo:20,lumbares:15,abdomen:15,gluteos:10}, descanso_default_seg:60, sustitutos_ids:[] },
+      { id:'mma_sparring', nombre:'Sparring MMA completo', tipo:'mma', modo_registro:'rounds', patron:'combate_sparring', equipo_requerido:['peso_corporal'], musculos_pct:{hombro_ant:15,cuello:15,abdomen:15,oblicuos:15,cuadriceps:15,pantorrillas:15,tibial_anterior:10}, descanso_default_seg:60, sustitutos_ids:['mma_sombra'] }
+    ];
+
+    const DEFAULT_TEMPLATES = [
+      { id: 'tpl_empuje', nombre: 'Empuje Hipertrofia', etiqueta: 'Hipertrofia', modo_programacion: 'dias', dias_semana: [1, 4], orden_rotacion: 1, ejercicios_config: [
+        { ejercicio_id: 'press_banca_barra', series: 4, descanso_seg: 150, superserie: '' },
+        { ejercicio_id: 'press_inclinado_mancuernas', series: 3, descanso_seg: 120, superserie: '' },
+        { ejercicio_id: 'elevaciones_lat_polea', series: 4, descanso_seg: 75, superserie: 'A' },
+        { ejercicio_id: 'ext_triceps_polea', series: 3, descanso_seg: 75, superserie: 'A' }
+      ]},
+      { id: 'tpl_tiron', nombre: 'Tirón (Dorsal + Espalda Alta)', etiqueta: 'Hipertrofia', modo_programacion: 'dias', dias_semana: [2, 5], orden_rotacion: 2, ejercicios_config: [
+        { ejercicio_id: 'jalon_discos_unilateral', series: 4, descanso_seg: 120, superserie: '' },
+        { ejercicio_id: 'remo_discos_unilateral', series: 4, descanso_seg: 120, superserie: '' },
+        { ejercicio_id: 'face_pull', series: 3, descanso_seg: 75, superserie: 'A' },
+        { ejercicio_id: 'curl_martillo', series: 3, descanso_seg: 75, superserie: 'A' }
+      ]},
+      { id: 'tpl_pierna_kb', nombre: 'Pierna + Funcional KB', etiqueta: 'Mixto', modo_programacion: 'dias', dias_semana: [3], orden_rotacion: 3, ejercicios_config: [
+        { ejercicio_id: 'sentadilla_libre', series: 4, descanso_seg: 180, superserie: '' },
+        { ejercicio_id: 'kb_swing', series: 4, descanso_seg: 75, superserie: '' },
+        { ejercicio_id: 'zancadas_bulgaras', series: 3, descanso_seg: 105, superserie: '' },
+        { ejercicio_id: 'tib_raises', series: 3, descanso_seg: 60, superserie: 'A' },
+        { ejercicio_id: 'gemelos_pie', series: 3, descanso_seg: 60, superserie: 'A' }
+      ]},
+      { id: 'tpl_mma', nombre: 'Acondicionamiento MMA + Core', etiqueta: 'MMA', modo_programacion: 'dias', dias_semana: [6], orden_rotacion: 4, ejercicios_config: [
+        { ejercicio_id: 'mma_saco_boxeo', series: 4, descanso_seg: 60, superserie: '' },
+        { ejercicio_id: 'mma_saco_patadas', series: 4, descanso_seg: 60, superserie: '' },
+        { ejercicio_id: 'cuello_isometrico', series: 3, descanso_seg: 60, superserie: 'A' },
+        { ejercicio_id: 'rueda_abdominal', series: 3, descanso_seg: 60, superserie: 'A' }
+      ]}
+    ];
+
+    const DEFAULT_FOODS = [
+      { id:'pollo_pechuga_cruda', nombre:'Pechuga de pollo (cruda)', categoria:'Proteína', estado:'crudo', kcal_100g:115, prot_100g:23, carb_100g:0, grasa_100g:2.2, porciones:[{label:'100 g',g:100},{label:'1 filete (150 g)',g:150},{label:'200 g',g:200}] },
+      { id:'pollo_pechuga_cocida', nombre:'Pechuga de pollo a la plancha (cocida)', categoria:'Proteína', estado:'cocido', kcal_100g:165, prot_100g:31, carb_100g:0, grasa_100g:3.6, porciones:[{label:'100 g',g:100},{label:'1 filete (130 g)',g:130},{label:'180 g',g:180}] },
+      { id:'bistec_res_cocido', nombre:'Bistec de res magro', categoria:'Proteína', estado:'cocido', kcal_100g:198, prot_100g:29, carb_100g:0, grasa_100g:8.5, porciones:[{label:'100 g',g:100},{label:'1 bistec (150 g)',g:150}] },
+      { id:'huevo_entero', nombre:'Huevo entero', categoria:'Proteína', estado:'cocido', kcal_100g:147, prot_100g:12.6, carb_100g:1.1, grasa_100g:10.3, porciones:[{label:'1 huevo (55 g)',g:55},{label:'2 huevos (110 g)',g:110},{label:'3 huevos (165 g)',g:165}] },
+      { id:'atun_agua', nombre:'Atún en agua (escurrido)', categoria:'Proteína', estado:'empaquetado', kcal_100g:116, prot_100g:25.5, carb_100g:0, grasa_100g:1, porciones:[{label:'1 lata (120 g)',g:120},{label:'100 g',g:100}] },
+      { id:'whey_protein', nombre:'Proteína Whey (polvo)', categoria:'Proteína', estado:'empaquetado', kcal_100g:390, prot_100g:78, carb_100g:8, grasa_100g:5, porciones:[{label:'1 scoop (30 g)',g:30},{label:'2 scoops (60 g)',g:60}] },
+      { id:'yogur_griego', nombre:'Yogur griego natural', categoria:'Proteína', estado:'empaquetado', kcal_100g:73, prot_100g:9.5, carb_100g:4, grasa_100g:2, porciones:[{label:'1 taza (200 g)',g:200}] },
+      { id:'arroz_blanco_crudo', nombre:'Arroz blanco (crudo)', categoria:'Carbohidrato', estado:'crudo', kcal_100g:360, prot_100g:7, carb_100g:79, grasa_100g:0.6, porciones:[{label:'100 g crudo',g:100},{label:'70 g crudo',g:70}] },
+      { id:'arroz_blanco_cocido', nombre:'Arroz blanco (cocido)', categoria:'Carbohidrato', estado:'cocido', kcal_100g:130, prot_100g:2.7, carb_100g:28, grasa_100g:0.3, porciones:[{label:'1 taza (160 g)',g:160},{label:'200 g',g:200}] },
+      { id:'papa_sancochada', nombre:'Papa sancochada', categoria:'Carbohidrato', estado:'cocido', kcal_100g:87, prot_100g:2, carb_100g:20, grasa_100g:0.1, porciones:[{label:'1 mediana (150 g)',g:150},{label:'200 g',g:200}] },
+      { id:'camote_sancochado', nombre:'Camote sancochado', categoria:'Carbohidrato', estado:'cocido', kcal_100g:90, prot_100g:1.8, carb_100g:21, grasa_100g:0.1, porciones:[{label:'1 mediano (160 g)',g:160}] },
+      { id:'quinua_cocida', nombre:'Quinua cocida', categoria:'Carbohidrato', estado:'cocido', kcal_100g:120, prot_100g:4.4, carb_100g:21.3, grasa_100g:1.9, porciones:[{label:'1 taza (185 g)',g:185}] },
+      { id:'avena_cruda', nombre:'Avena en hojuelas (cruda)', categoria:'Carbohidrato', estado:'crudo', kcal_100g:380, prot_100g:13, carb_100g:66, grasa_100g:7, porciones:[{label:'1/2 taza (45 g)',g:45},{label:'60 g',g:60}] },
+      { id:'pan_frances', nombre:'Pan francés peruano', categoria:'Carbohidrato', estado:'empaquetado', kcal_100g:285, prot_100g:8.5, carb_100g:58, grasa_100g:1.8, porciones:[{label:'1 pan (40 g)',g:40},{label:'2 panes (80 g)',g:80}] },
+      { id:'platano_seda', nombre:'Plátano de seda / isla', categoria:'Fruta', estado:'crudo', kcal_100g:89, prot_100g:1.1, carb_100g:23, grasa_100g:0.3, porciones:[{label:'1 unidad (120 g)',g:120}] },
+      { id:'palta_fuerte', nombre:'Palta fuerte / Hass', categoria:'Grasa', estado:'crudo', kcal_100g:160, prot_100g:2, carb_100g:8.5, grasa_100g:14.7, porciones:[{label:'1/4 palta (50 g)',g:50},{label:'1/2 palta (100 g)',g:100}] },
+      { id:'mantequilla_mani', nombre:'Mantequilla de maní', categoria:'Grasa', estado:'empaquetado', kcal_100g:588, prot_100g:25, carb_100g:20, grasa_100g:50, porciones:[{label:'1 cda (16 g)',g:16}] },
+      { id:'leche_descremada', nombre:'Leche descremada', categoria:'Lácteo', estado:'empaquetado', kcal_100g:42, prot_100g:3.4, carb_100g:5, grasa_100g:0.8, porciones:[{label:'1 vaso (250 ml)',g:250}] },
+      // Platos Perú precargados
+      { id:'plato_tallarines_verdes_bistec', nombre:'Tallarines verdes con bistec', categoria:'Plato Perú', estado:'plato', kcal_100g:178, prot_100g:11.2, carb_100g:17.5, grasa_100g:7.2, porciones:[{label:'Chica (320 g)',g:320},{label:'Mediana (430 g)',g:430},{label:'Grande (550 g)',g:550}] },
+      { id:'plato_aji_fideos', nombre:'Ají de fideos (casero)', categoria:'Plato Perú', estado:'plato', kcal_100g:148, prot_100g:6.2, carb_100g:19.8, grasa_100g:4.8, porciones:[{label:'Chica (300 g)',g:300},{label:'Mediana (400 g)',g:400},{label:'Grande (500 g)',g:500}] },
+      { id:'plato_aji_gallina', nombre:'Ají de gallina con arroz y papa', categoria:'Plato Perú', estado:'plato', kcal_100g:168, prot_100g:9.5, carb_100g:17.2, grasa_100g:6.8, porciones:[{label:'Chica (330 g)',g:330},{label:'Mediana (440 g)',g:440},{label:'Grande (550 g)',g:550}] },
+      { id:'plato_lomo_saltado', nombre:'Lomo saltado (arroz y papas)', categoria:'Plato Perú', estado:'plato', kcal_100g:185, prot_100g:10.5, carb_100g:18.5, grasa_100g:7.6, porciones:[{label:'Chica (350 g)',g:350},{label:'Mediana (460 g)',g:460},{label:'Grande (580 g)',g:580}] },
+      { id:'plato_arroz_pollo', nombre:'Arroz con pollo + huancaína', categoria:'Plato Perú', estado:'plato', kcal_100g:165, prot_100g:9.8, carb_100g:18.0, grasa_100g:6.0, porciones:[{label:'Chica (340 g)',g:340},{label:'Mediana (450 g)',g:450}] },
+      { id:'plato_seco_carne', nombre:'Seco de carne con frejoles y arroz', categoria:'Plato Perú', estado:'plato', kcal_100g:158, prot_100g:10.4, carb_100g:18.2, grasa_100g:4.8, porciones:[{label:'Chica (360 g)',g:360},{label:'Mediana (470 g)',g:470}] },
+      { id:'plato_estofado_pollo', nombre:'Estofado de pollo con arroz y papa', categoria:'Plato Perú', estado:'plato', kcal_100g:142, prot_100g:9.6, carb_100g:16.5, grasa_100g:4.2, porciones:[{label:'Chica (340 g)',g:340},{label:'Mediana (440 g)',g:440}] },
+      { id:'plato_chaufa_pollo', nombre:'Arroz chaufa de pollo', categoria:'Plato Perú', estado:'plato', kcal_100g:175, prot_100g:9.5, carb_100g:21.5, grasa_100g:5.8, porciones:[{label:'Chica (320 g)',g:320},{label:'Mediana (450 g)',g:450}] },
+      { id:'plato_ceviche_pescado', nombre:'Ceviche de pescado', categoria:'Plato Perú', estado:'plato', kcal_100g:108, prot_100g:12.5, carb_100g:11.0, grasa_100g:1.4, porciones:[{label:'Mediana (420 g)',g:420},{label:'Grande (520 g)',g:520}] },
+      { id:'plato_pollo_brasa_cuarto', nombre:'1/4 Pollo a la brasa con papas', categoria:'Plato Perú', estado:'plato', kcal_100g:205, prot_100g:13.5, carb_100g:14.0, grasa_100g:10.5, porciones:[{label:'1/4 pecho (420 g)',g:420},{label:'1/4 estándar (520 g)',g:520}] },
+      { id:'plato_lentejas_pescado', nombre:'Lentejas con arroz y pescado', categoria:'Plato Perú', estado:'plato', kcal_100g:152, prot_100g:10.8, carb_100g:17.5, grasa_100g:4.2, porciones:[{label:'Mediana (460 g)',g:460}] },
+      { id:'plato_rocoto_relleno', nombre:'Rocoto relleno + pastel de papa', categoria:'Plato Perú', estado:'plato', kcal_100g:176, prot_100g:9.8, carb_100g:14.5, grasa_100g:8.8, porciones:[{label:'Mediana (380 g)',g:380},{label:'Completa (480 g)',g:480}] },
+      { id:'plato_adobo_arequipeno', nombre:'Adobo arequipeño + pan', categoria:'Plato Perú', estado:'plato', kcal_100g:162, prot_100g:11.5, carb_100g:12.0, grasa_100g:7.5, porciones:[{label:'Mediana (420 g)',g:420}] },
+      { id:'plato_caldo_gallina', nombre:'Caldo de gallina completo', categoria:'Plato Perú', estado:'plato', kcal_100g:95, prot_100g:8.2, carb_100g:9.5, grasa_100g:2.6, porciones:[{label:'Tazón (500 g)',g:500}] }
+    ];
+
+    const DEFAULT_COMBOS = [
+      { id:'combo_desayuno', nombre:'Desayuno proteico (Avena + 3 huevos + plátano)', items:[{alimento_id:'avena_cruda',gramos:50},{alimento_id:'huevo_entero',gramos:165},{alimento_id:'platano_seda',gramos:120}] },
+      { id:'combo_almuerzo_gym', nombre:'Almuerzo Gym (Pollo + Arroz + Palta)', items:[{alimento_id:'pollo_pechuga_cocida',gramos:180},{alimento_id:'arroz_blanco_cocido',gramos:200},{alimento_id:'palta_fuerte',gramos:60}] },
+      { id:'combo_post_entreno', nombre:'Batido post-entreno (Whey + Plátano + Leche)', items:[{alimento_id:'whey_protein',gramos:30},{alimento_id:'platano_seda',gramos:120},{alimento_id:'leche_descremada',gramos:250}] }
+    ];
+
+    // =========================================================================
+    // 3. ESTADO GLOBAL + PERFIL FÍSICO + MULTIUSUARIO SUPABASE AUTH
+    // =========================================================================
+    const STORAGE_KEY = 'octagono_fit_state_v3';
+
+    function todayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    }
+
+    function createBlankState() {
+      return {
+        activeTab: 'hoy',
+        templateFilter: 'Todas',
+        librarySearch: '',
+        libraryFilter: 'Todos',
+        selectedMuscle: null,
+        progressExerciseId: 'press_banca_barra',
+        nutriDate: todayISO(),
+        returnModeManual: false,
+        profiles: structuredClone(DEFAULT_PROFILES),
+        exercises: structuredClone(DEFAULT_EXERCISES),
+        templates: structuredClone(DEFAULT_TEMPLATES),
+        sessions: [],
+        activeSession: null,
+        restTimer: { active: false, mode: 'rest', endTs: 0, totalSec: 90, label: 'Descanso' },
+        soundOn: true,
+        // Perfil Físico Permanente (Etapa 3)
+        bodyProfile: {
+          nombre: '',
+          sexo: 'M',
+          altura_cm: 175,
+          edad: 24,
+          peso_base_kg: 75,
+          cuello_cm: 39,
+          cintura_cm: 82,
+          cadera_cm: 95,
+          grasa_pct: null,
+          nivel_actividad: 1.58,
+          formula_pref: 'mifflin',
+          vista_nutricion: 'barras' // 'barras' | 'circular'
+        },
+        nutriGoals: {
+          kcal_objetivo: 2400,
+          proteina_g: 170,
+          carbos_g: 260,
+          grasas_g: 75,
+          objetivo_tipo: 'mantenimiento',
+          mostrar_agua_supl: false,
+          agua_meta_ml: 3000,
+          suplementos: ['Creatina 5g', 'Electrolitos']
+        },
+        foods: structuredClone(DEFAULT_FOODS),
+        combos: structuredClone(DEFAULT_COMBOS),
+        foodLogs: [],
+        weightLogs: [],
+        waterLogs: {},
+        supabase: {
+          url: PRESET_SUPABASE_URL,
+          anonKey: PRESET_SUPABASE_ANON_KEY,
+          accessToken: '',
+          userEmail: '',
+          userId: ''
+        }
+      };
+    }
+
+    let state = createBlankState();
+    let chartInstances = {};
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('octagono_fit_state_v2') || localStorage.getItem('octagono_fit_state_v1');
+        if (!raw) return;
+        const p = JSON.parse(raw);
+        if (p.profiles?.length) state.profiles = p.profiles;
+        if (p.exercises?.length) state.exercises = p.exercises;
+        if (p.templates?.length) state.templates = p.templates;
+        if (Array.isArray(p.sessions)) state.sessions = p.sessions;
+        if (p.activeSession) state.activeSession = p.activeSession;
+        if (p.bodyProfile) state.bodyProfile = { ...state.bodyProfile, ...p.bodyProfile };
+        if (p.nutriGoals) state.nutriGoals = { ...state.nutriGoals, ...p.nutriGoals };
+        if (p.foods?.length) state.foods = p.foods;
+        if (p.combos?.length) state.combos = p.combos;
+        if (Array.isArray(p.foodLogs)) state.foodLogs = p.foodLogs;
+        if (Array.isArray(p.weightLogs)) state.weightLogs = p.weightLogs;
+        if (p.waterLogs) state.waterLogs = p.waterLogs;
+        if (p.supabase) state.supabase = { ...state.supabase, ...p.supabase };
+        if (PRESET_SUPABASE_URL && !state.supabase.url) state.supabase.url = PRESET_SUPABASE_URL;
+        if (PRESET_SUPABASE_ANON_KEY && !state.supabase.anonKey) state.supabase.anonKey = PRESET_SUPABASE_ANON_KEY;
+        if (typeof p.soundOn === 'boolean') state.soundOn = p.soundOn;
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          profiles: state.profiles, exercises: state.exercises, templates: state.templates,
+          sessions: state.sessions, activeSession: state.activeSession, bodyProfile: state.bodyProfile,
+          nutriGoals: state.nutriGoals, foods: state.foods, combos: state.combos,
+          foodLogs: state.foodLogs, weightLogs: state.weightLogs, waterLogs: state.waterLogs,
+          supabase: state.supabase, soundOn: state.soundOn
+        }));
+      } catch (e) {}
+    }
+
+    function getActiveProfile() { return state.profiles.find(p => p.es_activo) || state.profiles[0]; }
+    function getExercise(id) { return state.exercises.find(e => e.id === id); }
+    function getFood(id) { return state.foods.find(f => f.id === id); }
+    function isExerciseCompatible(ex, profile) {
+      if (!ex || !profile) return true;
+      return (ex.equipo_requerido || []).every(eq => eq === 'peso_corporal' || profile.equipos.includes(eq));
+    }
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+    }
+    function showToast(msg) {
+      const root = document.getElementById('toast-root');
+      root.innerHTML = `<div class="toast">${escapeHtml(msg)}</div>`;
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => { root.innerHTML = ''; }, 2500);
+    }
+
+    // =========================================================================
+    // 4. CÁLCULO DE % GRASA (US NAVY) + KATCH-MCARDLE / MIFFLIN-ST JEOR
+    // =========================================================================
+    function computeUSNavyBodyFat(bp) {
+      const h = parseFloat(bp.altura_cm);
+      const neck = parseFloat(bp.cuello_cm);
+      const waist = parseFloat(bp.cintura_cm);
+      const hip = parseFloat(bp.cadera_cm);
+      if (!h || !neck || !waist) return null;
+      let bf = null;
+      if (bp.sexo === 'M') {
+        if (waist <= neck) return null;
+        bf = 495 / (1.0324 - 0.19077 * Math.log10(waist - neck) + 0.15456 * Math.log10(h)) - 450;
+      } else {
+        if (!hip || (waist + hip <= neck)) return null;
+        bf = 495 / (1.29579 - 0.35004 * Math.log10(waist + hip - neck) + 0.22100 * Math.log10(h)) - 450;
+      }
+      if (!isFinite(bf) || bf < 3 || bf > 55) return null;
+      return Math.round(bf * 10) / 10;
+    }
+
+    function computeRecommendedMacros(bp, objetivoTipo) {
+      const latestW = [...state.weightLogs].sort((a,b) => b.fecha_dia.localeCompare(a.fecha_dia))[0];
+      const kg = latestW ? latestW.peso_kg : (parseFloat(bp.peso_base_kg) || 75);
+      const cm = parseFloat(bp.altura_cm) || 175;
+      const age = parseInt(bp.edad) || 24;
+      const act = parseFloat(bp.nivel_actividad) || 1.58;
+      const bf = bp.grasa_pct ?? computeUSNavyBodyFat(bp);
+
+      let bmr;
+      if (bp.formula_pref === 'katch' && bf && bf > 3 && bf < 55) {
+        const lbm = kg * (1 - bf / 100);
+        bmr = 370 + 21.6 * lbm;
+      } else {
+        bmr = 10 * kg + 6.25 * cm - 5 * age + (bp.sexo === 'M' ? 5 : -161);
+      }
+
+      let kcal = Math.round(bmr * act);
+      if (objetivoTipo === 'deficit') kcal -= 400;
+      if (objetivoTipo === 'superavit') kcal += 300;
+      const prot = Math.round(kg * 2.1);
+      const fat = Math.round(kg * 0.9);
+      const carb = Math.max(50, Math.round((kcal - prot * 4 - fat * 9) / 4));
+      return { kcal, prot, carb, fat, bf };
+    }
+
+    // =========================================================================
+    // 5. AUDIO + WAKE LOCK + CÁLCULOS DE ENTRENAMIENTO / 1RM / MODO RETORNO
+    // =========================================================================
+    let wakeLockRef = null;
+    async function requestWakeLock() {
+      try { if ('wakeLock' in navigator && !wakeLockRef) wakeLockRef = await navigator.wakeLock.request('screen'); } catch (e) {}
+    }
+    function releaseWakeLock() {
+      try { if (wakeLockRef) { wakeLockRef.release(); wakeLockRef = null; } } catch (e) {}
+    }
+    function playBeep(type = 'rest') {
+      if (!state.soundOn) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.type = type === 'bell' ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(type === 'bell' ? 880 : 740, ctx.currentTime);
+        if (type === 'bell') osc.frequency.exponentialRampToValueAtTime(620, ctx.currentTime + 0.45);
+        gain.gain.setValueAtTime(0.24, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + (type === 'bell' ? 0.5 : 0.22));
+        osc.start(); osc.stop(ctx.currentTime + (type === 'bell' ? 0.5 : 0.22));
+      } catch (e) {}
+    }
+
+    function computeMuscleLoad(daysBack = 7) {
+      const totals = {}; const details = {};
+      MUSCLES.forEach(m => { totals[m.id] = 0; details[m.id] = {}; });
+      const cutoff = Date.now() - daysBack * 86400000;
+      state.sessions.filter(s => new Date(s.fecha).getTime() >= cutoff).forEach(ses => {
+        (ses.series || []).forEach(sr => {
+          if (!sr.completada) return;
+          const ex = getExercise(sr.ejercicio_id);
+          if (!ex?.musculos_pct) return;
+          const entries = Object.entries(ex.musculos_pct).filter(([, v]) => v > 0);
+          if (!entries.length) return;
+          const maxPct = Math.max(...entries.map(([, v]) => v));
+          const rpeMult = Math.max(0.7, Math.min(1.2, 1 + ((sr.rpe ? parseFloat(sr.rpe) : 8) - 8) * 0.075));
+          entries.forEach(([mId, pct]) => {
+            if (totals[mId] === undefined) return;
+            const eff = (pct / maxPct) * rpeMult;
+            totals[mId] += eff;
+            details[mId][ex.nombre] = (details[mId][ex.nombre] || 0) + eff;
+          });
+        });
+      });
+      return { totals, details };
+    }
+
+    function getHeatColor(eff) {
+      if (eff <= 0.1) return '#262B35';
+      if (eff < 4) return '#CA8A04';
+      if (eff < 9) return '#EA580C';
+      return '#E63946';
+    }
+    function getHeatLabel(eff) {
+      if (eff <= 0.1) return { text: 'Fresco', cls: 'text-[#94A3B8]' };
+      if (eff < 4) return { text: 'Ligero', cls: 'text-yellow-400' };
+      if (eff < 9) return { text: 'Óptimo', cls: 'text-orange-400' };
+      return { text: 'Carga alta', cls: 'text-[#E63946]' };
+    }
+
+    function getLastPerformanceDetail(ejercicioId) {
+      for (let i = 0; i < state.sessions.length; i++) {
+        const ses = state.sessions[i];
+        const found = (ses.series || []).filter(sr => sr.ejercicio_id === ejercicioId && sr.completada);
+        if (found.length) {
+          const best = found[0];
+          const daysAgo = Math.floor((Date.now() - new Date(ses.fecha).getTime()) / 86400000);
+          const ex = getExercise(ejercicioId);
+          let text = `${best.peso_kg || 0}kg × ${best.reps || 0}`;
+          if (ex?.modo_registro === 'rounds') text = `${found.length} rnd · ${best.segundos || 180}s`;
+          else if (ex?.modo_registro?.includes('tiempo')) text = `${best.peso_kg ? best.peso_kg + 'kg × ' : ''}${best.segundos}s`;
+          return { text, peso_kg: parseFloat(best.peso_kg) || 0, daysAgo };
+        }
+      }
+      return null;
+    }
+
+    function getExerciseHistory1RM(ejercicioId) {
+      const points = [];
+      const chrono = [...state.sessions].reverse();
+      chrono.forEach(s => {
+        const sets = (s.series || []).filter(sr => sr.ejercicio_id === ejercicioId && sr.completada && (parseFloat(sr.peso_kg) > 0));
+        if (!sets.length) return;
+        const best1RM = Math.max(...sets.map(sr => {
+          const w = parseFloat(sr.peso_kg) || 0;
+          const r = parseInt(sr.reps) || 1;
+          return r === 1 ? w : w * (1 + r / 30); // Fórmula Epley
+        }));
+        points.push({
+          label: new Date(s.fecha).toLocaleDateString('es-PE', { day: '2-digit', month: 'short' }),
+          rm: Math.round(best1RM * 10) / 10
+        });
+      });
+      return points;
+    }
+
+    function getNextRecommendedTemplate() {
+      if (!state.templates.length) return { tpl: null, reason: '' };
+      const todayDow = new Date().getDay();
+      const todayStr = todayISO();
+      const doneTodayIds = state.sessions.filter(s => (s.fecha || '').slice(0, 10) === todayStr).map(s => s.plantilla_id);
+      const forToday = state.templates.find(t => t.modo_programacion === 'dias' && (t.dias_semana || []).includes(todayDow) && !doneTodayIds.includes(t.id));
+      if (forToday) return { tpl: forToday, reason: `Programada para hoy (${DAYS_ES[todayDow]})` };
+      const sorted = [...state.templates].sort((a, b) => (a.orden_rotacion || 99) - (b.orden_rotacion || 99));
+      const lastSes = state.sessions.find(s => s.plantilla_id);
+      if (lastSes) {
+        const idx = sorted.findIndex(t => t.id === lastSes.plantilla_id);
+        if (idx >= 0) return { tpl: sorted[(idx + 1) % sorted.length], reason: 'Siguiente en tu rotación' };
+      }
+      return { tpl: sorted[0], reason: 'Primera en rotación' };
+    }
+
+    function getDailyNutritionTotals(dateStr) {
+      return state.foodLogs.filter(x => x.fecha_dia === dateStr).reduce((acc, it) => ({
+        kcal: acc.kcal + (parseFloat(it.kcal) || 0),
+        prot: acc.prot + (parseFloat(it.proteina_g) || 0),
+        carb: acc.carb + (parseFloat(it.carbos_g) || 0),
+        grasa: acc.grasa + (parseFloat(it.grasas_g) || 0)
+      }), { kcal: 0, prot: 0, carb: 0, grasa: 0 });
+    }
+
+    function computeWeightTrend() {
+      const sorted = [...state.weightLogs].sort((a, b) => b.fecha_dia.localeCompare(a.fecha_dia));
+      if (!sorted.length) return { latest: null, avg7: null, advice: 'Registra tu peso en ayunas para calcular tu tendencia de 7 días.' };
+      const latest = sorted[0];
+      const recent7 = sorted.slice(0, 7);
+      const prev7 = sorted.slice(7, 14);
+      const avg7 = recent7.reduce((s, r) => s + r.peso_kg, 0) / recent7.length;
+      let advice = `Promedio 7 días: ${avg7.toFixed(1)} kg (${recent7.length} reg.).`;
+      if (prev7.length >= 2) {
+        const prevAvg = prev7.reduce((s, r) => s + r.peso_kg, 0) / prev7.length;
+        const delta = avg7 - prevAvg;
+        const tipo = state.nutriGoals.objetivo_tipo;
+        if (tipo === 'deficit' && delta > -0.15) advice = `Tendencia estable (${delta >= 0 ? '+' : ''}${delta.toFixed(2)} kg/sem). Auto-Coach: bajar 150 kcal.`;
+        else if (tipo === 'superavit' && delta < 0.1) advice = `Subida lenta (${delta >= 0 ? '+' : ''}${delta.toFixed(2)} kg/sem). Auto-Coach: sumar 150 kcal.`;
+        else advice = `Ritmo alineado con tu ${tipo} (${delta >= 0 ? '+' : ''}${delta.toFixed(2)} kg/sem).`;
+      }
+      return { latest, avg7, advice };
+    }
+
+    // =========================================================================
+    // 6. SUPABASE AUTH (MULTIUSUARIO REAL) + SYNC REST API
+    // =========================================================================
+    function getSupabaseHeaders() {
+      const token = state.supabase.accessToken || state.supabase.anonKey;
+      return {
+        'apikey': state.supabase.anonKey,
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=representation'
+      };
+    }
+
+    async function supabaseAuthAction(mode, email, password) {
+      const base = (state.supabase.url || '').replace(/\/$/, '');
+      if (!base || !state.supabase.anonKey) {
+        showToast('Configura primero tu URL y Anon Key de Supabase');
+        return false;
+      }
+      try {
+        const endpoint = mode === 'signup'
+          ? `${base}/auth/v1/signup`
+          : `${base}/auth/v1/token?grant_type=password`;
+        const r = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'apikey': state.supabase.anonKey, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await r.json();
+        if (!r.ok) {
+          showToast(data.error_description || data.msg || 'Error de autenticación');
+          return false;
+        }
+        if (data.access_token) {
+          state.supabase.accessToken = data.access_token;
+          state.supabase.userEmail = data.user?.email || email;
+          state.supabase.userId = data.user?.id || '';
+          saveState();
+          showToast(`Sesión iniciada como ${state.supabase.userEmail}`);
+          return true;
+        } else {
+          showToast('Cuenta creada. Revisa tu correo si requiere confirmación.');
+          return true;
+        }
+      } catch (e) {
+        showToast('No se pudo conectar con Supabase Auth desde aquí');
+        return false;
+      }
+    }
+
+    async function supabasePost(table, payload) {
+      if (!state.supabase.url || !state.supabase.anonKey) return null;
+      const base = state.supabase.url.replace(/\/$/, '');
+      try {
+        const r = await fetch(`${base}/rest/v1/${table}`, {
+          method: 'POST',
+          headers: getSupabaseHeaders(),
+          body: JSON.stringify(payload)
+        });
+        if (!r.ok) return null;
+        return await r.json();
+      } catch (e) { return null; }
+    }
+
+    async function syncSessionToSupabase(ses) {
+      const inserted = await supabasePost('sesiones', {
+        plantilla_id: ses.plantilla_id, plantilla_nombre: ses.plantilla_nombre,
+        perfil_equipo_id: ses.perfil_equipo_id, fecha: ses.fecha,
+        duracion_seg: ses.duracion_seg, volumen_total_kg: ses.volumen_total_kg,
+        notas_mma: ses.notas_mma || '', molestias: ses.molestias || ''
+      });
+      if (inserted?.[0]?.id && ses.series?.length) {
+        const rows = ses.series.filter(x => x.completada).map((sr, i) => ({
+          sesion_id: inserted[0].id, ejercicio_id: sr.ejercicio_id, ejercicio_nombre: sr.ejercicio_nombre,
+          orden_serie: i + 1, peso_kg: sr.peso_kg || 0, reps: sr.reps || 0, segundos: sr.segundos || 0,
+          rounds: sr.rounds || 0, rpe: sr.rpe || null, superserie_grupo: sr.superserie_grupo || null, completada: true
+        }));
+        if (rows.length) await supabasePost('series_registradas', rows);
+      }
+    }
+
+    // =========================================================================
+    // 7. RENDER PRINCIPAL + CHARTS
+    // =========================================================================
+    function formatMMSS(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+    }
+
+    function renderRingSVG(pct, size, strokeW, color, labelTop, labelSub) {
+      const r = (size - strokeW) / 2;
+      const circ = 2 * Math.PI * r;
+      const clamped = Math.max(0, Math.min(100, pct));
+      const offset = circ - (clamped / 100) * circ;
+      return `
+        <div class="relative flex items-center justify-center" style="width:${size}px;height:${size}px;">
+          <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" class="-rotate-90">
+            <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="#0F1217" stroke-width="${strokeW}"/>
+            <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${color}" stroke-width="${strokeW}"
+              stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}" stroke-linecap="round"/>
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center text-center leading-tight">
+            <span class="font-mono font-extrabold ${size > 90 ? 'text-lg' : 'text-[11px]'}">${labelTop}</span>
+            ${labelSub ? `<span class="text-[9px] text-[#94A3B8]">${labelSub}</span>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      const profile = getActiveProfile();
+      document.getElementById('header-profile-name').textContent = profile ? profile.nombre : 'Sin perfil';
+      const userSub = document.getElementById('header-user-sub');
+      if (state.supabase.userEmail) userSub.textContent = state.supabase.userEmail;
+      else if (state.bodyProfile.nombre) userSub.textContent = `${state.bodyProfile.nombre} · Modo local`;
+      else userSub.textContent = 'Modo local · v1.0';
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const on = btn.dataset.tab === state.activeTab;
+        btn.classList.toggle('text-[#E63946]', on);
+        btn.classList.toggle('bg-[#E63946]/10', on);
+        btn.classList.toggle('text-[#94A3B8]', !on);
+      });
+
+      const pill = document.getElementById('floating-pill');
+      const showPill = Boolean(state.activeSession && state.activeTab !== 'sesion_vivo');
+      pill.classList.toggle('hidden', !showPill);
+      if (showPill) document.getElementById('pill-title').textContent = state.activeSession.nombre;
+
+      // Destruir charts previos
+      Object.values(chartInstances).forEach(ch => { try { ch.destroy(); } catch(e) {} });
+      chartInstances = {};
+
+      const main = document.getElementById('main-view');
+      if (state.activeTab === 'sesion_vivo' && state.activeSession) main.innerHTML = renderLiveSessionView();
+      else if (state.activeTab === 'hoy') main.innerHTML = renderHoyView();
+      else if (state.activeTab === 'entrenar') main.innerHTML = renderEntrenarView();
+      else if (state.activeTab === 'nutricion') main.innerHTML = renderNutricionView();
+      else if (state.activeTab === 'progreso') main.innerHTML = renderProgresoView();
+      else if (state.activeTab === 'mas') main.innerHTML = renderMasView();
+
+      if (window.lucide) lucide.createIcons();
+      if (state.activeTab === 'progreso') mountProgressCharts();
+      updateTimersTick();
+    }
+
+    function mountProgressCharts() {
+      if (typeof Chart === 'undefined') return;
+      // 1. Gráfica de 1RM por ejercicio
+      const c1 = document.getElementById('chart-1rm');
+      if (c1) {
+        const pts = getExerciseHistory1RM(state.progressExerciseId);
+        if (pts.length) {
+          chartInstances.rm = new Chart(c1.getContext('2d'), {
+            type: 'line',
+            data: {
+              labels: pts.map(p => p.label),
+              datasets: [{
+                label: '1RM estimado (kg)',
+                data: pts.map(p => p.rm),
+                borderColor: '#E63946',
+                backgroundColor: 'rgba(230,57,70,0.16)',
+                fill: true,
+                tension: 0.3,
+                pointRadius: 3.5,
+                pointBackgroundColor: '#E63946'
+              }]
+            },
+            options: {
+              responsive: true, maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: {
+                x: { ticks: { color: '#94A3B8', font: { size: 10 } }, grid: { color: '#282E3A' } },
+                y: { ticks: { color: '#94A3B8', font: { size: 10 } }, grid: { color: '#282E3A' } }
+              }
+            }
+          });
+        }
+      }
+      // 2. Gráfica de tendencia de peso
+      const c2 = document.getElementById('chart-weight');
+      if (c2) {
+        const wPts = [...state.weightLogs].sort((a,b) => a.fecha_dia.localeCompare(b.fecha_dia)).slice(-14);
+        if (wPts.length) {
+          chartInstances.wt = new Chart(c2.getContext('2d'), {
+            type: 'line',
+            data: {
+              labels: wPts.map(p => p.fecha_dia.slice(5)),
+              datasets: [{
+                label: 'Peso (kg)',
+                data: wPts.map(p => p.peso_kg),
+                borderColor: '#10B981',
+                backgroundColor: 'rgba(16,185,129,0.14)',
+                fill: true, tension: 0.25, pointRadius: 3
+              }]
+            },
+            options: {
+              responsive: true, maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: {
+                x: { ticks: { color: '#94A3B8', font: { size: 10 } }, grid: { color: '#282E3A' } },
+                y: { ticks: { color: '#94A3B8', font: { size: 10 } }, grid: { color: '#282E3A' } }
+              }
+            }
+          });
+        }
+      }
+    }
+
+    // --- VISTA 1: HOY ---
+    function renderHoyView() {
+      const profile = getActiveProfile();
+      const { tpl, reason } = getNextRecommendedTemplate();
+      const { totals } = computeMuscleLoad(7);
+      const sortedMuscles = [...MUSCLES].sort((a, b) => totals[b.id] - totals[a.id]);
+      const loadedTop = sortedMuscles.filter(m => totals[m.id] > 0.1).slice(0, 3);
+      const freshTop = sortedMuscles.filter(m => totals[m.id] <= 0.1).slice(0, 4);
+      const incompatibleCount = tpl ? tpl.ejercicios_config.filter(c => !isExerciseCompatible(getExercise(c.ejercicio_id), profile)).length : 0;
+
+      const todayNutri = getDailyNutritionTotals(todayISO());
+      const g = state.nutriGoals;
+      const kcalRem = Math.round(g.kcal_objetivo - todayNutri.kcal);
+      const kcalPct = Math.min(100, Math.round((todayNutri.kcal / Math.max(1, g.kcal_objetivo)) * 100));
+      const wt = computeWeightTrend();
+      const bf = state.bodyProfile.grasa_pct ?? computeUSNavyBodyFat(state.bodyProfile);
+
+      return `
+        <section class="card p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#E63946]">Siguiente sesión</span>
+            <span class="text-[11px] text-[#94A3B8]">${escapeHtml(reason)}</span>
+          </div>
+          ${tpl ? `
+            <div>
+              <h2 class="text-lg font-bold">${escapeHtml(tpl.nombre)}</h2>
+              <p class="text-xs text-[#94A3B8] mt-0.5">${tpl.ejercicios_config.length} ejercicios · ${escapeHtml(tpl.etiqueta)}</p>
+            </div>
+            ${incompatibleCount > 0 ? `<div class="flex items-center gap-2 text-xs text-amber-300 bg-amber-500/10 border border-amber-500/25 rounded-xl px-3 py-2"><i data-lucide="alert-triangle" class="w-4 h-4 shrink-0"></i><span>${incompatibleCount} ejercicio(s) sustituibles en "${escapeHtml(profile.nombre)}"</span></div>` : ''}
+            <div class="flex gap-2 pt-1">
+              <button type="button" data-action="start-tpl" data-id="${tpl.id}" class="btn-accent flex-1 py-2.5 text-sm flex items-center justify-center gap-2"><i data-lucide="play" class="w-4 h-4"></i> Iniciar sesión</button>
+              <button type="button" data-action="goto-tab" data-tab="entrenar" class="btn-ghost px-3.5 py-2.5 text-xs">Cambiar</button>
+            </div>
+          ` : '<p class="text-xs text-[#94A3B8]">Crea tu primera plantilla en Entrenar.</p>'}
+        </section>
+
+        <section class="card p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-sm font-semibold">Nutrición de hoy</h3>
+              <p class="text-[11px] text-[#94A3B8] capitalize">${escapeHtml(g.objetivo_tipo)} · ${wt.latest ? wt.latest.peso_kg + ' kg' : (state.bodyProfile.peso_base_kg + ' kg base')}${bf ? ' · ' + bf + '% grasa' : ''}</p>
+            </div>
+            <button type="button" data-action="open-add-food" data-block="Almuerzo" class="btn-accent px-3 py-1.5 text-xs flex items-center gap-1"><i data-lucide="plus" class="w-3.5 h-3.5"></i> Comida</button>
+          </div>
+          <div class="flex items-baseline justify-between">
+            <div class="text-lg font-extrabold font-mono">${Math.round(todayNutri.kcal)} <span class="text-xs font-normal text-[#94A3B8]">/ ${g.kcal_objetivo} kcal</span></div>
+            <div class="text-xs font-medium ${kcalRem < 0 ? 'text-[#E63946]' : 'text-[#CBD5E1]'}">${kcalRem >= 0 ? 'Faltan ' + kcalRem : 'Exceso ' + Math.abs(kcalRem)} kcal</div>
+          </div>
+          <div class="h-2 rounded-full bg-[#0F1217] overflow-hidden"><div class="h-full rounded-full bg-[#E63946]" style="width:${kcalPct}%"></div></div>
+          <div class="flex items-center justify-between text-[11px] text-[#94A3B8]">
+            <span>Proteína: <strong class="text-emerald-400">${Math.round(todayNutri.prot)}/${g.proteina_g}g</strong></span>
+            <button type="button" data-action="goto-tab" data-tab="nutricion" class="text-[#E63946] font-medium">Abrir diario</button>
+          </div>
+        </section>
+
+        <section class="card p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-semibold">Semáforo muscular (7 días)</h3>
+            <button type="button" data-action="goto-tab" data-tab="progreso" class="text-xs text-[#E63946] font-medium">Ver mapa 18 zonas</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="card-elev p-3">
+              <div class="text-[11px] text-[#94A3B8] mb-1.5">Más cargados</div>
+              ${loadedTop.length ? loadedTop.map(m => `<div class="flex items-center justify-between text-xs py-0.5"><span class="truncate pr-1">${escapeHtml(m.label)}</span><span class="font-mono font-semibold text-[#E63946]">${totals[m.id].toFixed(1)}</span></div>`).join('') : '<div class="text-xs text-[#94A3B8]">Sin carga aún esta semana</div>'}
+            </div>
+            <div class="card-elev p-3">
+              <div class="text-[11px] text-[#94A3B8] mb-1.5">Frescos para atacar</div>
+              ${freshTop.map(m => `<div class="text-xs py-0.5 text-[#CBD5E1] truncate">• ${escapeHtml(m.label)}</div>`).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // --- VISTA 2: ENTRENAR ---
+    function renderEntrenarView() {
+      const profile = getActiveProfile();
+      const filters = ['Todas', 'Hipertrofia', 'Funcional', 'MMA', 'Mixto'];
+      const visibleTpls = state.templates.filter(t => state.templateFilter === 'Todas' || t.etiqueta === state.templateFilter);
+      return `
+        <div class="flex items-center justify-between gap-2">
+          <div><h2 class="text-base font-bold">Tus Plantillas</h2><p class="text-xs text-[#94A3B8]">Sin límites · ${escapeHtml(profile.nombre)}</p></div>
+          <button type="button" data-action="open-new-tpl" class="btn-accent px-3 py-2 text-xs flex items-center gap-1.5 shrink-0"><i data-lucide="plus" class="w-4 h-4"></i> Nueva</button>
+        </div>
+        <button type="button" data-action="open-smart-gen" class="w-full card-elev p-3.5 flex items-center justify-between gap-3 border-[#E63946]/40">
+          <div class="flex items-center gap-3 text-left">
+            <div class="w-9 h-9 rounded-xl bg-[#E63946]/15 text-[#E63946] flex items-center justify-center shrink-0"><i data-lucide="zap" class="w-5 h-5"></i></div>
+            <div><div class="text-sm font-semibold">Generar sesión inteligente</div><div class="text-[11px] text-[#94A3B8]">Cruza tu equipo activo + músculos frescos</div></div>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-[#94A3B8]"></i>
+        </button>
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+          ${filters.map(f => `<button type="button" data-action="filter-tpl" data-val="${f}" class="px-3 py-1.5 rounded-full text-xs font-medium shrink-0 ${state.templateFilter === f ? 'bg-[#E63946] text-white' : 'bg-[#171A21] text-[#94A3B8] border border-[#282E3A]'}">${f}</button>`).join('')}
+        </div>
+        <div class="space-y-3">
+          ${visibleTpls.map(tpl => {
+            const schedLabel = tpl.modo_programacion === 'dias' && tpl.dias_semana?.length ? tpl.dias_semana.map(d => DAYS_ES[d]).join(' · ') : `Rotación #${tpl.orden_rotacion || 1}`;
+            const missing = tpl.ejercicios_config.filter(c => !isExerciseCompatible(getExercise(c.ejercicio_id), profile)).length;
+            return `
+              <div class="card p-4 space-y-2.5">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <div class="flex items-center gap-2"><h3 class="text-sm font-bold">${escapeHtml(tpl.nombre)}</h3><span class="px-2 py-0.5 rounded-md bg-[#1F242D] text-[10px] font-medium text-[#CBD5E1]">${escapeHtml(tpl.etiqueta)}</span></div>
+                    <p class="text-[11px] text-[#94A3B8] mt-0.5">${schedLabel} · ${tpl.ejercicios_config.length} ejercicios</p>
+                  </div>
+                  <div class="flex items-center gap-1">
+                    <button type="button" data-action="edit-tpl" data-id="${tpl.id}" class="p-1.5 rounded-lg text-[#94A3B8] hover:text-white"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                    <button type="button" data-action="delete-tpl" data-id="${tpl.id}" class="p-1.5 rounded-lg text-[#94A3B8] hover:text-[#E63946]"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                  </div>
+                </div>
+                <div class="text-xs text-[#94A3B8] space-y-0.5">
+                  ${tpl.ejercicios_config.slice(0, 4).map(c => {
+                    const ex = getExercise(c.ejercicio_id); const ok = isExerciseCompatible(ex, profile);
+                    return `<div class="flex items-center justify-between"><span class="truncate ${ok ? '' : 'text-amber-300'}">${ok ? '•' : '⚠'} ${escapeHtml(ex ? ex.nombre : c.ejercicio_id)}</span><span class="font-mono text-[11px] shrink-0 ml-2">${c.series}×</span></div>`;
+                  }).join('')}
+                </div>
+                ${missing > 0 ? `<div class="text-[11px] text-amber-300">⚠ ${missing} ejercicio(s) sustituibles al iniciar</div>` : ''}
+                <button type="button" data-action="start-tpl" data-id="${tpl.id}" class="btn-accent w-full py-2 text-xs">Iniciar rutina</button>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    // --- VISTA SESIÓN EN VIVO (CON MODO RETORNO AUTOMÁTICO >14 DÍAS) ---
+    function renderLiveSessionView() {
+      const ses = state.activeSession;
+      const profile = getActiveProfile();
+      const totalVol = ses.items.reduce((acc, it) => acc + it.sets.reduce((s, r) => s + (r.completada ? (parseFloat(r.peso_kg)||0) * (parseInt(r.reps)||0) : 0), 0), 0);
+      return `
+        <div class="card p-3.5 space-y-3 border-[#E63946]/40">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-[10px] uppercase tracking-wider text-[#E63946] font-semibold">Sesión en vivo</div>
+              <h2 class="text-base font-bold truncate">${escapeHtml(ses.nombre)}</h2>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-action="toggle-return-mode" class="px-2 py-1.5 rounded-xl text-[10px] font-semibold border ${state.returnModeManual ? 'bg-amber-500/20 text-amber-300 border-amber-500/50' : 'bg-[#1F242D] text-[#94A3B8] border-[#282E3A]'}" title="Modo Retorno (75–80%)">Retorno</button>
+              <button type="button" data-action="toggle-sound" class="btn-ghost p-2"><i data-lucide="${state.soundOn ? 'volume-2' : 'volume-x'}" class="w-4 h-4"></i></button>
+              <button type="button" data-action="open-finish-session" class="btn-accent px-3 py-1.5 text-xs">Finalizar</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-center">
+            <div class="card-elev py-2 px-3"><div class="text-[10px] text-[#94A3B8]">Duración</div><div id="live-elapsed" class="text-sm font-mono font-bold">00:00</div></div>
+            <div class="card-elev py-2 px-3"><div class="text-[10px] text-[#94A3B8]">Volumen</div><div class="text-sm font-mono font-bold">${Math.round(totalVol).toLocaleString('es-PE')} kg</div></div>
+          </div>
+          <div id="live-timer-box" class="${state.restTimer.active ? '' : 'hidden'} bg-[#0F1217] border border-[#E63946]/60 rounded-xl p-3 flex items-center justify-between gap-2">
+            <div>
+              <div id="live-timer-label" class="text-[10px] uppercase tracking-wider text-[#E63946] font-semibold">${escapeHtml(state.restTimer.label)}</div>
+              <div id="live-timer-val" class="text-xl font-mono font-extrabold">00:00</div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-action="timer-adj" data-delta="-15" class="btn-ghost px-2.5 py-1.5 text-xs">-15s</button>
+              <button type="button" data-action="timer-adj" data-delta="15" class="btn-ghost px-2.5 py-1.5 text-xs">+15s</button>
+              <button type="button" data-action="timer-stop" class="btn-ghost px-2.5 py-1.5 text-xs text-[#E63946]">Saltar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          ${ses.items.map((item, idx) => {
+            const ex = getExercise(item.ejercicio_id);
+            const compat = isExerciseCompatible(ex, profile);
+            const prev = getLastPerformanceDetail(item.ejercicio_id);
+            const showReturn = prev && prev.peso_kg > 0 && (prev.daysAgo >= 14 || state.returnModeManual);
+            const retLow = showReturn ? Math.round(prev.peso_kg * 0.75 * 2) / 2 : 0;
+            const retHigh = showReturn ? Math.round(prev.peso_kg * 0.8 * 2) / 2 : 0;
+            const isRounds = ex?.modo_registro === 'rounds';
+            const isTime = ex?.modo_registro?.includes('tiempo');
+            const isBodyweight = ex?.modo_registro?.startsWith('corporal');
+            return `
+              <div class="card p-3.5 space-y-2.5 ${compat ? '' : 'border-amber-500/50'}">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      ${item.superserie ? `<span class="px-1.5 py-0.5 rounded bg-[#E63946]/20 text-[#E63946] text-[10px] font-bold">SS-${escapeHtml(item.superserie)}</span>` : ''}
+                      <h3 class="text-sm font-bold leading-snug">${escapeHtml(ex ? ex.nombre : item.ejercicio_id)}</h3>
+                    </div>
+                    <div class="text-[11px] text-[#94A3B8] mt-0.5 flex items-center gap-2 flex-wrap">
+                      <span>${prev ? 'Ant: ' + escapeHtml(prev.text) : 'Sin marca previa'}</span>
+                      <span>· Desc ${item.descanso_seg}s</span>
+                    </div>
+                    ${showReturn ? `<div class="text-[11px] text-amber-300 mt-1">Modo Retorno (75–80%): sugerido ${retLow}–${retHigh} kg</div>` : ''}
+                  </div>
+                  <button type="button" data-action="open-substitute" data-idx="${idx}" class="px-2.5 py-1 rounded-lg text-[11px] font-medium shrink-0 ${compat ? 'bg-[#1F242D] text-[#CBD5E1] border border-[#282E3A]' : 'bg-amber-500/20 text-amber-300 border border-amber-500/40'}">Sustituir</button>
+                </div>
+                ${isRounds ? `
+                  <div class="flex items-center gap-2 bg-[#0F1217] rounded-xl p-2 border border-[#282E3A]">
+                    <button type="button" data-action="start-mma-round" data-sec="180" class="btn-accent flex-1 py-1.5 text-xs">Round 3:00</button>
+                    <button type="button" data-action="start-mma-round" data-sec="300" class="btn-ghost flex-1 py-1.5 text-xs">Round 5:00</button>
+                    <button type="button" data-action="start-rest-manual" data-sec="${item.descanso_seg}" class="btn-ghost px-2.5 py-1.5 text-xs">Desc ${item.descanso_seg}s</button>
+                  </div>
+                ` : ''}
+                <div class="grid grid-cols-12 gap-1.5 text-[10px] text-[#94A3B8] font-medium px-1">
+                  <div class="col-span-1 text-center">#</div>
+                  <div class="col-span-4">${isRounds ? 'Duración (s)' : (isBodyweight ? 'Lastre kg' : 'Peso kg')}</div>
+                  <div class="col-span-3">${isRounds ? 'Rnd' : (isTime ? 'Seg' : 'Reps')}</div>
+                  <div class="col-span-2 text-center">RPE</div>
+                  <div class="col-span-2 text-center">OK</div>
+                </div>
+                <div class="space-y-1.5">
+                  ${item.sets.map((st, sIdx) => `
+                    <div class="grid grid-cols-12 gap-1.5 items-center p-1 rounded-xl ${st.completada ? 'bg-[#E63946]/10' : ''}">
+                      <div class="col-span-1 text-center text-xs font-mono text-[#94A3B8]">${sIdx + 1}</div>
+                      <div class="col-span-4"><input type="number" step="0.5" min="0" inputmode="decimal" data-live-input="peso" data-idx="${idx}" data-sidx="${sIdx}" value="${isRounds ? (st.segundos || 180) : (st.peso_kg ?? '')}" placeholder="${isRounds ? '180' : '0'}" class="w-full text-center py-1.5 text-xs font-mono"></div>
+                      <div class="col-span-3"><input type="number" step="1" min="0" inputmode="numeric" data-live-input="reps" data-idx="${idx}" data-sidx="${sIdx}" value="${isRounds ? (st.rounds || 1) : (isTime ? (st.segundos ?? '') : (st.reps ?? ''))}" placeholder="${isTime ? '45' : '10'}" class="w-full text-center py-1.5 text-xs font-mono"></div>
+                      <div class="col-span-2"><button type="button" data-action="cycle-rpe" data-idx="${idx}" data-sidx="${sIdx}" class="w-full py-1.5 rounded-lg text-[11px] font-mono border border-[#282E3A] bg-[#0F1217] ${st.rpe ? 'text-[#E63946] font-bold' : 'text-[#64748B]'}">${st.rpe ? st.rpe : '—'}</button></div>
+                      <div class="col-span-2 flex justify-center"><button type="button" data-action="toggle-set" data-idx="${idx}" data-sidx="${sIdx}" class="w-9 h-8 rounded-lg flex items-center justify-center ${st.completada ? 'bg-[#E63946] text-white' : 'bg-[#1F242D] text-[#94A3B8] border border-[#282E3A]'}"><i data-lucide="check" class="w-4 h-4"></i></button></div>
+                    </div>
+                  `).join('')}
+                </div>
+                <div class="flex items-center justify-between pt-1">
+                  <button type="button" data-action="add-set" data-idx="${idx}" class="text-xs text-[#CBD5E1] font-medium flex items-center gap-1"><i data-lucide="plus" class="w-3.5 h-3.5 text-[#E63946]"></i> Agregar serie</button>
+                  <button type="button" data-action="remove-live-ex" data-idx="${idx}" class="text-[11px] text-[#64748B]">Quitar</button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+        <div class="flex gap-2 pt-1">
+          <button type="button" data-action="open-add-live-ex" class="btn-ghost flex-1 py-2.5 text-xs flex items-center justify-center gap-1.5"><i data-lucide="plus" class="w-4 h-4"></i> Añadir ejercicio</button>
+          <button type="button" data-action="cancel-session" class="btn-ghost px-3.5 py-2.5 text-xs text-[#E63946]">Descartar</button>
+        </div>
+      `;
+    }
+
+    // --- VISTA 3: NUTRICIÓN (CON TOGGLE BARRAS ↔ ANILLOS CIRCULARES + PERFIL FÍSICO) ---
+    function renderNutricionView() {
+      const dateStr = state.nutriDate;
+      const isToday = dateStr === todayISO();
+      const t = getDailyNutritionTotals(dateStr);
+      const g = state.nutriGoals;
+      const bp = state.bodyProfile;
+      const rem = Math.round(g.kcal_objetivo - t.kcal);
+      const pct = (val, target) => Math.min(100, Math.round((val / Math.max(1, target)) * 100));
+      const wt = computeWeightTrend();
+      const dayWater = state.waterLogs[dateStr] || { agua_ml: 0, suplementos_marcados: [] };
+      const isCircular = bp.vista_nutricion === 'circular';
+
+      return `
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <button type="button" data-action="nutri-day-shift" data-delta="-1" class="btn-ghost p-1.5"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+            <span class="text-sm font-bold px-1">${isToday ? 'Hoy' : dateStr}</span>
+            <button type="button" data-action="nutri-day-shift" data-delta="1" class="btn-ghost p-1.5"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" data-action="open-barcode-scanner" class="btn-ghost px-2.5 py-1.5 text-xs flex items-center gap-1"><i data-lucide="scan-barcode" class="w-3.5 h-3.5 text-[#E63946]"></i> Código</button>
+            <button type="button" data-action="open-body-profile" class="btn-ghost px-2.5 py-1.5 text-xs flex items-center gap-1"><i data-lucide="user-cog" class="w-3.5 h-3.5 text-[#CBD5E1]"></i> Perfil</button>
+          </div>
+        </div>
+
+        <section class="card p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] uppercase tracking-wider text-[#E63946] font-semibold">${escapeHtml(g.objetivo_tipo)} · Objetivo fijo</span>
+            <button type="button" data-action="toggle-nutri-view" class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#0F1217] border border-[#282E3A] text-[10px] font-medium text-[#CBD5E1]">
+              <i data-lucide="${isCircular ? 'bar-chart-2' : 'pie-chart'}" class="w-3 h-3 text-[#E63946]"></i>
+              ${isCircular ? 'Ver barras' : 'Ver circular'}
+            </button>
+          </div>
+
+          ${isCircular ? `
+            <!-- VISTA CIRCULAR / ANILLOS -->
+            <div class="flex items-center justify-around py-1 gap-3">
+              ${renderRingSVG(pct(t.kcal, g.kcal_objetivo), 112, 10, '#E63946', Math.round(t.kcal), `/ ${g.kcal_objetivo} kcal`)}
+              <div class="grid grid-cols-3 gap-2">
+                <div class="flex flex-col items-center gap-1">
+                  ${renderRingSVG(pct(t.prot, g.proteina_g), 62, 6, '#10B981', Math.round(t.prot)+'g', '')}
+                  <span class="text-[10px] text-emerald-400 font-semibold">Prot</span>
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                  ${renderRingSVG(pct(t.carb, g.carbos_g), 62, 6, '#F59E0B', Math.round(t.carb)+'g', '')}
+                  <span class="text-[10px] text-amber-400 font-semibold">Carb</span>
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                  ${renderRingSVG(pct(t.grasa, g.grasas_g), 62, 6, '#A78BFA', Math.round(t.grasa)+'g', '')}
+                  <span class="text-[10px] text-violet-400 font-semibold">Gras</span>
+                </div>
+              </div>
+            </div>
+            <div class="text-center text-xs text-[#94A3B8]">
+              ${rem >= 0 ? `Te faltan <strong class="text-[#F1F5F9]">${rem} kcal</strong> hoy` : `Exceso de <strong class="text-[#E63946]">${Math.abs(rem)} kcal</strong>`}
+            </div>
+          ` : `
+            <!-- VISTA BARRAS -->
+            <div class="flex items-baseline justify-between">
+              <div class="text-2xl font-extrabold font-mono">${Math.round(t.kcal)} <span class="text-xs font-normal text-[#94A3B8]">/ ${g.kcal_objetivo} kcal</span></div>
+              <div class="text-right">
+                <div class="text-xs font-bold font-mono ${rem < 0 ? 'text-[#E63946]' : 'text-[#F1F5F9]'}">${rem >= 0 ? rem : '+' + Math.abs(rem)}</div>
+                <div class="text-[10px] text-[#94A3B8]">${rem >= 0 ? 'kcal restantes' : 'kcal extra'}</div>
+              </div>
+            </div>
+            <div class="h-2.5 rounded-full bg-[#0F1217] overflow-hidden"><div class="h-full rounded-full bg-[#E63946]" style="width:${pct(t.kcal, g.kcal_objetivo)}%"></div></div>
+            <div class="grid grid-cols-3 gap-2.5 pt-1">
+              <div class="card-elev p-2.5 space-y-1">
+                <div class="flex justify-between text-[10px]"><span class="text-emerald-400 font-semibold">Prot</span><span class="font-mono text-[#CBD5E1]">${Math.round(t.prot)}/${g.proteina_g}g</span></div>
+                <div class="h-1.5 rounded-full bg-[#0F1217] overflow-hidden"><div class="h-full bg-emerald-400 rounded-full" style="width:${pct(t.prot, g.proteina_g)}%"></div></div>
+              </div>
+              <div class="card-elev p-2.5 space-y-1">
+                <div class="flex justify-between text-[10px]"><span class="text-amber-400 font-semibold">Carb</span><span class="font-mono text-[#CBD5E1]">${Math.round(t.carb)}/${g.carbos_g}g</span></div>
+                <div class="h-1.5 rounded-full bg-[#0F1217] overflow-hidden"><div class="h-full bg-amber-400 rounded-full" style="width:${pct(t.carb, g.carbos_g)}%"></div></div>
+              </div>
+              <div class="card-elev p-2.5 space-y-1">
+                <div class="flex justify-between text-[10px]"><span class="text-violet-400 font-semibold">Gras</span><span class="font-mono text-[#CBD5E1]">${Math.round(t.grasa)}/${g.grasas_g}g</span></div>
+                <div class="h-1.5 rounded-full bg-[#0F1217] overflow-hidden"><div class="h-full bg-violet-400 rounded-full" style="width:${pct(t.grasa, g.grasas_g)}%"></div></div>
+              </div>
+            </div>
+          `}
+
+          ${g.mostrar_agua_supl ? `
+            <div class="pt-2 border-t border-[#282E3A] flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] text-[#94A3B8]">Agua: <strong class="text-[#CBD5E1] font-mono">${(dayWater.agua_ml/1000).toFixed(2)}L</strong></span>
+                <button type="button" data-action="add-water" data-ml="250" class="px-2 py-0.5 rounded-lg bg-[#0F1217] border border-[#282E3A] text-[10px]">+250ml</button>
+              </div>
+              <div class="flex items-center gap-1">
+                ${(g.suplementos || []).map(sp => {
+                  const on = (dayWater.suplementos_marcados || []).includes(sp);
+                  return `<button type="button" data-action="toggle-supp" data-val="${escapeHtml(sp)}" class="px-2 py-0.5 rounded-lg text-[10px] ${on ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-[#0F1217] text-[#94A3B8] border border-[#282E3A]'}">${on ? '✓ ' : ''}${escapeHtml(sp)}</button>`;
+                }).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </section>
+
+        <div class="space-y-2.5">
+          ${MEAL_BLOCKS.map(block => {
+            const entries = state.foodLogs.filter(x => x.fecha_dia === dateStr && x.bloque === block);
+            const bKcal = Math.round(entries.reduce((s, x) => s + (parseFloat(x.kcal)||0), 0));
+            return `
+              <section class="card p-3.5 space-y-2">
+                <div class="flex items-center justify-between">
+                  <div><span class="text-sm font-bold">${block}</span><span class="text-xs font-mono text-[#94A3B8] ml-2">${bKcal} kcal</span></div>
+                  <button type="button" data-action="open-add-food" data-block="${block}" class="px-2.5 py-1 rounded-lg bg-[#E63946]/15 text-[#E63946] text-xs font-semibold flex items-center gap-1"><i data-lucide="plus" class="w-3.5 h-3.5"></i> Añadir</button>
+                </div>
+                ${entries.length ? `<div class="space-y-1.5">${entries.map(en => `
+                  <div class="flex items-center justify-between gap-2 bg-[#0F1217] px-2.5 py-2 rounded-xl border border-[#282E3A]">
+                    <div class="min-w-0">
+                      <div class="text-xs font-medium truncate">${escapeHtml(en.nombre)}</div>
+                      <div class="text-[10px] text-[#94A3B8] font-mono">${en.porcion_label ? escapeHtml(en.porcion_label) + ' · ' : ''}P:${Math.round(en.proteina_g)}g · C:${Math.round(en.carbos_g)}g · G:${Math.round(en.grasas_g)}g</div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <span class="text-xs font-mono font-bold">${Math.round(en.kcal)}</span>
+                      <button type="button" data-action="del-food-log" data-id="${en.id}" class="text-[#64748B] hover:text-[#E63946] text-xs">✕</button>
+                    </div>
+                  </div>
+                `).join('')}</div>` : '<div class="text-[11px] text-[#64748B]">Sin registros</div>'}
+              </section>
+            `;
+          }).join('')}
+        </div>
+
+        <section class="card p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div><h3 class="text-sm font-bold">Peso corporal y tendencia</h3><p class="text-[11px] text-[#94A3B8]">Promedio 7 días + Auto-Coach</p></div>
+            <button type="button" data-action="open-weight-modal" class="btn-ghost px-3 py-1.5 text-xs">+ Peso</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div class="card-elev p-2.5"><div class="text-[10px] text-[#94A3B8]">Último registro</div><div class="text-base font-mono font-bold">${wt.latest ? wt.latest.peso_kg.toFixed(1) + ' kg' : '—'}</div></div>
+            <div class="card-elev p-2.5"><div class="text-[10px] text-[#94A3B8]">Tendencia 7 días</div><div class="text-base font-mono font-bold text-[#E63946]">${wt.avg7 ? wt.avg7.toFixed(1) + ' kg' : '—'}</div></div>
+          </div>
+          <p class="text-xs text-[#CBD5E1] bg-[#0F1217] rounded-xl px-3 py-2 border border-[#282E3A]">${escapeHtml(wt.advice)}</p>
+        </section>
+      `;
+    }
+
+    // --- VISTA 4: PROGRESO AVANZADO (MAPA 18 ZONAS + 1RM + PESO + CALENDARIO + BITÁCORA MMA) ---
+    function renderProgresoView() {
+      const { totals, details } = computeMuscleLoad(7);
+      const sel = state.selectedMuscle;
+      const selInfo = sel ? MUSCLE_MAP[sel] : null;
+      const selLoad = sel ? totals[sel] : 0;
+      const selExercises = sel ? Object.entries(details[sel] || {}).sort((a,b) => b[1] - a[1]) : [];
+      const c = id => getHeatColor(totals[id] || 0);
+      const cls = id => `muscle-zone ${sel === id ? 'is-selected' : ''}`;
+
+      // Calendario últimos 28 días
+      const sessionDays = new Set(state.sessions.map(s => (s.fecha || '').slice(0, 10)));
+      const calDays = [];
+      for (let i = 27; i >= 0; i--) {
+        const d = new Date(Date.now() - i * 86400000);
+        const iso = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+        calDays.push({ day: d.getDate(), active: sessionDays.has(iso) });
+      }
+
+      const rmPts = getExerciseHistory1RM(state.progressExerciseId);
+      const mmaLogs = state.sessions.filter(s => (s.notas_mma || '').trim() || (s.molestias || '').trim());
+
+      return `
+        <!-- MAPA CORPORAL 18 ZONAS -->
+        <section class="card p-4 space-y-3">
+          <div><h2 class="text-sm font-bold">Mapa de ataque muscular (7 días)</h2><p class="text-[11px] text-[#94A3B8]">Siluetas esculpidas · 18 zonas (Gym + MMA)</p></div>
+          <div class="flex items-center justify-between text-[10px] text-[#94A3B8] px-1">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#262B35] inline-block"></span>Fresco</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#CA8A04] inline-block"></span>Ligero</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#EA580C] inline-block"></span>Óptimo</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#E63946] inline-block"></span>Alto</span>
+          </div>
+          <div class="bg-[#0F1217] rounded-2xl p-3 border border-[#282E3A]">
+            <svg viewBox="0 0 380 310" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+              <text x="95" y="14" text-anchor="middle" fill="#94A3B8" font-size="10" font-weight="600">VISTA FRONTAL</text>
+              <text x="285" y="14" text-anchor="middle" fill="#94A3B8" font-size="10" font-weight="600">VISTA ESPALDA</text>
+              <path d="M84,26 C84,18 106,18 106,26 C107,35 104,44 95,46 C86,44 83,35 84,26 Z" fill="#1C212B" stroke="#333B4A" stroke-width="1"/>
+              <path data-muscle="cuello" class="${cls('cuello')}" d="M87,45 L103,45 L106,57 L84,57 Z" fill="${c('cuello')}" stroke="#0D0F12" stroke-width="1"/>
+              <path data-muscle="espalda_alta" class="${cls('espalda_alta')}" d="M84,55 L70,61 L83,61 Z M106,55 L120,61 L107,61 Z" fill="${c('espalda_alta')}" stroke="#0D0F12" stroke-width="0.9"/>
+              <path data-muscle="hombro_lat" class="${cls('hombro_lat')}" d="M56,63 C51,69 51,78 55,84 L62,81 L63,63 Z M134,63 C139,69 139,78 135,84 L128,81 L127,63 Z" fill="${c('hombro_lat')}" stroke="#0D0F12" stroke-width="1"/>
+              <path data-muscle="hombro_ant" class="${cls('hombro_ant')}" d="M63,61 L74,62 L73,79 L62,80 Z M127,61 L116,62 L117,79 L128,80 Z" fill="${c('hombro_ant')}" stroke="#0D0F12" stroke-width="1"/>
+              <path data-muscle="pectoral" class="${cls('pectoral')}" d="M75,62 L94,63 L94,86 C86,87 77,85 74,79 Z M115,62 L96,63 L96,86 C104,87 113,85 116,79 Z" fill="${c('pectoral')}" stroke="#0D0F12" stroke-width="1"/>
+              <path data-muscle="biceps" class="${cls('biceps')}" d="M55,85 L68,83 C70,96 67,108 62,116 L52,113 C51,103 52,93 55,85 Z M135,85 L122,83 C120,96 123,108 128,116 L138,113 C139,103 138,93 135,85 Z" fill="${c('biceps')}" stroke="#0D0F12" stroke-width="1"/>
+              <path data-muscle="antebrazo" class="${cls('antebrazo')}" d="M51,115 L62,117 C60,131 55,144 50,154 L43,152 C45,139 48,127 51,115 Z M139,115 L128,117 C130,131 135,144 140,154 L147,152 C145,139 142,127 139,115 Z" fill="${c('antebrazo')}" stroke="#0D0F12" stroke-width="1"/>
+              <path data-muscle="abdomen" class="${cls('abdomen')}" d="M84,88 L106,88 L104,138 L95,143 L86,138 Z" fill="${c('abdomen')}" stroke="#0D0F12" stroke-width="1"/>
+              <path data-muscle="oblicuos" class="${cls('oblicuos')}" d="M74,87 L83,88 L85,136 L75,130 C73,116 73,100 74,87 Z M116,87 L107,88 L105,136 L115,130 C117,116 117,100 116,87 Z" fill="${c('oblicuos')}" stroke="#0D0F12" stroke-width="1"/>
+              <path data-muscle="cuadriceps" class="${cls('cuadriceps')}" d="M73,139 L93,146 L91,208 C84,212 75,210 72,203 C68,182 69,158 73,139 Z M117,139 L97,146 L99,208 C106,212 115,210 118,203 C122,182 121,158 117,139 Z" fill="${c('cuadriceps')}" stroke="#0D0F12" stroke-width="1"/>
+              <ellipse cx="81" cy="214" rx="7" ry="5" fill="#1C212B"/><ellipse cx="109" cy="214" rx="7" ry="5" fill="#1C212B"/>
+              <path data-muscle="tibial_anterior" class="${cls('tibial_anterior')}" d="M74,221 L88,221 C88,244 86,266 84,284 L75,284 C73,264 72,242 74,221 Z M102,221 L116,221 C118,242 117,264 115,284 L106,284 C104,266 102,244 102,221 Z" fill="${c('tibial_anterior')}" stroke="#0D0F12" stroke-width="1"/>
+              <path d="M274,26 C274,18 296,18 296,26 C297,35 294,44 285,46 C276,44 273,35 274,26 Z" fill="#1C212B" stroke="#333B4A" stroke-width="1"/>
+              <path data-muscle="cuello" class="${cls('cuello')}" d="M277,45 L293,45 L296,55 L274,55 Z" fill="${c('cuello')}" stroke="#0D0F12" stroke-width="1"/>
+              <path data-muscle="espalda_alta" class="${cls('espalda_alta')}" d="M274,55 L296,55 L311,64 L301,92 L285,99 L269,92 L259,64 Z" fill="${c('espalda_alta')}" stroke="#0D0F12" stroke-width="1"/>
+              <path data-muscle="hombro_post" class="${cls('hombro_post')}" d="M245,63 C251,59 258,60 262,65 L264,82 L248,83 C243,77 242,69 245,63 Z M325,63 C319,59 312,60 308,65 L306,82 L322,83 C327,77 328,69 325,63 Z" fill="${c('hombro_post')}" stroke="#0D0F12" stroke-width="1"/>
+              <path data-muscle="dorsales" class="${cls('dorsales')}" d="M261,83 L272,94 L274,124 L264,120 C260,108 259,95 261,83 Z M309,83 L298,94 L296,124 L306,120 C310,108 311,95 309,83 Z" fill="${c('dorsales')}" stroke="#0D0F12" stroke-width="1"/>
+              <path data-muscle="lumbares" class="${cls('lumbares')}" d="M274,97 L285,101 L296,97 L295,132 L275,132 Z" fill="${c('lumbares')}" stroke="#0D0F12" stroke-width="1"/>
+              <path data-muscle="triceps" class="${cls('triceps')}" d="M246,85 L259,84 C260,97 257,108 252,116 L242,113 C241,103 243,93 246,85 Z M324,85 L311,84 C310,97 313,108 318,116 L328,113 C329,103 327,93 324,85 Z" fill="${c('triceps')}" stroke="#0D0F12" stroke-width="1"/>
+              <path data-muscle="antebrazo" class="${cls('antebrazo')}" d="M241,115 L252,117 C250,131 245,144 240,154 L233,152 C235,139 238,127 241,115 Z M329,115 L318,117 C320,131 325,144 330,154 L337,152 C335,139 332,127 329,115 Z" fill="${c('antebrazo')}" stroke="#0D0F12" stroke-width="1"/>
+              <path data-muscle="gluteos" class="${cls('gluteos')}" d="M263,134 L284,134 L284,163 C273,166 263,160 261,151 C260,144 261,138 263,134 Z M307,134 L286,134 L286,163 C297,166 307,160 309,151 C310,144 309,138 307,134 Z" fill="${c('gluteos')}" stroke="#0D0F12" stroke-width="1"/>
+              <path data-muscle="isquiotibiales" class="${cls('isquiotibiales')}" d="M262,164 L283,165 L281,213 L265,213 C261,197 260,179 262,164 Z M308,164 L287,165 L289,213 L305,213 C309,197 310,179 308,164 Z" fill="${c('isquiotibiales')}" stroke="#0D0F12" stroke-width="1"/>
+              <path data-muscle="pantorrillas" class="${cls('pantorrillas')}" d="M264,218 L281,218 C283,234 282,254 277,284 L267,284 C262,258 260,234 264,218 Z M289,218 L306,218 C310,234 308,258 303,284 L293,284 C288,254 287,234 289,218 Z" fill="${c('pantorrillas')}" stroke="#0D0F12" stroke-width="1"/>
+            </svg>
+          </div>
+          ${selInfo ? `
+            <div class="card-elev p-3 space-y-1.5 border-[#E63946]/50">
+              <div class="flex items-center justify-between"><span class="text-sm font-bold">${escapeHtml(selInfo.label)}</span><span class="text-xs font-mono font-bold ${getHeatLabel(selLoad).cls}">${selLoad.toFixed(1)} series ef.</span></div>
+              ${selExercises.length ? selExercises.map(([name, val]) => `<div class="flex justify-between text-xs text-[#CBD5E1]"><span class="truncate pr-2">• ${escapeHtml(name)}</span><span class="font-mono text-[#94A3B8]">+${val.toFixed(1)}</span></div>`).join('') : '<p class="text-xs text-[#94A3B8]">Sin carga en los últimos 7 días.</p>'}
+            </div>
+          ` : ''}
+        </section>
+
+        <!-- GRÁFICA 1RM POR EJERCICIO / VARIANTE -->
+        <section class="card p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold">Evolución 1RM</h3>
+            <select id="prog-ex-select" class="text-xs max-w-[200px]">
+              ${state.exercises.filter(e => e.modo_registro === 'peso_reps').map(e => `<option value="${e.id}" ${state.progressExerciseId===e.id?'selected':''}>${escapeHtml(e.nombre)}</option>`).join('')}
+            </select>
+          </div>
+          ${rmPts.length ? `<div class="relative h-44"><canvas id="chart-1rm"></canvas></div>` : `<p class="text-xs text-[#94A3B8] py-4 text-center">Registra series con peso en este ejercicio para ver tu curva de 1RM.</p>`}
+        </section>
+
+        <!-- GRÁFICA TENDENCIA DE PESO -->
+        <section class="card p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold">Tendencia de peso corporal</h3>
+            <button type="button" data-action="open-weight-modal" class="text-xs text-[#E63946] font-medium">+ Registrar</button>
+          </div>
+          ${state.weightLogs.length ? `<div class="relative h-40"><canvas id="chart-weight"></canvas></div>` : `<p class="text-xs text-[#94A3B8] py-3 text-center">Sin pesajes registrados todavía.</p>`}
+        </section>
+
+        <!-- CALENDARIO DE CONSTANCIA (28 DÍAS) -->
+        <section class="card p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold">Constancia (últimos 28 días)</h3>
+            <span class="text-xs font-mono text-[#E63946] font-bold">${calDays.filter(d=>d.active).length} días</span>
+          </div>
+          <div class="grid grid-cols-7 gap-1.5">
+            ${calDays.map(d => `<div class="h-7 rounded-lg flex items-center justify-center text-[10px] font-mono ${d.active ? 'bg-[#E63946] text-white font-bold' : 'bg-[#0F1217] text-[#64748B] border border-[#282E3A]'}">${d.day}</div>`).join('')}
+          </div>
+        </section>
+
+        <!-- BITÁCORA MMA Y MOLESTIAS -->
+        <section class="card p-4 space-y-2.5">
+          <h3 class="text-sm font-bold">Bitácora MMA y molestias</h3>
+          ${mmaLogs.length ? mmaLogs.slice(0, 8).map(s => `
+            <div class="card-elev p-3 space-y-1">
+              <div class="flex justify-between text-xs"><span class="font-bold">${escapeHtml(s.plantilla_nombre)}</span><span class="text-[#94A3B8]">${new Date(s.fecha).toLocaleDateString('es-PE', {day:'2-digit',month:'short'})}</span></div>
+              ${s.notas_mma ? `<div class="text-xs text-[#CBD5E1]">Técnica: ${escapeHtml(s.notas_mma)}</div>` : ''}
+              ${s.molestias ? `<div class="text-xs text-amber-300">Molestias: ${escapeHtml(s.molestias)}</div>` : ''}
+            </div>
+          `).join('') : '<p class="text-xs text-[#94A3B8]">Tus notas rápidas de sparring, técnica o molestias al cerrar sesión aparecerán aquí.</p>'}
+        </section>
+      `;
+    }
+
+    // --- VISTA 5: MÁS (PERFIL FÍSICO + CUENTA MULTIUSUARIO + EQUIPO + BIBLIOTECA) ---
+    function renderMasView() {
+      const bp = state.bodyProfile;
+      const bf = bp.grasa_pct ?? computeUSNavyBodyFat(bp);
+      const filteredEx = state.exercises.filter(e => {
+        const matchType = state.libraryFilter === 'Todos' || e.tipo === state.libraryFilter.toLowerCase();
+        const q = state.librarySearch.trim().toLowerCase();
+        return matchType && (!q || e.nombre.toLowerCase().includes(q) || Object.keys(e.musculos_pct).some(m => (MUSCLE_MAP[m]?.label||'').toLowerCase().includes(q)));
+      });
+
+      return `
+        <!-- CUENTA MULTIUSUARIO SUPABASE -->
+        <section class="card p-4 space-y-3 border-[#E63946]/35">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-bold">Cuenta y Nube (Multiusuario)</h2>
+              <p class="text-[11px] text-[#94A3B8]">${state.supabase.userEmail ? 'Conectado: ' + escapeHtml(state.supabase.userEmail) : 'Modo local — conéctala para sincronizar o compartir'}</p>
+            </div>
+            <span class="text-[10px] px-2 py-0.5 rounded-full ${state.supabase.accessToken ? 'bg-emerald-500/15 text-emerald-400' : 'bg-[#1F242D] text-[#94A3B8]'}">${state.supabase.accessToken ? 'En línea' : 'Local'}</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            ${state.supabase.accessToken
+              ? `<button type="button" data-action="logout-supabase" class="btn-ghost py-2 text-xs text-[#E63946]">Cerrar sesión</button>`
+              : `<button type="button" data-action="open-auth-modal" class="btn-accent py-2 text-xs">Iniciar / Crear cuenta</button>`}
+            <button type="button" data-action="open-supabase-modal" class="btn-ghost py-2 text-xs">Config. Servidor</button>
+          </div>
+        </section>
+
+        <!-- PERFIL FÍSICO Y % GRASA -->
+        <section class="card p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-bold">Mi Perfil Físico y Medidas</h2>
+              <p class="text-[11px] text-[#94A3B8]">${bp.altura_cm} cm · ${bp.edad} años · ${bf ? bf + '% grasa (US Navy)' : 'Sin % grasa aún'}</p>
+            </div>
+            <button type="button" data-action="open-body-profile" class="btn-ghost px-3 py-1.5 text-xs">Editar</button>
+          </div>
+        </section>
+
+        <!-- PERFILES DE EQUIPO -->
+        <section class="card p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div><h2 class="text-sm font-bold">Perfiles de Gimnasio</h2><p class="text-[11px] text-[#94A3B8]">Máquinas por local</p></div>
+            <button type="button" data-action="open-new-profile" class="btn-ghost px-2.5 py-1.5 text-xs">+ Local</button>
+          </div>
+          <div class="space-y-2">
+            ${state.profiles.map(p => `
+              <div class="card-elev p-3 flex items-center justify-between gap-2 ${p.es_activo ? 'border-[#E63946]' : ''}">
+                <div class="min-w-0"><div class="text-xs font-bold truncate">${escapeHtml(p.nombre)}</div><div class="text-[11px] text-[#94A3B8]">${p.equipos.length} herramientas</div></div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  ${p.es_activo ? '<span class="px-2 py-1 rounded-lg bg-[#E63946]/20 text-[#E63946] text-[10px] font-bold">Activo</span>' : `<button type="button" data-action="activate-profile" data-id="${p.id}" class="btn-ghost px-2.5 py-1 text-[11px]">Usar</button>`}
+                  <button type="button" data-action="edit-profile" data-id="${p.id}" class="btn-ghost p-1.5"><i data-lucide="settings-2" class="w-3.5 h-3.5"></i></button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- BIBLIOTECA DE EJERCICIOS -->
+        <section class="card p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold">Biblioteca (${state.exercises.length} ejercicios)</h2>
+            <button type="button" data-action="open-new-ex" class="btn-accent px-2.5 py-1.5 text-xs">+ Ejercicio</button>
+          </div>
+          <input type="text" id="lib-search-input" value="${escapeHtml(state.librarySearch)}" placeholder="Buscar ejercicio o músculo..." class="w-full">
+          <div class="flex gap-1.5">
+            ${['Todos','Fuerza','Funcional','MMA'].map(f => `<button type="button" data-action="filter-lib" data-val="${f}" class="px-2.5 py-1 rounded-full text-[11px] font-medium ${state.libraryFilter === f ? 'bg-[#E63946] text-white' : 'bg-[#0F1217] text-[#94A3B8] border border-[#282E3A]'}">${f}</button>`).join('')}
+          </div>
+          <div class="space-y-2 max-h-[220px] overflow-y-auto pr-1">
+            ${filteredEx.map(ex => `<div class="card-elev p-2.5"><div class="flex items-center justify-between gap-2"><span class="text-xs font-semibold">${escapeHtml(ex.nombre)}</span><span class="text-[10px] uppercase px-1.5 py-0.5 rounded bg-[#0F1217] text-[#CBD5E1]">${ex.tipo}</span></div><div class="text-[11px] text-[#94A3B8] mt-1">${escapeHtml(Object.entries(ex.musculos_pct).sort((a,b)=>b[1]-a[1]).map(([m,v])=>`${MUSCLE_MAP[m]?.label||m} ${v}%`).join(' · '))}</div></div>`).join('')}
+          </div>
+        </section>
+
+        <section class="card p-4 flex items-center justify-between gap-2">
+          <span class="text-xs text-[#94A3B8]">Respaldo manual completo</span>
+          <button type="button" data-action="export-json" class="btn-ghost px-3 py-1.5 text-xs">Exportar JSON</button>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // 8. MODALES (PERFIL FÍSICO + AUTH + NUTRICIÓN + ENTRENAMIENTO)
+    // =========================================================================
+    function openModal(html) {
+      document.getElementById('modal-root').innerHTML = `<div class="modal-backdrop" id="modal-backdrop"><div class="modal-sheet">${html}</div></div>`;
+      if (window.lucide) lucide.createIcons();
+      document.getElementById('modal-backdrop').addEventListener('click', e => { if (e.target.id === 'modal-backdrop') closeModal(); });
+    }
+    function closeModal() { stopBarcodeCamera(); document.getElementById('modal-root').innerHTML = ''; }
+
+    function openBodyProfileModal() {
+      const bp = state.bodyProfile;
+      const g = state.nutriGoals;
+      const bfEst = computeUSNavyBodyFat(bp);
+      openModal(`
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <div><h3 class="text-sm font-bold">Perfil Físico, % Grasa y Metas</h3><p class="text-[11px] text-[#94A3B8]">Personalizado a tu cuerpo y estilo de vida</p></div>
+            <button type="button" data-action="close-modal" class="text-[#94A3B8]"><i data-lucide="x" class="w-5 h-5"></i></button>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <input type="text" id="bp-name" value="${escapeHtml(bp.nombre)}" placeholder="Tu nombre" class="col-span-2 text-xs">
+            <select id="bp-sex" class="text-xs"><option value="M" ${bp.sexo==='M'?'selected':''}>Hombre</option><option value="F" ${bp.sexo==='F'?'selected':''}>Mujer</option></select>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <div><label class="text-[10px] text-[#94A3B8] block mb-1">Altura (cm)</label><input type="number" id="bp-alt" value="${bp.altura_cm}" class="w-full text-center text-xs font-mono"></div>
+            <div><label class="text-[10px] text-[#94A3B8] block mb-1">Peso (kg)</label><input type="number" step="0.1" id="bp-peso" value="${bp.peso_base_kg}" class="w-full text-center text-xs font-mono"></div>
+            <div><label class="text-[10px] text-[#94A3B8] block mb-1">Edad</label><input type="number" id="bp-edad" value="${bp.edad}" class="w-full text-center text-xs font-mono"></div>
+          </div>
+
+          <div class="card-elev p-3 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-[#E63946]">Medidas para % Grasa (US Navy)</span>
+              <span id="bp-bf-badge" class="text-xs font-mono font-bold text-[#CBD5E1]">${bfEst ? bfEst + '% grasa' : '—'}</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <div><label class="text-[10px] text-[#94A3B8] block mb-1">Cuello (cm)</label><input type="number" step="0.5" id="bp-cuello" value="${bp.cuello_cm || ''}" placeholder="39" class="w-full text-center text-xs font-mono"></div>
+              <div><label class="text-[10px] text-[#94A3B8] block mb-1">Cintura (cm)</label><input type="number" step="0.5" id="bp-cint" value="${bp.cintura_cm || ''}" placeholder="82" class="w-full text-center text-xs font-mono"></div>
+              <div><label class="text-[10px] text-[#94A3B8] block mb-1">Cadera (M)</label><input type="number" step="0.5" id="bp-cad" value="${bp.cadera_cm || ''}" placeholder="95" class="w-full text-center text-xs font-mono"></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="text-[10px] text-[#94A3B8] block mb-1">Estilo de vida / entreno</label>
+              <select id="bp-act" class="w-full text-xs">
+                <option value="1.30" ${bp.nivel_actividad==1.30?'selected':''}>Sedentario / Pausa</option>
+                <option value="1.45" ${bp.nivel_actividad==1.45?'selected':''}>3–4 días gym</option>
+                <option value="1.58" ${bp.nivel_actividad==1.58?'selected':''}>5–6 días (Gym + MMA)</option>
+                <option value="1.72" ${bp.nivel_actividad==1.72?'selected':''}>Muy intenso / doble turno</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-[10px] text-[#94A3B8] block mb-1">Fórmula calórica</label>
+              <select id="bp-formula" class="w-full text-xs">
+                <option value="mifflin" ${bp.formula_pref==='mifflin'?'selected':''}>Mifflin-St Jeor</option>
+                <option value="katch" ${bp.formula_pref==='katch'?'selected':''}>Katch-McArdle (% grasa)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <select id="bp-goal" class="text-xs">
+              <option value="deficit" ${g.objetivo_tipo==='deficit'?'selected':''}>Déficit (-400 kcal)</option>
+              <option value="mantenimiento" ${g.objetivo_tipo==='mantenimiento'?'selected':''}>Mantenimiento</option>
+              <option value="superavit" ${g.objetivo_tipo==='superavit'?'selected':''}>Superávit (+300 kcal)</option>
+            </select>
+            <button type="button" data-action="recalc-body-macros" class="btn-ghost text-xs">Recalcular metas</button>
+          </div>
+
+          <div class="grid grid-cols-4 gap-1.5">
+            <div><label class="text-[10px] text-[#94A3B8] block mb-1">Kcal</label><input type="number" id="ng-kcal" value="${g.kcal_objetivo}" class="w-full text-center text-xs font-mono"></div>
+            <div><label class="text-[10px] text-[#94A3B8] block mb-1">Prot</label><input type="number" id="ng-prot" value="${g.proteina_g}" class="w-full text-center text-xs font-mono"></div>
+            <div><label class="text-[10px] text-[#94A3B8] block mb-1">Carb</label><input type="number" id="ng-carb" value="${g.carbos_g}" class="w-full text-center text-xs font-mono"></div>
+            <div><label class="text-[10px] text-[#94A3B8] block mb-1">Gras</label><input type="number" id="ng-fat" value="${g.grasas_g}" class="w-full text-center text-xs font-mono"></div>
+          </div>
+
+          <label class="flex items-center justify-between bg-[#0F1217] p-2.5 rounded-xl border border-[#282E3A] text-xs cursor-pointer">
+            <span>Mostrar tira minimalista de agua y suplementos</span>
+            <input type="checkbox" id="ng-water" class="accent-[#E63946]" ${g.mostrar_agua_supl ? 'checked' : ''}>
+          </label>
+
+          <button type="button" data-action="save-body-profile" class="btn-accent w-full py-2.5 text-sm">Guardar perfil y metas</button>
+        </div>
+      `);
+    }
+
+    function openAuthModal() {
+      openModal(`
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <div><h3 class="text-sm font-bold">Acceso Multiusuario (Supabase Auth)</h3><p class="text-[11px] text-[#94A3B8]">Cada cuenta tiene sus propios datos 100% privados</p></div>
+            <button type="button" data-action="close-modal" class="text-[#94A3B8]"><i data-lucide="x" class="w-5 h-5"></i></button>
+          </div>
+          ${(!state.supabase.url || !state.supabase.anonKey) ? `<div class="text-xs text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded-xl p-2.5">Primero pega tu URL y Anon Key en <strong>Config. Servidor</strong>.</div>` : ''}
+          <input type="email" id="auth-email" class="w-full" placeholder="Correo electrónico">
+          <input type="password" id="auth-pass" class="w-full" placeholder="Contraseña (mín. 6 caracteres)">
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-action="do-auth-login" class="btn-accent py-2.5 text-xs">Iniciar sesión</button>
+            <button type="button" data-action="do-auth-signup" class="btn-ghost py-2.5 text-xs">Crear cuenta nueva</button>
+          </div>
+        </div>
+      `);
+    }
+
+    // Reutilizamos modales de comida, escáner, peso y entrenamiento (compactos)
+    let foodModalState = { block: 'Almuerzo', subtab: 'buscar', query: '', cat: 'Todos', selectedFoodId: null, grams: 150, portionLabel: '' };
+    function openAddFoodModal(block = 'Almuerzo', subtab = 'buscar') { foodModalState = { block, subtab, query: '', cat: 'Todos', selectedFoodId: null, grams: 150, portionLabel: '' }; renderAddFoodModal(); }
+    function renderAddFoodModal() {
+      const m = foodModalState; const selFood = m.selectedFoodId ? getFood(m.selectedFoodId) : null;
+      const cats = ['Todos', 'Plato Perú', 'Proteína', 'Carbohidrato', 'Grasa'];
+      const filteredFoods = state.foods.filter(f => (m.cat === 'Todos' || f.categoria === m.cat) && (!m.query.trim() || f.nombre.toLowerCase().includes(m.query.trim().toLowerCase())));
+      openModal(`
+        <div class="space-y-3">
+          <div class="flex items-center justify-between"><h3 class="text-sm font-bold">Añadir a ${escapeHtml(m.block)}</h3><button type="button" data-action="close-modal" class="text-[#94A3B8]"><i data-lucide="x" class="w-5 h-5"></i></button></div>
+          <div class="grid grid-cols-4 gap-1 bg-[#0F1217] p-1 rounded-xl border border-[#282E3A]">
+            ${[['buscar','Buscar'],['combos','Combos'],['escaner','Código'],['rapida','Rápida']].map(([k,lbl]) => `<button type="button" data-action="food-subtab" data-val="${k}" class="py-1.5 rounded-lg text-[11px] font-semibold ${m.subtab===k?'bg-[#E63946] text-white':'text-[#94A3B8]'}">${lbl}</button>`).join('')}
+          </div>
+          ${m.subtab === 'buscar' ? (selFood ? `
+            <div class="card-elev p-3.5 space-y-3 border-[#E63946]/50">
+              <div class="flex items-start justify-between gap-2"><div><div class="text-sm font-bold">${escapeHtml(selFood.nombre)}</div><div class="text-[11px] text-[#94A3B8]">${selFood.kcal_100g} kcal · P:${selFood.prot_100g}g C:${selFood.carb_100g}g G:${selFood.grasa_100g}g /100g</div></div><button type="button" data-action="food-deselect" class="text-xs text-[#E63946]">Cambiar</button></div>
+              <div class="flex flex-wrap gap-1.5">${(selFood.porciones||[]).map(p => `<button type="button" data-action="food-pick-portion" data-g="${p.g}" data-lbl="${escapeHtml(p.label)}" class="px-2.5 py-1 rounded-lg text-[11px] ${m.grams==p.g?'bg-[#E63946] text-white':'bg-[#0F1217] text-[#CBD5E1] border border-[#282E3A]'}">${escapeHtml(p.label)}</button>`).join('')}</div>
+              <div class="grid grid-cols-2 gap-2 items-center">
+                <div><label class="text-[10px] text-[#94A3B8] block mb-1">Gramos / ml</label><input type="number" id="fm-grams" value="${m.grams}" min="1" class="w-full font-mono text-center"></div>
+                <div class="card p-2.5 text-center"><div id="fm-prev-kcal" class="text-base font-mono font-extrabold text-[#E63946]">${Math.round(selFood.kcal_100g*m.grams/100)} kcal</div><div id="fm-prev-macros" class="text-[10px] font-mono text-[#CBD5E1]">P:${Math.round(selFood.prot_100g*m.grams/100)}g · C:${Math.round(selFood.carb_100g*m.grams/100)}g · G:${Math.round(selFood.grasa_100g*m.grams/100)}g</div></div>
+              </div>
+              <button type="button" data-action="confirm-add-food" class="btn-accent w-full py-2.5 text-sm">Agregar a ${escapeHtml(m.block)}</button>
+            </div>
+          ` : `
+            <input type="text" id="fm-search" value="${escapeHtml(m.query)}" placeholder="Buscar pollo, tallarines verdes, ají de fideos..." class="w-full">
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar">${cats.map(ct => `<button type="button" data-action="food-cat" data-val="${ct}" class="px-2.5 py-1 rounded-full text-[11px] shrink-0 ${m.cat===ct?'bg-[#E63946] text-white':'bg-[#0F1217] text-[#94A3B8] border border-[#282E3A]'}">${ct}</button>`).join('')}</div>
+            <div class="space-y-1.5 max-h-[260px] overflow-y-auto pr-1">${filteredFoods.map(f => `<button type="button" data-action="food-select" data-id="${f.id}" class="w-full card-elev p-2.5 text-left flex items-center justify-between gap-2"><div class="min-w-0"><div class="text-xs font-semibold truncate">${escapeHtml(f.nombre)}</div><div class="text-[10px] text-[#94A3B8]">${escapeHtml(f.categoria)} · P:${f.prot_100g}g /100g</div></div><span class="text-xs font-mono font-bold text-[#CBD5E1] shrink-0">${f.kcal_100g} kcal</span></button>`).join('')}</div>
+          `) : ''}
+          ${m.subtab === 'combos' ? `<div class="space-y-2">${state.combos.map(cb => `<button type="button" data-action="apply-combo" data-id="${cb.id}" class="w-full card-elev p-3 text-left flex items-center justify-between gap-2"><div class="text-xs font-bold truncate">${escapeHtml(cb.nombre)}</div><span class="text-xs font-semibold text-[#E63946] shrink-0">+ 1 toque</span></button>`).join('')}</div>` : ''}
+          ${m.subtab === 'escaner' ? `<div class="space-y-3"><div class="bg-[#0F1217] rounded-xl border border-[#282E3A] p-3 text-center space-y-2"><video id="barcode-video" class="w-full max-h-40 rounded-lg hidden object-cover" autoplay playsinline muted></video><p id="barcode-status" class="text-xs text-[#94A3B8]">Escanea o escribe el código EAN/UPC (Open Food Facts).</p><button type="button" data-action="start-camera-scan" class="btn-ghost px-3 py-1.5 text-xs">Activar cámara (HTTPS)</button></div><div class="flex gap-2"><input type="text" id="bc-manual-input" class="flex-1 font-mono" placeholder="Ej. 3017624010701"><button type="button" data-action="lookup-barcode" class="btn-accent px-4 text-xs">Buscar</button></div><div id="bc-result"></div></div>` : ''}
+          ${m.subtab === 'rapida' ? `<div class="space-y-2.5"><input type="text" id="qa-name" class="w-full" placeholder="Ej. Menú ejecutivo"><div class="grid grid-cols-2 gap-2"><input type="number" id="qa-kcal" class="font-mono" placeholder="Kcal"><input type="number" id="qa-prot" class="font-mono" placeholder="Proteína g"></div><div class="grid grid-cols-2 gap-2"><input type="number" id="qa-carb" class="font-mono" placeholder="Carbos g"><input type="number" id="qa-fat" class="font-mono" placeholder="Grasas g"></div><button type="button" data-action="confirm-quick-add" class="btn-accent w-full py-2.5 text-sm">Guardar entrada rápida</button></div>` : ''}
+        </div>
+      `);
+    }
+
+    let barcodeStream = null;
+    function stopBarcodeCamera() { if (barcodeStream) { barcodeStream.getTracks().forEach(t => t.stop()); barcodeStream = null; } clearInterval(window.__bcScanLoop); }
+    async function startCameraBarcodeScan() {
+      const status = document.getElementById('barcode-status'); const video = document.getElementById('barcode-video');
+      try {
+        barcodeStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+        video.srcObject = barcodeStream; video.classList.remove('hidden'); status.textContent = 'Apunta al código de barras...';
+        if ('BarcodeDetector' in window) {
+          const detector = new BarcodeDetector({ formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e'] });
+          window.__bcScanLoop = setInterval(async () => {
+            try { const codes = await detector.detect(video); if (codes.length && codes[0].rawValue) { stopBarcodeCamera(); document.getElementById('bc-manual-input').value = codes[0].rawValue; lookupBarcode(codes[0].rawValue); } } catch (e) {}
+          }, 500);
+        }
+      } catch (e) { status.textContent = 'Cámara requiere HTTPS en tu iPhone. Puedes buscar el código abajo.'; }
+    }
+    async function lookupBarcode(code) {
+      const clean = (code || '').trim(); const resBox = document.getElementById('bc-result');
+      if (!clean) { showToast('Ingresa un código'); return; }
+      const local = state.foods.find(f => f.codigo_barras === clean);
+      if (local) { foodModalState.subtab = 'buscar'; foodModalState.selectedFoodId = local.id; foodModalState.grams = 100; renderAddFoodModal(); return; }
+      resBox.innerHTML = '<div class="text-xs text-[#94A3B8] py-2">Consultando Open Food Facts...</div>';
+      try {
+        const r = await fetch(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(clean)}.json?fields=product_name,nutriments`);
+        const data = await r.json();
+        if (data.status === 1 && data.product) {
+          const n = data.product.nutriments || {};
+          const nf = { id: 'bc_' + clean, nombre: data.product.product_name || ('Producto ' + clean), categoria: 'Empaquetado', estado: 'empaquetado', codigo_barras: clean, kcal_100g: Math.round(n['energy-kcal_100g']||0), prot_100g: Math.round((n.proteins_100g||0)*10)/10, carb_100g: Math.round((n.carbohydrates_100g||0)*10)/10, grasa_100g: Math.round((n.fat_100g||0)*10)/10, porciones: [{label:'100 g',g:100}] };
+          state.foods.unshift(nf); saveState(); foodModalState.subtab = 'buscar'; foodModalState.selectedFoodId = nf.id; foodModalState.grams = 100; renderAddFoodModal(); showToast('Importado y guardado'); return;
+        }
+      } catch (e) {}
+      resBox.innerHTML = `<div class="card-elev p-3 space-y-2 border-amber-500/40"><div class="text-xs font-bold text-amber-300">No encontrado — guárdalo una sola vez (por 100 g)</div><input type="text" id="newbc-name" class="w-full text-xs" placeholder="Nombre del producto"><div class="grid grid-cols-4 gap-1.5"><input type="number" id="newbc-kcal" class="text-xs text-center" placeholder="Kcal"><input type="number" id="newbc-prot" class="text-xs text-center" placeholder="Prot"><input type="number" id="newbc-carb" class="text-xs text-center" placeholder="Carb"><input type="number" id="newbc-fat" class="text-xs text-center" placeholder="Gras"></div><button type="button" data-action="save-custom-barcode" data-code="${escapeHtml(clean)}" class="btn-accent w-full py-2 text-xs">Guardar y usar</button></div>`;
+    }
+
+    function openWeightModal() {
+      const latest = [...state.weightLogs].sort((a,b) => b.fecha_dia.localeCompare(a.fecha_dia))[0];
+      openModal(`<div class="space-y-3"><div class="flex items-center justify-between"><h3 class="text-sm font-bold">Registrar peso en ayunas</h3><button type="button" data-action="close-modal" class="text-[#94A3B8]"><i data-lucide="x" class="w-5 h-5"></i></button></div><div class="grid grid-cols-2 gap-2"><div><label class="text-[10px] text-[#94A3B8] block mb-1">Peso (kg)</label><input type="number" step="0.1" id="wt-kg" value="${latest ? latest.peso_kg : state.bodyProfile.peso_base_kg}" class="w-full font-mono"></div><div><label class="text-[10px] text-[#94A3B8] block mb-1">Cintura cm (opc.)</label><input type="number" step="0.5" id="wt-cint" value="${state.bodyProfile.cintura_cm || ''}" class="w-full font-mono"></div></div><button type="button" data-action="save-weight" class="btn-accent w-full py-2.5 text-sm">Guardar peso</button></div>`);
+    }
+
+    function openSubstituteModal(itemIdx) {
+      const item = state.activeSession.items[itemIdx]; const currentEx = getExercise(item.ejercicio_id); const profile = getActiveProfile();
+      const candidates = state.exercises.filter(e => e.id !== currentEx.id && ((currentEx.sustitutos_ids||[]).includes(e.id) || e.patron === currentEx.patron)).sort((a,b) => (isExerciseCompatible(b, profile)?1:0) - (isExerciseCompatible(a, profile)?1:0));
+      openModal(`<div class="space-y-3"><div class="flex items-center justify-between"><div><h3 class="text-sm font-bold">Sustituir ejercicio</h3><p class="text-xs text-[#94A3B8]">Original: ${escapeHtml(currentEx.nombre)}</p></div><button type="button" data-action="close-modal" class="text-[#94A3B8]"><i data-lucide="x" class="w-5 h-5"></i></button></div><div class="space-y-2">${candidates.map(cand => `<button type="button" data-action="apply-substitute" data-idx="${itemIdx}" data-newid="${cand.id}" class="w-full card-elev p-3 text-left flex items-center justify-between gap-2 ${isExerciseCompatible(cand,profile)?'':'opacity-60'}"><div class="min-w-0"><div class="text-xs font-bold truncate">${escapeHtml(cand.nombre)}</div><div class="text-[11px] text-[#94A3B8]">${isExerciseCompatible(cand,profile)?'Disponible en '+escapeHtml(profile.nombre):'Otro equipo'}</div></div><span class="text-xs font-semibold text-[#E63946] shrink-0">Elegir</span></button>`).join('') || '<p class="text-xs text-[#94A3B8]">Sin sustitutos directos.</p>'}</div></div>`);
+    }
+    function openSmartGeneratorModal() {
+      const profile = getActiveProfile();
+      openModal(`<div class="space-y-3.5"><div class="flex items-center justify-between"><h3 class="text-sm font-bold">Generador Inteligente</h3><button type="button" data-action="close-modal" class="text-[#94A3B8]"><i data-lucide="x" class="w-5 h-5"></i></button></div><p class="text-xs text-[#94A3B8]">Equipo activo: <strong>${escapeHtml(profile.nombre)}</strong>. Priorizará músculos frescos.</p><select id="sg-focus" class="w-full"><option value="mixto">Mixto (Fuerza + Funcional)</option><option value="fuerza">Hipertrofia</option><option value="funcional">Funcional / KB</option><option value="mma">MMA / Combate</option></select><select id="sg-count" class="w-full"><option value="4">4 ejercicios (~35 min)</option><option value="5" selected>5 ejercicios (~50 min)</option><option value="6">6 ejercicios (~65 min)</option></select><button type="button" data-action="run-smart-gen" class="btn-accent w-full py-2.5 text-sm">Crear e iniciar</button></div>`);
+    }
+    function openFinishSessionModal() {
+      const ses = state.activeSession; const dur = Math.floor((Date.now() - ses.startTs) / 1000);
+      let count = 0, vol = 0; ses.items.forEach(it => it.sets.forEach(st => { if (st.completada) { count++; vol += (parseFloat(st.peso_kg)||0)*(parseInt(st.reps)||0); } }));
+      openModal(`<div class="space-y-3.5"><div class="flex items-center justify-between"><h3 class="text-sm font-bold">Cerrar sesión (10 s)</h3><button type="button" data-action="close-modal" class="text-[#94A3B8]"><i data-lucide="x" class="w-5 h-5"></i></button></div><div class="grid grid-cols-3 gap-2 text-center"><div class="card-elev p-2.5"><div class="text-[10px] text-[#94A3B8]">Tiempo</div><div class="text-sm font-mono font-bold">${formatMMSS(dur)}</div></div><div class="card-elev p-2.5"><div class="text-[10px] text-[#94A3B8]">Series</div><div class="text-sm font-mono font-bold">${count}</div></div><div class="card-elev p-2.5"><div class="text-[10px] text-[#94A3B8]">Volumen</div><div class="text-sm font-mono font-bold">${Math.round(vol)} kg</div></div></div><input type="text" id="fin-notas" class="w-full" placeholder="Notas MMA / Técnica (opcional)"><input type="text" id="fin-molestias" class="w-full" placeholder="Molestias o golpes (opcional)"><button type="button" data-action="confirm-finish-session" class="btn-accent w-full py-2.5 text-sm">Guardar sesión</button></div>`);
+    }
+    function openTemplateEditorModal(tplId = null) {
+      const existing = tplId ? state.templates.find(t => t.id === tplId) : null;
+      window.__tplDraft = existing ? structuredClone(existing) : { id: 'tpl_' + Date.now(), nombre: '', etiqueta: 'Hipertrofia', modo_programacion: 'dias', dias_semana: [], orden_rotacion: state.templates.length + 1, ejercicios_config: [] };
+      renderTemplateEditorModal();
+    }
+    function renderTemplateEditorModal() {
+      const d = window.__tplDraft;
+      openModal(`<div class="space-y-3"><div class="flex items-center justify-between"><h3 class="text-sm font-bold">${d.nombre ? 'Editar plantilla' : 'Nueva plantilla'}</h3><button type="button" data-action="close-modal" class="text-[#94A3B8]"><i data-lucide="x" class="w-5 h-5"></i></button></div><div class="grid grid-cols-3 gap-2"><input type="text" id="tpl-ed-name" value="${escapeHtml(d.nombre)}" placeholder="Nombre" class="col-span-2"><select id="tpl-ed-tag">${['Hipertrofia','Funcional','MMA','Mixto'].map(t=>`<option value="${t}" ${d.etiqueta===t?'selected':''}>${t}</option>`).join('')}</select></div><div class="card-elev p-3 space-y-2"><div class="flex items-center justify-between"><span class="text-xs">Programación</span><select id="tpl-ed-mode" class="text-xs py-1"><option value="dias" ${d.modo_programacion==='dias'?'selected':''}>Días de semana</option><option value="rotacion" ${d.modo_programacion==='rotacion'?'selected':''}>Rotación</option></select></div><div class="${d.modo_programacion==='dias'?'flex gap-1 justify-between':'hidden'}">${DAYS_ES.map((lbl, idx) => `<button type="button" data-action="toggle-tpl-day" data-day="${idx}" class="flex-1 py-1.5 rounded-lg text-[11px] font-semibold ${(d.dias_semana||[]).includes(idx)?'bg-[#E63946] text-white':'bg-[#0F1217] text-[#94A3B8] border border-[#282E3A]'}">${lbl}</button>`).join('')}</div></div><div class="space-y-1.5">${d.ejercicios_config.map((c, idx) => `<div class="flex items-center justify-between gap-2 bg-[#0F1217] px-2.5 py-2 rounded-xl border border-[#282E3A]"><span class="text-xs truncate flex-1">${escapeHtml(getExercise(c.ejercicio_id)?.nombre || c.ejercicio_id)}</span><input type="number" min="1" max="12" value="${c.series}" data-tpl-series="${idx}" class="w-14 text-center py-1 text-xs"><button type="button" data-action="tpl-rem-ex" data-idx="${idx}" class="text-[#E63946] text-xs px-1">✕</button></div>`).join('')}<div class="flex gap-1.5 pt-1"><select id="tpl-add-ex-select" class="flex-1 text-xs">${state.exercises.map(e=>`<option value="${e.id}">${escapeHtml(e.nombre)}</option>`).join('')}</select><button type="button" data-action="tpl-add-ex" class="btn-ghost px-3 text-xs">+ Añadir</button></div></div><button type="button" data-action="save-tpl" class="btn-accent w-full py-2.5 text-sm">Guardar</button></div>`);
+    }
+    function openProfileEditorModal(profId = null) {
+      const existing = profId ? state.profiles.find(p => p.id === profId) : null;
+      window.__profDraft = existing ? structuredClone(existing) : { id: 'prof_' + Date.now(), nombre: '', equipos: ['peso_corporal'], es_activo: false };
+      openModal(`<div class="space-y-3"><div class="flex items-center justify-between"><h3 class="text-sm font-bold">${existing ? 'Editar gimnasio' : 'Nuevo gimnasio'}</h3><button type="button" data-action="close-modal" class="text-[#94A3B8]"><i data-lucide="x" class="w-5 h-5"></i></button></div><input type="text" id="prof-ed-name" value="${escapeHtml(window.__profDraft.nombre)}" placeholder="Nombre del local" class="w-full"><div class="grid grid-cols-2 gap-1.5 max-h-[260px] overflow-y-auto pr-1">${EQUIPMENT_LIST.map(eq=>`<label class="flex items-center gap-2 bg-[#0F1217] p-2 rounded-xl border border-[#282E3A] text-[11px]"><input type="checkbox" class="prof-eq-cb accent-[#E63946]" value="${eq.id}" ${window.__profDraft.equipos.includes(eq.id)?'checked':''}><span>${escapeHtml(eq.label)}</span></label>`).join('')}</div><button type="button" data-action="save-profile" class="btn-accent w-full py-2.5 text-sm">Guardar</button></div>`);
+    }
+    function openNewExerciseModal() {
+      openModal(`<div class="space-y-3"><div class="flex items-center justify-between"><h3 class="text-sm font-bold">Nuevo ejercicio</h3><button type="button" data-action="close-modal" class="text-[#94A3B8]"><i data-lucide="x" class="w-5 h-5"></i></button></div><input type="text" id="nx-name" class="w-full" placeholder="Nombre"><div class="grid grid-cols-2 gap-2"><select id="nx-type"><option value="fuerza">Fuerza</option><option value="funcional">Funcional</option><option value="mma">MMA</option></select><select id="nx-mode"><option value="peso_reps">Peso × Reps</option><option value="peso_tiempo">Peso × Seg</option><option value="corporal_reps">Corporal × Reps</option><option value="rounds">Rounds MMA</option></select></div><div class="card-elev p-3 space-y-2"><div class="text-xs font-semibold">Reparto muscular (suma 100%)</div><div class="grid grid-cols-3 gap-1.5"><select id="nx-m1" class="col-span-2 text-xs">${MUSCLES.map(m=>`<option value="${m.id}">${m.label}</option>`).join('')}</select><input type="number" id="nx-p1" value="60" class="text-center text-xs"></div><div class="grid grid-cols-3 gap-1.5"><select id="nx-m2" class="col-span-2 text-xs"><option value="">Ninguno</option>${MUSCLES.map(m=>`<option value="${m.id}">${m.label}</option>`).join('')}</select><input type="number" id="nx-p2" value="25" class="text-center text-xs"></div><div class="grid grid-cols-3 gap-1.5"><select id="nx-m3" class="col-span-2 text-xs"><option value="">Ninguno</option>${MUSCLES.map(m=>`<option value="${m.id}">${m.label}</option>`).join('')}</select><input type="number" id="nx-p3" value="15" class="text-center text-xs"></div></div><button type="button" data-action="save-new-ex" class="btn-accent w-full py-2.5 text-sm">Guardar</button></div>`);
+    }
+    function openSupabaseModal() {
+      openModal(`<div class="space-y-3"><div class="flex items-center justify-between"><h3 class="text-sm font-bold">Servidor Supabase</h3><button type="button" data-action="close-modal" class="text-[#94A3B8]"><i data-lucide="x" class="w-5 h-5"></i></button></div><p class="text-xs text-[#94A3B8]">Ejecuta los scripts SQL de Etapas 1, 2 y 3 en tu proyecto de Supabase y pega aquí tus credenciales.</p><input type="text" id="sb-url" value="${escapeHtml(state.supabase.url)}" class="w-full" placeholder="https://xxxx.supabase.co"><input type="text" id="sb-key" value="${escapeHtml(state.supabase.anonKey)}" class="w-full" placeholder="Anon Public Key"><button type="button" data-action="save-supabase" class="btn-accent w-full py-2.5 text-sm">Guardar credenciales</button></div>`);
+    }
+    function openAddLiveExModal() {
+      const profile = getActiveProfile();
+      openModal(`<div class="space-y-3"><div class="flex items-center justify-between"><h3 class="text-sm font-bold">Añadir ejercicio</h3><button type="button" data-action="close-modal" class="text-[#94A3B8]"><i data-lucide="x" class="w-5 h-5"></i></button></div><div class="space-y-1.5 max-h-[320px] overflow-y-auto">${state.exercises.map(ex=>`<button type="button" data-action="add-live-ex-pick" data-id="${ex.id}" class="w-full card-elev p-2.5 text-left flex justify-between items-center"><span class="text-xs font-medium truncate pr-2">${isExerciseCompatible(ex,profile)?'':'⚠ '}${escapeHtml(ex.nombre)}</span><span class="text-[10px] uppercase text-[#94A3B8]">${ex.tipo}</span></button>`).join('')}</div></div>`);
+    }
+
+    // =========================================================================
+    // 9. MOTOR DE SESIÓN Y TIMERS
+    // =========================================================================
+    function startTemplateSession(tpl) {
+      const profile = getActiveProfile();
+      state.activeSession = {
+        plantillaId: tpl.id, nombre: tpl.nombre, startTs: Date.now(), perfilId: profile.id,
+        items: tpl.ejercicios_config.map(c => {
+          const ex = getExercise(c.ejercicio_id); const isR = ex?.modo_registro === 'rounds';
+          return { ejercicio_id: c.ejercicio_id, descanso_seg: c.descanso_seg || ex?.descanso_default_seg || 90, superserie: c.superserie || '', sets: Array.from({length: c.series || 3}, () => ({ peso_kg:'', reps:'', segundos: isR ? 180 : '', rounds: isR ? 1 : 0, rpe: null, completada: false })) };
+        })
+      };
+      state.activeTab = 'sesion_vivo'; requestWakeLock(); saveState(); render();
+    }
+    function startTimer(sec, label = 'Descanso', mode = 'rest') { state.restTimer = { active: true, mode, endTs: Date.now() + sec * 1000, totalSec: sec, label }; render(); }
+    function updateTimersTick() {
+      if (state.activeSession) {
+        const elapsed = Math.floor((Date.now() - state.activeSession.startTs) / 1000);
+        const el = document.getElementById('live-elapsed'); if (el) el.textContent = formatMMSS(elapsed);
+        const pillTimer = document.getElementById('pill-timer');
+        if (pillTimer) {
+          if (state.restTimer.active) pillTimer.textContent = `${state.restTimer.label}: ${formatMMSS(Math.ceil((state.restTimer.endTs - Date.now())/1000))}`;
+          else pillTimer.textContent = `Activa · ${formatMMSS(elapsed)}`;
+        }
+      }
+      if (state.restTimer.active) {
+        const rem = Math.ceil((state.restTimer.endTs - Date.now()) / 1000);
+        const tv = document.getElementById('live-timer-val');
+        if (rem <= 0) {
+          playBeep(state.restTimer.mode === 'round' ? 'bell' : 'rest');
+          showToast(state.restTimer.mode === 'round' ? '¡Campana! Fin de round' : '¡Descanso terminado!');
+          state.restTimer.active = false;
+          const box = document.getElementById('live-timer-box'); if (box) box.classList.add('hidden');
+        } else if (tv) tv.textContent = formatMMSS(rem);
+      }
+    }
+
+    // =========================================================================
+    // 10. EVENTOS DELEGADOS
+    // =========================================================================
+    document.addEventListener('click', async e => {
+      const navBtn = e.target.closest('.nav-btn');
+      if (navBtn) { state.activeTab = navBtn.dataset.tab; render(); return; }
+      if (e.target.closest('#floating-pill')) { state.activeTab = 'sesion_vivo'; render(); return; }
+      if (e.target.closest('#btn-header-profile')) { state.activeTab = 'mas'; render(); return; }
+      const mEl = e.target.closest('[data-muscle]');
+      if (mEl) { state.selectedMuscle = state.selectedMuscle === mEl.dataset.muscle ? null : mEl.dataset.muscle; render(); return; }
+
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      const act = btn.dataset.action;
+
+      if (act === 'close-modal') { closeModal(); return; }
+      if (act === 'goto-tab') { state.activeTab = btn.dataset.tab; render(); return; }
+      if (act === 'filter-tpl') { state.templateFilter = btn.dataset.val; render(); return; }
+      if (act === 'filter-lib') { state.libraryFilter = btn.dataset.val; render(); return; }
+      if (act === 'toggle-nutri-view') {
+        state.bodyProfile.vista_nutricion = state.bodyProfile.vista_nutricion === 'circular' ? 'barras' : 'circular';
+        saveState(); render(); return;
+      }
+      if (act === 'toggle-return-mode') {
+        state.returnModeManual = !state.returnModeManual;
+        showToast(state.returnModeManual ? 'Modo Retorno (75–80%) activado' : 'Modo Retorno desactivado');
+        render(); return;
+      }
+
+      // Perfil Físico + US Navy + Katch-McArdle
+      if (act === 'open-body-profile') { openBodyProfileModal(); return; }
+      if (act === 'recalc-body-macros') {
+        const tmp = {
+          sexo: document.getElementById('bp-sex').value,
+          altura_cm: parseFloat(document.getElementById('bp-alt').value) || 175,
+          peso_base_kg: parseFloat(document.getElementById('bp-peso').value) || 75,
+          edad: parseInt(document.getElementById('bp-edad').value) || 24,
+          cuello_cm: parseFloat(document.getElementById('bp-cuello').value) || null,
+          cintura_cm: parseFloat(document.getElementById('bp-cint').value) || null,
+          cadera_cm: parseFloat(document.getElementById('bp-cad').value) || null,
+          nivel_actividad: parseFloat(document.getElementById('bp-act').value) || 1.58,
+          formula_pref: document.getElementById('bp-formula').value
+        };
+        const goal = document.getElementById('bp-goal').value;
+        const res = computeRecommendedMacros(tmp, goal);
+        document.getElementById('ng-kcal').value = res.kcal;
+        document.getElementById('ng-prot').value = res.prot;
+        document.getElementById('ng-carb').value = res.carb;
+        document.getElementById('ng-fat').value = res.fat;
+        const badge = document.getElementById('bp-bf-badge');
+        if (badge) badge.textContent = res.bf ? `${res.bf}% grasa` : '—';
+        showToast(`Calculado (${tmp.formula_pref === 'katch' && res.bf ? 'Katch-McArdle' : 'Mifflin'}): ${res.kcal} kcal`);
+        return;
+      }
+      if (act === 'save-body-profile') {
+        const bp = state.bodyProfile;
+        bp.nombre = (document.getElementById('bp-name').value || '').trim();
+        bp.sexo = document.getElementById('bp-sex').value;
+        bp.altura_cm = parseFloat(document.getElementById('bp-alt').value) || 175;
+        bp.peso_base_kg = parseFloat(document.getElementById('bp-peso').value) || 75;
+        bp.edad = parseInt(document.getElementById('bp-edad').value) || 24;
+        bp.cuello_cm = parseFloat(document.getElementById('bp-cuello').value) || null;
+        bp.cintura_cm = parseFloat(document.getElementById('bp-cint').value) || null;
+        bp.cadera_cm = parseFloat(document.getElementById('bp-cad').value) || null;
+        bp.grasa_pct = computeUSNavyBodyFat(bp);
+        bp.nivel_actividad = parseFloat(document.getElementById('bp-act').value) || 1.58;
+        bp.formula_pref = document.getElementById('bp-formula').value;
+        state.nutriGoals.objetivo_tipo = document.getElementById('bp-goal').value;
+        state.nutriGoals.kcal_objetivo = parseInt(document.getElementById('ng-kcal').value) || 2400;
+        state.nutriGoals.proteina_g = parseInt(document.getElementById('ng-prot').value) || 170;
+        state.nutriGoals.carbos_g = parseInt(document.getElementById('ng-carb').value) || 260;
+        state.nutriGoals.grasas_g = parseInt(document.getElementById('ng-fat').value) || 75;
+        state.nutriGoals.mostrar_agua_supl = document.getElementById('ng-water').checked;
+        saveState(); closeModal(); render(); showToast('Perfil físico y metas guardados');
+        return;
+      }
+
+      // Auth Multiusuario
+      if (act === 'open-auth-modal') { openAuthModal(); return; }
+      if (act === 'do-auth-login' || act === 'do-auth-signup') {
+        const em = (document.getElementById('auth-email').value || '').trim();
+        const pw = document.getElementById('auth-pass').value || '';
+        if (!em || pw.length < 6) { showToast('Correo y contraseña (mín. 6 caracteres)'); return; }
+        const ok = await supabaseAuthAction(act === 'do-auth-signup' ? 'signup' : 'login', em, pw);
+        if (ok) { closeModal(); render(); }
+        return;
+      }
+      if (act === 'logout-supabase') {
+        const keepUrl = state.supabase.url; const keepKey = state.supabase.anonKey;
+        state = createBlankState();
+        state.supabase.url = keepUrl; state.supabase.anonKey = keepKey;
+        saveState(); showToast('Sesión cerrada · Espacio limpio'); render(); return;
+      }
+
+      // Nutrición
+      if (act === 'nutri-day-shift') {
+        const d = new Date(state.nutriDate + 'T12:00:00'); d.setDate(d.getDate() + parseInt(btn.dataset.delta));
+        state.nutriDate = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+        render(); return;
+      }
+      if (act === 'open-add-food') { openAddFoodModal(btn.dataset.block || 'Almuerzo', 'buscar'); return; }
+      if (act === 'open-barcode-scanner') { openAddFoodModal('Almuerzo', 'escaner'); return; }
+      if (act === 'food-subtab') { stopBarcodeCamera(); foodModalState.subtab = btn.dataset.val; renderAddFoodModal(); return; }
+      if (act === 'food-cat') { foodModalState.cat = btn.dataset.val; renderAddFoodModal(); return; }
+      if (act === 'food-select') { const f = getFood(btn.dataset.id); foodModalState.selectedFoodId = f.id; foodModalState.grams = f.porciones?.[0]?.g || 100; renderAddFoodModal(); return; }
+      if (act === 'food-deselect') { foodModalState.selectedFoodId = null; renderAddFoodModal(); return; }
+      if (act === 'food-pick-portion') { foodModalState.grams = parseFloat(btn.dataset.g) || 100; renderAddFoodModal(); return; }
+      if (act === 'confirm-add-food') {
+        const f = getFood(foodModalState.selectedFoodId); const gVal = parseFloat(document.getElementById('fm-grams')?.value) || foodModalState.grams || 100;
+        if (!f) return;
+        const entry = { id:'fl_'+Date.now(), fecha_dia:state.nutriDate, bloque:foodModalState.block, nombre:f.nombre, alimento_id:f.id, gramos:gVal, porcion_label:`${gVal} g`, kcal:Math.round(f.kcal_100g*gVal/100), proteina_g:Math.round(f.prot_100g*gVal/10)/10, carbos_g:Math.round(f.carb_100g*gVal/10)/10, grasas_g:Math.round(f.grasa_100g*gVal/10)/10 };
+        state.foodLogs.unshift(entry); saveState(); closeModal(); render(); showToast(`+${entry.kcal} kcal`);
+        supabasePost('registro_comidas', { fecha_dia:entry.fecha_dia, bloque:entry.bloque, nombre:entry.nombre, alimento_id:entry.alimento_id, gramos:entry.gramos, porcion_label:entry.porcion_label, kcal:entry.kcal, proteina_g:entry.proteina_g, carbos_g:entry.carbos_g, grasas_g:entry.grasas_g, es_entrada_rapida:false });
+        return;
+      }
+      if (act === 'apply-combo') {
+        const cb = state.combos.find(c => c.id === btn.dataset.id); if (!cb) return;
+        cb.items.forEach((it, idx) => { const f = getFood(it.alimento_id); if (!f) return; state.foodLogs.unshift({ id:'fl_'+Date.now()+'_'+idx, fecha_dia:state.nutriDate, bloque:foodModalState.block, nombre:f.nombre, alimento_id:f.id, gramos:it.gramos, porcion_label:`${it.gramos} g`, kcal:Math.round(f.kcal_100g*it.gramos/100), proteina_g:Math.round(f.prot_100g*it.gramos/10)/10, carbos_g:Math.round(f.carb_100g*it.gramos/10)/10, grasas_g:Math.round(f.grasa_100g*it.gramos/10)/10 }); });
+        saveState(); closeModal(); render(); showToast(`Combo "${cb.nombre}" añadido`); return;
+      }
+      if (act === 'start-camera-scan') { startCameraBarcodeScan(); return; }
+      if (act === 'lookup-barcode') { lookupBarcode(document.getElementById('bc-manual-input')?.value); return; }
+      if (act === 'save-custom-barcode') {
+        const code = btn.dataset.code;
+        const nf = { id:'bc_'+code, nombre:(document.getElementById('newbc-name').value||'').trim()||('Producto '+code), categoria:'Empaquetado', estado:'empaquetado', codigo_barras:code, kcal_100g:parseFloat(document.getElementById('newbc-kcal').value)||0, prot_100g:parseFloat(document.getElementById('newbc-prot').value)||0, carb_100g:parseFloat(document.getElementById('newbc-carb').value)||0, grasa_100g:parseFloat(document.getElementById('newbc-fat').value)||0, porciones:[{label:'100 g',g:100}] };
+        state.foods.unshift(nf); saveState(); foodModalState.subtab = 'buscar'; foodModalState.selectedFoodId = nf.id; foodModalState.grams = 100; renderAddFoodModal(); return;
+      }
+      if (act === 'confirm-quick-add') {
+        const kcal = parseFloat(document.getElementById('qa-kcal').value) || 0; if (kcal <= 0) { showToast('Ingresa calorías'); return; }
+        state.foodLogs.unshift({ id:'fl_'+Date.now(), fecha_dia:state.nutriDate, bloque:foodModalState.block, nombre:(document.getElementById('qa-name').value||'').trim()||'Comida rápida', alimento_id:null, gramos:0, porcion_label:'Manual', kcal, proteina_g:parseFloat(document.getElementById('qa-prot').value)||0, carbos_g:parseFloat(document.getElementById('qa-carb').value)||0, grasas_g:parseFloat(document.getElementById('qa-fat').value)||0 });
+        saveState(); closeModal(); render(); showToast(`+${kcal} kcal`); return;
+      }
+      if (act === 'del-food-log') { state.foodLogs = state.foodLogs.filter(x => x.id !== btn.dataset.id); saveState(); render(); return; }
+      if (act === 'add-water') { const d = state.nutriDate; if (!state.waterLogs[d]) state.waterLogs[d] = {agua_ml:0,suplementos_marcados:[]}; state.waterLogs[d].agua_ml += parseInt(btn.dataset.ml)||250; saveState(); render(); return; }
+      if (act === 'toggle-supp') { const d = state.nutriDate; if (!state.waterLogs[d]) state.waterLogs[d] = {agua_ml:0,suplementos_marcados:[]}; const a = state.waterLogs[d].suplementos_marcados; const v = btn.dataset.val; state.waterLogs[d].suplementos_marcados = a.includes(v) ? a.filter(x=>x!==v) : [...a,v]; saveState(); render(); return; }
+      if (act === 'open-weight-modal') { openWeightModal(); return; }
+      if (act === 'save-weight') {
+        const kg = parseFloat(document.getElementById('wt-kg').value); if (!kg || kg < 30) { showToast('Peso inválido'); return; }
+        const cint = parseFloat(document.getElementById('wt-cint').value) || null;
+        if (cint) { state.bodyProfile.cintura_cm = cint; state.bodyProfile.grasa_pct = computeUSNavyBodyFat(state.bodyProfile); }
+        const d = state.nutriDate; const idx = state.weightLogs.findIndex(w => w.fecha_dia === d);
+        const rec = { fecha_dia: d, peso_kg: kg, cintura_cm: cint };
+        if (idx >= 0) state.weightLogs[idx] = rec; else state.weightLogs.unshift(rec);
+        saveState(); closeModal(); render(); showToast(`Peso guardado: ${kg} kg`); supabasePost('peso_corporal', rec); return;
+      }
+
+      // Entrenamiento
+      if (act === 'start-tpl') { const tpl = state.templates.find(t => t.id === btn.dataset.id); if (tpl) startTemplateSession(tpl); return; }
+      if (act === 'open-new-tpl') { openTemplateEditorModal(null); return; }
+      if (act === 'edit-tpl') { openTemplateEditorModal(btn.dataset.id); return; }
+      if (act === 'delete-tpl') { state.templates = state.templates.filter(t => t.id !== btn.dataset.id); saveState(); render(); return; }
+      if (act === 'toggle-tpl-day') { const day = parseInt(btn.dataset.day); const d = window.__tplDraft; d.nombre = document.getElementById('tpl-ed-name')?.value || d.nombre; d.dias_semana = d.dias_semana.includes(day) ? d.dias_semana.filter(x=>x!==day) : [...d.dias_semana, day].sort(); renderTemplateEditorModal(); return; }
+      if (act === 'tpl-add-ex') { const d = window.__tplDraft; d.nombre = document.getElementById('tpl-ed-name')?.value || d.nombre; const exId = document.getElementById('tpl-add-ex-select').value; d.ejercicios_config.push({ ejercicio_id: exId, series: 3, descanso_seg: getExercise(exId)?.descanso_default_seg || 90, superserie: '' }); renderTemplateEditorModal(); return; }
+      if (act === 'tpl-rem-ex') { window.__tplDraft.ejercicios_config.splice(parseInt(btn.dataset.idx), 1); renderTemplateEditorModal(); return; }
+      if (act === 'save-tpl') {
+        const d = window.__tplDraft; d.nombre = (document.getElementById('tpl-ed-name').value||'').trim()||'Mi Rutina'; d.etiqueta = document.getElementById('tpl-ed-tag').value; d.modo_programacion = document.getElementById('tpl-ed-mode').value;
+        document.querySelectorAll('[data-tpl-series]').forEach(inp => { d.ejercicios_config[parseInt(inp.dataset.tplSeries)].series = Math.max(1, parseInt(inp.value)||3); });
+        const idx = state.templates.findIndex(t => t.id === d.id); if (idx >= 0) state.templates[idx] = d; else state.templates.push(d);
+        saveState(); closeModal(); render(); return;
+      }
+      if (act === 'open-smart-gen') { openSmartGeneratorModal(); return; }
+      if (act === 'run-smart-gen') {
+        const focus = document.getElementById('sg-focus').value; const count = parseInt(document.getElementById('sg-count').value)||5;
+        const profile = getActiveProfile(); const { totals } = computeMuscleLoad(7);
+        let pool = state.exercises.filter(e => isExerciseCompatible(e, profile)); if (focus !== 'mixto') pool = pool.filter(e => e.tipo === focus);
+        if (!pool.length) pool = state.exercises.filter(e => isExerciseCompatible(e, profile));
+        const scored = pool.map(ex => ({ ex, score: Object.entries(ex.musculos_pct).reduce((a,[m,p])=>a+(totals[m]||0)*(p/100),0)+Math.random()*0.4 })).sort((a,b)=>a.score-b.score);
+        const chosen = []; const used = new Set();
+        for (const item of scored) { if (chosen.length >= count) break; if (!used.has(item.ex.patron) || scored.length <= count) { chosen.push({ ejercicio_id: item.ex.id, series: item.ex.tipo==='mma'?4:3, descanso_seg: item.ex.descanso_default_seg, superserie:'' }); used.add(item.ex.patron); } }
+        closeModal(); startTemplateSession({ id:'smart_'+Date.now(), nombre:`Sesión Inteligente (${focus.toUpperCase()})`, ejercicios_config: chosen }); return;
+      }
+      if (act === 'toggle-sound') { state.soundOn = !state.soundOn; saveState(); render(); return; }
+      if (act === 'open-substitute') { openSubstituteModal(parseInt(btn.dataset.idx)); return; }
+      if (act === 'apply-substitute') { const idx = parseInt(btn.dataset.idx); const newEx = getExercise(btn.dataset.newid); if (newEx && state.activeSession) { state.activeSession.items[idx].ejercicio_id = newEx.id; state.activeSession.items[idx].descanso_seg = newEx.descanso_default_seg; saveState(); closeModal(); render(); } return; }
+      if (act === 'toggle-set') { const item = state.activeSession.items[parseInt(btn.dataset.idx)]; const st = item.sets[parseInt(btn.dataset.sidx)]; st.completada = !st.completada; if (st.completada) { playBeep('rest'); startTimer(item.descanso_seg||90, 'Descanso entre series', 'rest'); } saveState(); render(); return; }
+      if (act === 'cycle-rpe') { const st = state.activeSession.items[parseInt(btn.dataset.idx)].sets[parseInt(btn.dataset.sidx)]; const seq = [null,7,8,9,10]; st.rpe = seq[(seq.indexOf(st.rpe)+1)%seq.length]; saveState(); render(); return; }
+      if (act === 'add-set') { const item = state.activeSession.items[parseInt(btn.dataset.idx)]; const l = item.sets[item.sets.length-1]||{peso_kg:'',reps:'',segundos:'',rounds:0}; item.sets.push({peso_kg:l.peso_kg,reps:l.reps,segundos:l.segundos,rounds:l.rounds,rpe:null,completada:false}); saveState(); render(); return; }
+      if (act === 'remove-live-ex') { state.activeSession.items.splice(parseInt(btn.dataset.idx), 1); saveState(); render(); return; }
+      if (act === 'open-add-live-ex') { openAddLiveExModal(); return; }
+      if (act === 'add-live-ex-pick') { const ex = getExercise(btn.dataset.id); if (ex && state.activeSession) { const isR = ex.modo_registro==='rounds'; state.activeSession.items.push({ ejercicio_id:ex.id, descanso_seg:ex.descanso_default_seg, superserie:'', sets:Array.from({length:3},()=>({peso_kg:'',reps:'',segundos:isR?180:'',rounds:isR?1:0,rpe:null,completada:false})) }); saveState(); closeModal(); render(); } return; }
+      if (act === 'start-mma-round') { playBeep('bell'); startTimer(parseInt(btn.dataset.sec), 'Round MMA activo', 'round'); return; }
+      if (act === 'start-rest-manual') { startTimer(parseInt(btn.dataset.sec), 'Descanso', 'rest'); return; }
+      if (act === 'timer-adj') { state.restTimer.endTs += parseInt(btn.dataset.delta)*1000; updateTimersTick(); return; }
+      if (act === 'timer-stop') { state.restTimer.active = false; render(); return; }
+      if (act === 'cancel-session') { state.activeSession = null; state.restTimer.active = false; releaseWakeLock(); state.activeTab = 'entrenar'; saveState(); render(); return; }
+      if (act === 'open-finish-session') { openFinishSessionModal(); return; }
+      if (act === 'confirm-finish-session') {
+        const ses = state.activeSession; const dur = Math.floor((Date.now() - ses.startTs)/1000); const series = []; let vol = 0;
+        ses.items.forEach(it => { const ex = getExercise(it.ejercicio_id); it.sets.forEach((st, i) => { if (st.completada) { vol += (parseFloat(st.peso_kg)||0)*(parseInt(st.reps)||0); series.push({ ejercicio_id:it.ejercicio_id, ejercicio_nombre:ex?ex.nombre:it.ejercicio_id, orden_serie:i+1, peso_kg:parseFloat(st.peso_kg)||0, reps:parseInt(st.reps)||0, segundos:parseInt(st.segundos)||0, rounds:parseInt(st.rounds)||0, rpe:st.rpe||null, superserie_grupo:it.superserie||null, completada:true }); } }); });
+        const rec = { id:'ses_'+Date.now(), plantilla_id:ses.plantillaId, plantilla_nombre:ses.nombre, perfil_equipo_id:ses.perfilId, fecha:new Date().toISOString(), duracion_seg:dur, volumen_total_kg:vol, notas_mma:document.getElementById('fin-notas')?.value||'', molestias:document.getElementById('fin-molestias')?.value||'', series };
+        state.sessions.unshift(rec); state.activeSession = null; state.restTimer.active = false; releaseWakeLock(); state.activeTab = 'progreso';
+        saveState(); closeModal(); render(); showToast('Sesión guardada'); syncSessionToSupabase(rec); return;
+      }
+      if (act === 'activate-profile') { state.profiles.forEach(p => { p.es_activo = (p.id === btn.dataset.id); }); saveState(); render(); return; }
+      if (act === 'open-new-profile') { openProfileEditorModal(null); return; }
+      if (act === 'edit-profile') { openProfileEditorModal(btn.dataset.id); return; }
+      if (act === 'save-profile') { const d = window.__profDraft; d.nombre = (document.getElementById('prof-ed-name').value||'').trim()||'Mi Gym'; d.equipos = Array.from(document.querySelectorAll('.prof-eq-cb:checked')).map(c=>c.value); const idx = state.profiles.findIndex(p=>p.id===d.id); if (idx>=0) state.profiles[idx]=d; else state.profiles.push(d); saveState(); closeModal(); render(); return; }
+      if (act === 'open-new-ex') { openNewExerciseModal(); return; }
+      if (act === 'save-new-ex') {
+        const name = (document.getElementById('nx-name').value||'').trim(); if (!name) { showToast('Escribe un nombre'); return; }
+        const pcts = {}; let sum = 0;
+        [[document.getElementById('nx-m1').value, parseInt(document.getElementById('nx-p1').value)||0],[document.getElementById('nx-m2').value, parseInt(document.getElementById('nx-p2').value)||0],[document.getElementById('nx-m3').value, parseInt(document.getElementById('nx-p3').value)||0]].forEach(([m,v])=>{ if(m&&v>0){pcts[m]=(pcts[m]||0)+v; sum+=v;} });
+        if (sum !== 100) { showToast(`Suma ${sum}%. Ajusta a 100%.`); return; }
+        state.exercises.unshift({ id:'custom_'+Date.now(), nombre:name, tipo:document.getElementById('nx-type').value, modo_registro:document.getElementById('nx-mode').value, patron:'personalizado', equipo_requerido:['peso_corporal'], musculos_pct:pcts, descanso_default_seg:90, sustitutos_ids:[] });
+        saveState(); closeModal(); render(); return;
+      }
+      if (act === 'open-supabase-modal') { openSupabaseModal(); return; }
+      if (act === 'save-supabase') { state.supabase.url = (document.getElementById('sb-url').value||'').trim(); state.supabase.anonKey = (document.getElementById('sb-key').value||'').trim(); saveState(); closeModal(); showToast('Credenciales guardadas'); render(); return; }
+      if (act === 'export-json') { const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'}); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'octagono_fit_backup.json'; a.click(); showToast('Respaldo descargado'); return; }
+    });
+
+    document.addEventListener('change', e => {
+      if (e.target.id === 'prog-ex-select') { state.progressExerciseId = e.target.value; render(); return; }
+    });
+
+    document.addEventListener('input', e => {
+      if (e.target.id === 'lib-search-input') { state.librarySearch = e.target.value; render(); const inp = document.getElementById('lib-search-input'); if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); } return; }
+      if (e.target.id === 'fm-search') { foodModalState.query = e.target.value; renderAddFoodModal(); const inp = document.getElementById('fm-search'); if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); } return; }
+      if (e.target.id === 'fm-grams' && foodModalState.selectedFoodId) {
+        const f = getFood(foodModalState.selectedFoodId); const g = parseFloat(e.target.value)||0; foodModalState.grams = g;
+        const kEl = document.getElementById('fm-prev-kcal'); const mEl = document.getElementById('fm-prev-macros');
+        if (kEl && f) kEl.textContent = `${Math.round(f.kcal_100g*g/100)} kcal`;
+        if (mEl && f) mEl.textContent = `P:${Math.round(f.prot_100g*g/100)}g · C:${Math.round(f.carb_100g*g/100)}g · G:${Math.round(f.grasa_100g*g/100)}g`;
+        return;
+      }
+      if (e.target.id === 'tpl-ed-mode') { window.__tplDraft.modo_programacion = e.target.value; renderTemplateEditorModal(); return; }
+      if (e.target.dataset.liveInput && state.activeSession) {
+        const item = state.activeSession.items[parseInt(e.target.dataset.idx)]; const ex = getExercise(item.ejercicio_id); const st = item.sets[parseInt(e.target.dataset.sidx)];
+        if (e.target.dataset.liveInput === 'peso') { if (ex?.modo_registro==='rounds') st.segundos = e.target.value; else st.peso_kg = e.target.value; }
+        else { if (ex?.modo_registro==='rounds') st.rounds = e.target.value; else if (ex?.modo_registro?.includes('tiempo')) st.segundos = e.target.value; else st.reps = e.target.value; }
+        saveState();
+      }
+    });
+
+    loadState();
+    render();
+    setInterval(updateTimersTick, 1000);
+  </script>
+</body>
+</html>
