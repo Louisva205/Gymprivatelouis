@@ -6,10 +6,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#0D0F12">
-  <title>Octágono Fit — v1.0</title>
+  <title>Octágono Fit — v1.1</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -294,39 +295,185 @@
     ];
 
     const DEFAULT_FOODS = [
-      { id:'pollo_pechuga_cruda', nombre:'Pechuga de pollo (cruda)', categoria:'Proteína', estado:'crudo', kcal_100g:115, prot_100g:23, carb_100g:0, grasa_100g:2.2, porciones:[{label:'100 g',g:100},{label:'1 filete (150 g)',g:150},{label:'200 g',g:200}] },
-      { id:'pollo_pechuga_cocida', nombre:'Pechuga de pollo a la plancha (cocida)', categoria:'Proteína', estado:'cocido', kcal_100g:165, prot_100g:31, carb_100g:0, grasa_100g:3.6, porciones:[{label:'100 g',g:100},{label:'1 filete (130 g)',g:130},{label:'180 g',g:180}] },
-      { id:'bistec_res_cocido', nombre:'Bistec de res magro', categoria:'Proteína', estado:'cocido', kcal_100g:198, prot_100g:29, carb_100g:0, grasa_100g:8.5, porciones:[{label:'100 g',g:100},{label:'1 bistec (150 g)',g:150}] },
-      { id:'huevo_entero', nombre:'Huevo entero', categoria:'Proteína', estado:'cocido', kcal_100g:147, prot_100g:12.6, carb_100g:1.1, grasa_100g:10.3, porciones:[{label:'1 huevo (55 g)',g:55},{label:'2 huevos (110 g)',g:110},{label:'3 huevos (165 g)',g:165}] },
-      { id:'atun_agua', nombre:'Atún en agua (escurrido)', categoria:'Proteína', estado:'empaquetado', kcal_100g:116, prot_100g:25.5, carb_100g:0, grasa_100g:1, porciones:[{label:'1 lata (120 g)',g:120},{label:'100 g',g:100}] },
-      { id:'whey_protein', nombre:'Proteína Whey (polvo)', categoria:'Proteína', estado:'empaquetado', kcal_100g:390, prot_100g:78, carb_100g:8, grasa_100g:5, porciones:[{label:'1 scoop (30 g)',g:30},{label:'2 scoops (60 g)',g:60}] },
-      { id:'yogur_griego', nombre:'Yogur griego natural', categoria:'Proteína', estado:'empaquetado', kcal_100g:73, prot_100g:9.5, carb_100g:4, grasa_100g:2, porciones:[{label:'1 taza (200 g)',g:200}] },
-      { id:'arroz_blanco_crudo', nombre:'Arroz blanco (crudo)', categoria:'Carbohidrato', estado:'crudo', kcal_100g:360, prot_100g:7, carb_100g:79, grasa_100g:0.6, porciones:[{label:'100 g crudo',g:100},{label:'70 g crudo',g:70}] },
-      { id:'arroz_blanco_cocido', nombre:'Arroz blanco (cocido)', categoria:'Carbohidrato', estado:'cocido', kcal_100g:130, prot_100g:2.7, carb_100g:28, grasa_100g:0.3, porciones:[{label:'1 taza (160 g)',g:160},{label:'200 g',g:200}] },
-      { id:'papa_sancochada', nombre:'Papa sancochada', categoria:'Carbohidrato', estado:'cocido', kcal_100g:87, prot_100g:2, carb_100g:20, grasa_100g:0.1, porciones:[{label:'1 mediana (150 g)',g:150},{label:'200 g',g:200}] },
-      { id:'camote_sancochado', nombre:'Camote sancochado', categoria:'Carbohidrato', estado:'cocido', kcal_100g:90, prot_100g:1.8, carb_100g:21, grasa_100g:0.1, porciones:[{label:'1 mediano (160 g)',g:160}] },
-      { id:'quinua_cocida', nombre:'Quinua cocida', categoria:'Carbohidrato', estado:'cocido', kcal_100g:120, prot_100g:4.4, carb_100g:21.3, grasa_100g:1.9, porciones:[{label:'1 taza (185 g)',g:185}] },
-      { id:'avena_cruda', nombre:'Avena en hojuelas (cruda)', categoria:'Carbohidrato', estado:'crudo', kcal_100g:380, prot_100g:13, carb_100g:66, grasa_100g:7, porciones:[{label:'1/2 taza (45 g)',g:45},{label:'60 g',g:60}] },
-      { id:'pan_frances', nombre:'Pan francés peruano', categoria:'Carbohidrato', estado:'empaquetado', kcal_100g:285, prot_100g:8.5, carb_100g:58, grasa_100g:1.8, porciones:[{label:'1 pan (40 g)',g:40},{label:'2 panes (80 g)',g:80}] },
-      { id:'platano_seda', nombre:'Plátano de seda / isla', categoria:'Fruta', estado:'crudo', kcal_100g:89, prot_100g:1.1, carb_100g:23, grasa_100g:0.3, porciones:[{label:'1 unidad (120 g)',g:120}] },
-      { id:'palta_fuerte', nombre:'Palta fuerte / Hass', categoria:'Grasa', estado:'crudo', kcal_100g:160, prot_100g:2, carb_100g:8.5, grasa_100g:14.7, porciones:[{label:'1/4 palta (50 g)',g:50},{label:'1/2 palta (100 g)',g:100}] },
-      { id:'mantequilla_mani', nombre:'Mantequilla de maní', categoria:'Grasa', estado:'empaquetado', kcal_100g:588, prot_100g:25, carb_100g:20, grasa_100g:50, porciones:[{label:'1 cda (16 g)',g:16}] },
-      { id:'leche_descremada', nombre:'Leche descremada', categoria:'Lácteo', estado:'empaquetado', kcal_100g:42, prot_100g:3.4, carb_100g:5, grasa_100g:0.8, porciones:[{label:'1 vaso (250 ml)',g:250}] },
-      // Platos Perú precargados
-      { id:'plato_tallarines_verdes_bistec', nombre:'Tallarines verdes con bistec', categoria:'Plato Perú', estado:'plato', kcal_100g:178, prot_100g:11.2, carb_100g:17.5, grasa_100g:7.2, porciones:[{label:'Chica (320 g)',g:320},{label:'Mediana (430 g)',g:430},{label:'Grande (550 g)',g:550}] },
-      { id:'plato_aji_fideos', nombre:'Ají de fideos (casero)', categoria:'Plato Perú', estado:'plato', kcal_100g:148, prot_100g:6.2, carb_100g:19.8, grasa_100g:4.8, porciones:[{label:'Chica (300 g)',g:300},{label:'Mediana (400 g)',g:400},{label:'Grande (500 g)',g:500}] },
-      { id:'plato_aji_gallina', nombre:'Ají de gallina con arroz y papa', categoria:'Plato Perú', estado:'plato', kcal_100g:168, prot_100g:9.5, carb_100g:17.2, grasa_100g:6.8, porciones:[{label:'Chica (330 g)',g:330},{label:'Mediana (440 g)',g:440},{label:'Grande (550 g)',g:550}] },
-      { id:'plato_lomo_saltado', nombre:'Lomo saltado (arroz y papas)', categoria:'Plato Perú', estado:'plato', kcal_100g:185, prot_100g:10.5, carb_100g:18.5, grasa_100g:7.6, porciones:[{label:'Chica (350 g)',g:350},{label:'Mediana (460 g)',g:460},{label:'Grande (580 g)',g:580}] },
-      { id:'plato_arroz_pollo', nombre:'Arroz con pollo + huancaína', categoria:'Plato Perú', estado:'plato', kcal_100g:165, prot_100g:9.8, carb_100g:18.0, grasa_100g:6.0, porciones:[{label:'Chica (340 g)',g:340},{label:'Mediana (450 g)',g:450}] },
-      { id:'plato_seco_carne', nombre:'Seco de carne con frejoles y arroz', categoria:'Plato Perú', estado:'plato', kcal_100g:158, prot_100g:10.4, carb_100g:18.2, grasa_100g:4.8, porciones:[{label:'Chica (360 g)',g:360},{label:'Mediana (470 g)',g:470}] },
-      { id:'plato_estofado_pollo', nombre:'Estofado de pollo con arroz y papa', categoria:'Plato Perú', estado:'plato', kcal_100g:142, prot_100g:9.6, carb_100g:16.5, grasa_100g:4.2, porciones:[{label:'Chica (340 g)',g:340},{label:'Mediana (440 g)',g:440}] },
-      { id:'plato_chaufa_pollo', nombre:'Arroz chaufa de pollo', categoria:'Plato Perú', estado:'plato', kcal_100g:175, prot_100g:9.5, carb_100g:21.5, grasa_100g:5.8, porciones:[{label:'Chica (320 g)',g:320},{label:'Mediana (450 g)',g:450}] },
-      { id:'plato_ceviche_pescado', nombre:'Ceviche de pescado', categoria:'Plato Perú', estado:'plato', kcal_100g:108, prot_100g:12.5, carb_100g:11.0, grasa_100g:1.4, porciones:[{label:'Mediana (420 g)',g:420},{label:'Grande (520 g)',g:520}] },
-      { id:'plato_pollo_brasa_cuarto', nombre:'1/4 Pollo a la brasa con papas', categoria:'Plato Perú', estado:'plato', kcal_100g:205, prot_100g:13.5, carb_100g:14.0, grasa_100g:10.5, porciones:[{label:'1/4 pecho (420 g)',g:420},{label:'1/4 estándar (520 g)',g:520}] },
-      { id:'plato_lentejas_pescado', nombre:'Lentejas con arroz y pescado', categoria:'Plato Perú', estado:'plato', kcal_100g:152, prot_100g:10.8, carb_100g:17.5, grasa_100g:4.2, porciones:[{label:'Mediana (460 g)',g:460}] },
-      { id:'plato_rocoto_relleno', nombre:'Rocoto relleno + pastel de papa', categoria:'Plato Perú', estado:'plato', kcal_100g:176, prot_100g:9.8, carb_100g:14.5, grasa_100g:8.8, porciones:[{label:'Mediana (380 g)',g:380},{label:'Completa (480 g)',g:480}] },
-      { id:'plato_adobo_arequipeno', nombre:'Adobo arequipeño + pan', categoria:'Plato Perú', estado:'plato', kcal_100g:162, prot_100g:11.5, carb_100g:12.0, grasa_100g:7.5, porciones:[{label:'Mediana (420 g)',g:420}] },
-      { id:'plato_caldo_gallina', nombre:'Caldo de gallina completo', categoria:'Plato Perú', estado:'plato', kcal_100g:95, prot_100g:8.2, carb_100g:9.5, grasa_100g:2.6, porciones:[{label:'Tazón (500 g)',g:500}] }
+      {"id": "pollo_pechuga_cruda", "nombre": "Pechuga de pollo (cruda)", "categoria": "Proteína", "estado": "crudo", "kcal_100g": 115, "prot_100g": 23, "carb_100g": 0, "grasa_100g": 2.2, "porciones": [{"label": "100 g", "g": 100}, {"label": "1 filete (150 g)", "g": 150}, {"label": "200 g", "g": 200}]},
+      {"id": "pollo_pechuga_cocida", "nombre": "Pechuga de pollo a la plancha (cocida)", "categoria": "Proteína", "estado": "cocido", "kcal_100g": 165, "prot_100g": 31, "carb_100g": 0, "grasa_100g": 3.6, "porciones": [{"label": "100 g", "g": 100}, {"label": "1 filete (130 g)", "g": 130}, {"label": "180 g", "g": 180}]},
+      {"id": "pollo_muslo_sin_piel", "nombre": "Muslo / entrepierna de pollo sin piel (cocido)", "categoria": "Proteína", "estado": "cocido", "kcal_100g": 179, "prot_100g": 26, "carb_100g": 0, "grasa_100g": 8.1, "porciones": [{"label": "1 presa (120 g)", "g": 120}, {"label": "100 g", "g": 100}, {"label": "2 presas (240 g)", "g": 240}]},
+      {"id": "pollo_muslo_con_piel", "nombre": "Muslo / entrepierna de pollo con piel (cocido)", "categoria": "Proteína", "estado": "cocido", "kcal_100g": 229, "prot_100g": 24, "carb_100g": 0, "grasa_100g": 14.5, "porciones": [{"label": "1 presa (135 g)", "g": 135}, {"label": "100 g", "g": 100}]},
+      {"id": "pollo_alitas_horno", "nombre": "Alitas de pollo al horno (cocidas)", "categoria": "Proteína", "estado": "cocido", "kcal_100g": 254, "prot_100g": 24, "carb_100g": 0, "grasa_100g": 17, "porciones": [{"label": "3 alitas (120 g)", "g": 120}, {"label": "5 alitas (200 g)", "g": 200}]},
+      {"id": "pollo_deshilachado", "nombre": "Pollo sancochado deshilachado", "categoria": "Proteína", "estado": "cocido", "kcal_100g": 160, "prot_100g": 30, "carb_100g": 0, "grasa_100g": 3.5, "porciones": [{"label": "1/2 taza (70 g)", "g": 70}, {"label": "100 g", "g": 100}, {"label": "150 g", "g": 150}]},
+      {"id": "pollo_brasa_solo", "nombre": "Pollo a la brasa (solo carne, sin papas)", "categoria": "Proteína", "estado": "cocido", "kcal_100g": 215, "prot_100g": 26, "carb_100g": 1.5, "grasa_100g": 11.5, "porciones": [{"label": "1/4 pollo carne (200 g)", "g": 200}, {"label": "100 g", "g": 100}]},
+      {"id": "pollo_mollejas", "nombre": "Mollejas de pollo cocidas", "categoria": "Proteína", "estado": "cocido", "kcal_100g": 154, "prot_100g": 30.4, "carb_100g": 0, "grasa_100g": 2.7, "porciones": [{"label": "100 g", "g": 100}, {"label": "150 g", "g": 150}]},
+      {"id": "pollo_higado", "nombre": "Hígado de pollo cocido", "categoria": "Proteína", "estado": "cocido", "kcal_100g": 167, "prot_100g": 24.5, "carb_100g": 0.9, "grasa_100g": 6.5, "porciones": [{"label": "100 g", "g": 100}, {"label": "150 g", "g": 150}]},
+      {"id": "sangrecita_pollo", "nombre": "Sangrecita de pollo guisada", "categoria": "Proteína", "estado": "cocido", "kcal_100g": 118, "prot_100g": 16.5, "carb_100g": 2.5, "grasa_100g": 4.5, "porciones": [{"label": "100 g", "g": 100}, {"label": "1 porción (150 g)", "g": 150}]},
+      {"id": "cerdo_lomo_plancha", "nombre": "Lomo / filete de cerdo magro a la plancha", "categoria": "Proteína", "estado": "cocido", "kcal_100g": 180, "prot_100g": 27.5, "carb_100g": 0, "grasa_100g": 7.2, "porciones": [{"label": "1 filete (140 g)", "g": 140}, {"label": "100 g", "g": 100}, {"label": "180 g", "g": 180}]},
+      {"id": "cerdo_lomo_crudo", "nombre": "Lomo de cerdo magro (crudo)", "categoria": "Proteína", "estado": "crudo", "kcal_100g": 136, "prot_100g": 21.5, "carb_100g": 0, "grasa_100g": 5.1, "porciones": [{"label": "100 g", "g": 100}, {"label": "150 g", "g": 150}, {"label": "200 g", "g": 200}]},
+      {"id": "cerdo_asado", "nombre": "Asado de cerdo (pierna / brazuelo al horno)", "categoria": "Proteína", "estado": "cocido", "kcal_100g": 232, "prot_100g": 26, "carb_100g": 1.2, "grasa_100g": 13.5, "porciones": [{"label": "1 tajada (120 g)", "g": 120}, {"label": "1 porción (160 g)", "g": 160}, {"label": "200 g", "g": 200}]},
+      {"id": "cerdo_chuleta", "nombre": "Chuleta de cerdo a la plancha", "categoria": "Proteína", "estado": "cocido", "kcal_100g": 238, "prot_100g": 25.5, "carb_100g": 0, "grasa_100g": 14.5, "porciones": [{"label": "1 chuleta (150 g)", "g": 150}, {"label": "100 g", "g": 100}]},
+      {"id": "cerdo_chicharron", "nombre": "Chicharrón de cerdo (solo carne)", "categoria": "Proteína", "estado": "cocido", "kcal_100g": 340, "prot_100g": 23, "carb_100g": 0.5, "grasa_100g": 27, "porciones": [{"label": "100 g", "g": 100}, {"label": "1 porción (150 g)", "g": 150}]},
+      {"id": "cerdo_tocino", "nombre": "Tocino / panceta dorada", "categoria": "Proteína", "estado": "cocido", "kcal_100g": 460, "prot_100g": 30, "carb_100g": 1.4, "grasa_100g": 37, "porciones": [{"label": "2 tiras (25 g)", "g": 25}, {"label": "50 g", "g": 50}]},
+      {"id": "bistec_res_cocido", "nombre": "Bistec de res magro a la plancha", "categoria": "Proteína", "estado": "cocido", "kcal_100g": 198, "prot_100g": 29, "carb_100g": 0, "grasa_100g": 8.5, "porciones": [{"label": "1 bistec (150 g)", "g": 150}, {"label": "100 g", "g": 100}, {"label": "200 g", "g": 200}]},
+      {"id": "res_cruda_magra", "nombre": "Carne de res magra (cruda)", "categoria": "Proteína", "estado": "crudo", "kcal_100g": 138, "prot_100g": 21.8, "carb_100g": 0, "grasa_100g": 5.2, "porciones": [{"label": "100 g", "g": 100}, {"label": "150 g", "g": 150}, {"label": "200 g", "g": 200}]},
+      {"id": "res_molida_magra", "nombre": "Carne molida de res magra 90/10 (cocida)", "categoria": "Proteína", "estado": "cocido", "kcal_100g": 214, "prot_100g": 26, "carb_100g": 0, "grasa_100g": 11.5, "porciones": [{"label": "100 g", "g": 100}, {"label": "150 g", "g": 150}]},
+      {"id": "res_molida_regular", "nombre": "Carne molida de res regular 80/20 (cocida)", "categoria": "Proteína", "estado": "cocido", "kcal_100g": 272, "prot_100g": 25, "carb_100g": 0, "grasa_100g": 18.5, "porciones": [{"label": "100 g", "g": 100}, {"label": "150 g", "g": 150}]},
+      {"id": "res_asado", "nombre": "Asado de res / carne guisada (solo carne)", "categoria": "Proteína", "estado": "cocido", "kcal_100g": 220, "prot_100g": 27, "carb_100g": 1.5, "grasa_100g": 11.5, "porciones": [{"label": "1 tajada (120 g)", "g": 120}, {"label": "1 porción (160 g)", "g": 160}]},
+      {"id": "res_lomo_fino", "nombre": "Lomo fino de res a la plancha", "categoria": "Proteína", "estado": "cocido", "kcal_100g": 210, "prot_100g": 28, "carb_100g": 0, "grasa_100g": 10.5, "porciones": [{"label": "1 filete (150 g)", "g": 150}, {"label": "200 g", "g": 200}]},
+      {"id": "res_higado", "nombre": "Hígado de res a la plancha / encebollado", "categoria": "Proteína", "estado": "cocido", "kcal_100g": 175, "prot_100g": 26.5, "carb_100g": 5.1, "grasa_100g": 4.7, "porciones": [{"label": "1 filete (120 g)", "g": 120}, {"label": "150 g", "g": 150}]},
+      {"id": "res_corazon_anticucho", "nombre": "Corazón de res a la parrilla (anticucho)", "categoria": "Proteína", "estado": "cocido", "kcal_100g": 165, "prot_100g": 28, "carb_100g": 0.5, "grasa_100g": 5.2, "porciones": [{"label": "1 palito (80 g)", "g": 80}, {"label": "2 palitos (160 g)", "g": 160}]},
+      {"id": "atun_agua", "nombre": "Atún en agua (escurrido)", "categoria": "Proteína", "estado": "empaquetado", "kcal_100g": 116, "prot_100g": 25.5, "carb_100g": 0, "grasa_100g": 1, "porciones": [{"label": "1 lata esc. (120 g)", "g": 120}, {"label": "100 g", "g": 100}]},
+      {"id": "atun_aceite", "nombre": "Atún en aceite vegetal (escurrido)", "categoria": "Proteína", "estado": "empaquetado", "kcal_100g": 198, "prot_100g": 26, "carb_100g": 0, "grasa_100g": 9.8, "porciones": [{"label": "1 lata esc. (120 g)", "g": 120}, {"label": "100 g", "g": 100}]},
+      {"id": "pescado_bonito", "nombre": "Bonito a la plancha (cocido)", "categoria": "Proteína", "estado": "cocido", "kcal_100g": 168, "prot_100g": 26.5, "carb_100g": 0, "grasa_100g": 6.2, "porciones": [{"label": "1 filete (150 g)", "g": 150}, {"label": "100 g", "g": 100}]},
+      {"id": "pescado_jurel", "nombre": "Jurel a la plancha (cocido)", "categoria": "Proteína", "estado": "cocido", "kcal_100g": 174, "prot_100g": 24.5, "carb_100g": 0, "grasa_100g": 8.1, "porciones": [{"label": "1 filete (150 g)", "g": 150}, {"label": "100 g", "g": 100}]},
+      {"id": "pescado_trucha", "nombre": "Trucha a la plancha (cocida)", "categoria": "Proteína", "estado": "cocido", "kcal_100g": 162, "prot_100g": 24, "carb_100g": 0, "grasa_100g": 6.8, "porciones": [{"label": "1 trucha (180 g)", "g": 180}, {"label": "100 g", "g": 100}]},
+      {"id": "pescado_tilapia", "nombre": "Filete de pescado blanco / tilapia a la plancha", "categoria": "Proteína", "estado": "cocido", "kcal_100g": 128, "prot_100g": 26, "carb_100g": 0, "grasa_100g": 2.7, "porciones": [{"label": "1 filete (150 g)", "g": 150}, {"label": "100 g", "g": 100}]},
+      {"id": "pescado_salmon", "nombre": "Salmón a la plancha (cocido)", "categoria": "Proteína", "estado": "cocido", "kcal_100g": 206, "prot_100g": 22.5, "carb_100g": 0, "grasa_100g": 12.4, "porciones": [{"label": "1 filete (150 g)", "g": 150}, {"label": "100 g", "g": 100}]},
+      {"id": "pescado_frito", "nombre": "Pescado frito (filete)", "categoria": "Proteína", "estado": "cocido", "kcal_100g": 232, "prot_100g": 21, "carb_100g": 7, "grasa_100g": 13.2, "porciones": [{"label": "1 filete (160 g)", "g": 160}, {"label": "100 g", "g": 100}]},
+      {"id": "pota_cocida", "nombre": "Pota / calamar cocido", "categoria": "Proteína", "estado": "cocido", "kcal_100g": 102, "prot_100g": 18.5, "carb_100g": 2.8, "grasa_100g": 1.4, "porciones": [{"label": "100 g", "g": 100}, {"label": "150 g", "g": 150}]},
+      {"id": "langostinos_cocidos", "nombre": "Langostinos / camarones cocidos", "categoria": "Proteína", "estado": "cocido", "kcal_100g": 99, "prot_100g": 21, "carb_100g": 0.2, "grasa_100g": 1.1, "porciones": [{"label": "100 g", "g": 100}, {"label": "150 g", "g": 150}]},
+      {"id": "huevo_entero", "nombre": "Huevo entero sancochado", "categoria": "Proteína", "estado": "cocido", "kcal_100g": 147, "prot_100g": 12.6, "carb_100g": 1.1, "grasa_100g": 10.3, "porciones": [{"label": "1 huevo (55 g)", "g": 55}, {"label": "2 huevos (110 g)", "g": 110}, {"label": "3 huevos (165 g)", "g": 165}]},
+      {"id": "huevo_frito", "nombre": "Huevo frito (en poco aceite)", "categoria": "Proteína", "estado": "cocido", "kcal_100g": 196, "prot_100g": 13.6, "carb_100g": 0.8, "grasa_100g": 15.3, "porciones": [{"label": "1 huevo (55 g)", "g": 55}, {"label": "2 huevos (110 g)", "g": 110}]},
+      {"id": "huevo_revuelto", "nombre": "Huevo revuelto (con poco aceite)", "categoria": "Proteína", "estado": "cocido", "kcal_100g": 168, "prot_100g": 11.5, "carb_100g": 1.8, "grasa_100g": 12.6, "porciones": [{"label": "2 huevos (120 g)", "g": 120}, {"label": "3 huevos (180 g)", "g": 180}]},
+      {"id": "claras_huevo", "nombre": "Claras de huevo cocidas", "categoria": "Proteína", "estado": "cocido", "kcal_100g": 52, "prot_100g": 10.9, "carb_100g": 0.7, "grasa_100g": 0.2, "porciones": [{"label": "3 claras (100 g)", "g": 100}, {"label": "5 claras (165 g)", "g": 165}]},
+      {"id": "whey_protein", "nombre": "Proteína Whey (polvo)", "categoria": "Proteína", "estado": "empaquetado", "kcal_100g": 385, "prot_100g": 78, "carb_100g": 7, "grasa_100g": 5, "porciones": [{"label": "1 scoop (32 g)", "g": 32}, {"label": "2 scoops (64 g)", "g": 64}]},
+      {"id": "yogur_griego", "nombre": "Yogur griego natural (sin azúcar)", "categoria": "Proteína", "estado": "empaquetado", "kcal_100g": 73, "prot_100g": 10, "carb_100g": 4, "grasa_100g": 1.9, "porciones": [{"label": "1 envase (150 g)", "g": 150}, {"label": "200 g", "g": 200}]},
+      {"id": "queso_fresco", "nombre": "Queso fresco serrano", "categoria": "Proteína", "estado": "empaquetado", "kcal_100g": 248, "prot_100g": 17.5, "carb_100g": 3.2, "grasa_100g": 18.5, "porciones": [{"label": "1 tajada (40 g)", "g": 40}, {"label": "2 tajadas (80 g)", "g": 80}, {"label": "100 g", "g": 100}]},
+      {"id": "queso_paria", "nombre": "Queso paria arequipeño", "categoria": "Proteína", "estado": "empaquetado", "kcal_100g": 295, "prot_100g": 20, "carb_100g": 2.5, "grasa_100g": 23, "porciones": [{"label": "1 tajada (40 g)", "g": 40}, {"label": "80 g", "g": 80}]},
+      {"id": "queso_edam", "nombre": "Queso edam / gouda en láminas", "categoria": "Proteína", "estado": "empaquetado", "kcal_100g": 356, "prot_100g": 25, "carb_100g": 1.5, "grasa_100g": 27.5, "porciones": [{"label": "1 lámina (20 g)", "g": 20}, {"label": "2 láminas (40 g)", "g": 40}]},
+      {"id": "requeson_ricotta", "nombre": "Requesón / ricotta descremado", "categoria": "Proteína", "estado": "empaquetado", "kcal_100g": 138, "prot_100g": 11.4, "carb_100g": 5.1, "grasa_100g": 7.9, "porciones": [{"label": "50 g", "g": 50}, {"label": "100 g", "g": 100}]},
+      {"id": "jamon_pavita", "nombre": "Jamón de pavita", "categoria": "Proteína", "estado": "empaquetado", "kcal_100g": 108, "prot_100g": 18, "carb_100g": 3, "grasa_100g": 2.5, "porciones": [{"label": "2 láminas (40 g)", "g": 40}, {"label": "4 láminas (80 g)", "g": 80}]},
+      {"id": "jamon_ingles", "nombre": "Jamón inglés de cerdo", "categoria": "Proteína", "estado": "empaquetado", "kcal_100g": 125, "prot_100g": 17.5, "carb_100g": 2.5, "grasa_100g": 4.8, "porciones": [{"label": "2 láminas (40 g)", "g": 40}, {"label": "4 láminas (80 g)", "g": 80}]},
+      {"id": "hotdog_pollo", "nombre": "Hot dog / salchicha de pollo", "categoria": "Proteína", "estado": "empaquetado", "kcal_100g": 225, "prot_100g": 13, "carb_100g": 4, "grasa_100g": 17.5, "porciones": [{"label": "1 unidad (45 g)", "g": 45}, {"label": "2 unidades (90 g)", "g": 90}]},
+      {"id": "tofu_firme", "nombre": "Tofu firme", "categoria": "Proteína", "estado": "cocido", "kcal_100g": 144, "prot_100g": 15.8, "carb_100g": 2.8, "grasa_100g": 8.7, "porciones": [{"label": "100 g", "g": 100}, {"label": "150 g", "g": 150}]},
+      {"id": "arroz_crudo", "nombre": "Arroz blanco (crudo)", "categoria": "Carbohidrato", "estado": "crudo", "kcal_100g": 360, "prot_100g": 6.8, "carb_100g": 79, "grasa_100g": 0.6, "porciones": [{"label": "80 g crudo", "g": 80}, {"label": "100 g crudo", "g": 100}]},
+      {"id": "arroz_cocido", "nombre": "Arroz blanco (cocido)", "categoria": "Carbohidrato", "estado": "cocido", "kcal_100g": 130, "prot_100g": 2.7, "carb_100g": 28.2, "grasa_100g": 0.3, "porciones": [{"label": "1 taza (150 g)", "g": 150}, {"label": "1 porción grande (220 g)", "g": 220}, {"label": "100 g", "g": 100}]},
+      {"id": "arroz_integral_cocido", "nombre": "Arroz integral (cocido)", "categoria": "Carbohidrato", "estado": "cocido", "kcal_100g": 123, "prot_100g": 2.7, "carb_100g": 25.6, "grasa_100g": 1, "porciones": [{"label": "1 taza (150 g)", "g": 150}, {"label": "200 g", "g": 200}]},
+      {"id": "arroz_con_choclo", "nombre": "Arroz blanco con choclo (cocido)", "categoria": "Carbohidrato", "estado": "cocido", "kcal_100g": 134, "prot_100g": 3.1, "carb_100g": 28.5, "grasa_100g": 0.8, "porciones": [{"label": "1 taza (160 g)", "g": 160}, {"label": "220 g", "g": 220}]},
+      {"id": "arroz_arabe", "nombre": "Arroz árabe / con fideos (solo guarnición)", "categoria": "Carbohidrato", "estado": "cocido", "kcal_100g": 162, "prot_100g": 3.2, "carb_100g": 31, "grasa_100g": 2.8, "porciones": [{"label": "1 taza (160 g)", "g": 160}, {"label": "220 g", "g": 220}]},
+      {"id": "quinua_cocida", "nombre": "Quinua cocida", "categoria": "Carbohidrato", "estado": "cocido", "kcal_100g": 120, "prot_100g": 4.4, "carb_100g": 21.3, "grasa_100g": 1.9, "porciones": [{"label": "1 taza (160 g)", "g": 160}, {"label": "100 g", "g": 100}]},
+      {"id": "avena_cruda", "nombre": "Avena en hojuelas (cruda)", "categoria": "Carbohidrato", "estado": "crudo", "kcal_100g": 379, "prot_100g": 13.2, "carb_100g": 67.7, "grasa_100g": 6.5, "porciones": [{"label": "50 g (1/2 taza)", "g": 50}, {"label": "80 g", "g": 80}, {"label": "100 g", "g": 100}]},
+      {"id": "avena_cocida", "nombre": "Avena cocida en agua (sin azúcar)", "categoria": "Carbohidrato", "estado": "cocido", "kcal_100g": 71, "prot_100g": 2.5, "carb_100g": 12, "grasa_100g": 1.5, "porciones": [{"label": "1 taza (240 g)", "g": 240}, {"label": "1 bowl (350 g)", "g": 350}]},
+      {"id": "trigo_mote", "nombre": "Trigo / mote sancochado", "categoria": "Carbohidrato", "estado": "cocido", "kcal_100g": 118, "prot_100g": 3.5, "carb_100g": 24.5, "grasa_100g": 0.9, "porciones": [{"label": "1 taza (150 g)", "g": 150}, {"label": "100 g", "g": 100}]},
+      {"id": "kiwicha_pop", "nombre": "Kiwicha / quinua pop inflada", "categoria": "Carbohidrato", "estado": "empaquetado", "kcal_100g": 375, "prot_100g": 13.5, "carb_100g": 68, "grasa_100g": 5.5, "porciones": [{"label": "30 g", "g": 30}, {"label": "50 g", "g": 50}]},
+      {"id": "fideos_cocidos_solos", "nombre": "Fideos / tallarines cocidos solos (sin salsa)", "categoria": "Carbohidrato", "estado": "cocido", "kcal_100g": 158, "prot_100g": 5.8, "carb_100g": 30.9, "grasa_100g": 0.9, "porciones": [{"label": "1 taza (140 g)", "g": 140}, {"label": "1 plato (220 g)", "g": 220}, {"label": "300 g", "g": 300}]},
+      {"id": "fideos_crudos", "nombre": "Fideos / pasta seca (cruda)", "categoria": "Carbohidrato", "estado": "crudo", "kcal_100g": 365, "prot_100g": 12.5, "carb_100g": 74, "grasa_100g": 1.5, "porciones": [{"label": "80 g crudo", "g": 80}, {"label": "100 g crudo", "g": 100}]},
+      {"id": "tallarines_verdes_solos", "nombre": "Tallarines verdes solos (sin bistec ni papa)", "categoria": "Carbohidrato", "estado": "cocido", "kcal_100g": 188, "prot_100g": 6.8, "carb_100g": 26.5, "grasa_100g": 6.2, "porciones": [{"label": "Porción chica (220 g)", "g": 220}, {"label": "Porción mediana (320 g)", "g": 320}, {"label": "Porción grande (420 g)", "g": 420}]},
+      {"id": "tallarines_rojos_solos", "nombre": "Tallarines rojos solos (sin pollo ni carne)", "categoria": "Carbohidrato", "estado": "cocido", "kcal_100g": 168, "prot_100g": 5.5, "carb_100g": 27.5, "grasa_100g": 3.9, "porciones": [{"label": "Porción chica (220 g)", "g": 220}, {"label": "Porción mediana (320 g)", "g": 320}, {"label": "Porción grande (420 g)", "g": 420}]},
+      {"id": "tallarines_mantequilla", "nombre": "Tallarines a la mantequilla (solos)", "categoria": "Carbohidrato", "estado": "cocido", "kcal_100g": 195, "prot_100g": 5.6, "carb_100g": 29, "grasa_100g": 6.4, "porciones": [{"label": "Porción mediana (250 g)", "g": 250}, {"label": "100 g", "g": 100}]},
+      {"id": "tallarines_alfredo_solos", "nombre": "Tallarines a lo Alfredo solos (sin pollo)", "categoria": "Carbohidrato", "estado": "cocido", "kcal_100g": 215, "prot_100g": 7.2, "carb_100g": 26, "grasa_100g": 9.2, "porciones": [{"label": "Porción mediana (280 g)", "g": 280}, {"label": "100 g", "g": 100}]},
+      {"id": "pure_papa", "nombre": "Puré de papa (casero con leche/mantequilla)", "categoria": "Carbohidrato", "estado": "cocido", "kcal_100g": 113, "prot_100g": 2.1, "carb_100g": 16.5, "grasa_100g": 4.2, "porciones": [{"label": "1 porción (180 g)", "g": 180}, {"label": "1 porción grande (260 g)", "g": 260}, {"label": "100 g", "g": 100}]},
+      {"id": "papa_sancochada", "nombre": "Papa blanca sancochada", "categoria": "Carbohidrato", "estado": "cocido", "kcal_100g": 87, "prot_100g": 1.9, "carb_100g": 20.1, "grasa_100g": 0.1, "porciones": [{"label": "1 mediana (150 g)", "g": 150}, {"label": "2 medianas (300 g)", "g": 300}, {"label": "100 g", "g": 100}]},
+      {"id": "papa_amarilla", "nombre": "Papa amarilla sancochada", "categoria": "Carbohidrato", "estado": "cocido", "kcal_100g": 103, "prot_100g": 2, "carb_100g": 23.5, "grasa_100g": 0.3, "porciones": [{"label": "1 mediana (120 g)", "g": 120}, {"label": "2 medianas (240 g)", "g": 240}]},
+      {"id": "papa_dorada", "nombre": "Papa dorada / salteada", "categoria": "Carbohidrato", "estado": "cocido", "kcal_100g": 148, "prot_100g": 2.2, "carb_100g": 21, "grasa_100g": 6.2, "porciones": [{"label": "1 porción (150 g)", "g": 150}, {"label": "200 g", "g": 200}]},
+      {"id": "papa_horno", "nombre": "Papa al horno (sin aceite)", "categoria": "Carbohidrato", "estado": "cocido", "kcal_100g": 95, "prot_100g": 2.1, "carb_100g": 21.5, "grasa_100g": 0.2, "porciones": [{"label": "1 mediana (150 g)", "g": 150}, {"label": "200 g", "g": 200}]},
+      {"id": "papas_fritas", "nombre": "Papas fritas", "categoria": "Carbohidrato", "estado": "cocido", "kcal_100g": 312, "prot_100g": 3.4, "carb_100g": 41.4, "grasa_100g": 14.7, "porciones": [{"label": "Porción chica (100 g)", "g": 100}, {"label": "Porción mediana (160 g)", "g": 160}, {"label": "Porción grande (220 g)", "g": 220}]},
+      {"id": "camote_cocido", "nombre": "Camote sancochado", "categoria": "Carbohidrato", "estado": "cocido", "kcal_100g": 90, "prot_100g": 2, "carb_100g": 20.7, "grasa_100g": 0.2, "porciones": [{"label": "1 mediano (150 g)", "g": 150}, {"label": "200 g", "g": 200}]},
+      {"id": "camote_frito", "nombre": "Camote frito en rodajas", "categoria": "Carbohidrato", "estado": "cocido", "kcal_100g": 245, "prot_100g": 2.1, "carb_100g": 34, "grasa_100g": 11.5, "porciones": [{"label": "1 porción (100 g)", "g": 100}, {"label": "150 g", "g": 150}]},
+      {"id": "yuca_sancochada", "nombre": "Yuca sancochada", "categoria": "Carbohidrato", "estado": "cocido", "kcal_100g": 160, "prot_100g": 1.4, "carb_100g": 38, "grasa_100g": 0.3, "porciones": [{"label": "1 trozo (120 g)", "g": 120}, {"label": "200 g", "g": 200}]},
+      {"id": "yuca_frita", "nombre": "Yuca frita", "categoria": "Carbohidrato", "estado": "cocido", "kcal_100g": 295, "prot_100g": 1.5, "carb_100g": 42, "grasa_100g": 13.5, "porciones": [{"label": "1 porción (120 g)", "g": 120}, {"label": "180 g", "g": 180}]},
+      {"id": "choclo_sancochado", "nombre": "Choclo sancochado (desgranado)", "categoria": "Carbohidrato", "estado": "cocido", "kcal_100g": 108, "prot_100g": 3.4, "carb_100g": 23, "grasa_100g": 1.2, "porciones": [{"label": "1/2 choclo (90 g)", "g": 90}, {"label": "1 choclo entero (180 g)", "g": 180}]},
+      {"id": "platano_frito", "nombre": "Plátano maduro frito", "categoria": "Carbohidrato", "estado": "cocido", "kcal_100g": 252, "prot_100g": 1.4, "carb_100g": 42, "grasa_100g": 9.5, "porciones": [{"label": "1/2 plátano (80 g)", "g": 80}, {"label": "1 plátano (160 g)", "g": 160}]},
+      {"id": "cancha_serrana", "nombre": "Cancha serrana tostada", "categoria": "Carbohidrato", "estado": "cocido", "kcal_100g": 390, "prot_100g": 7.8, "carb_100g": 74, "grasa_100g": 7.2, "porciones": [{"label": "1 puñado (30 g)", "g": 30}, {"label": "1 porción (60 g)", "g": 60}]},
+      {"id": "lentejas_cocidas", "nombre": "Lentejas cocidas / guisadas (solas)", "categoria": "Carbohidrato", "estado": "cocido", "kcal_100g": 116, "prot_100g": 9, "carb_100g": 20.1, "grasa_100g": 0.4, "porciones": [{"label": "1 taza (180 g)", "g": 180}, {"label": "100 g", "g": 100}]},
+      {"id": "frejoles_cocidos", "nombre": "Frejoles canario / negros cocidos (solos)", "categoria": "Carbohidrato", "estado": "cocido", "kcal_100g": 127, "prot_100g": 8.7, "carb_100g": 22.8, "grasa_100g": 0.5, "porciones": [{"label": "1 taza (180 g)", "g": 180}, {"label": "100 g", "g": 100}]},
+      {"id": "garbanzos_cocidos", "nombre": "Garbanzos cocidos (solos)", "categoria": "Carbohidrato", "estado": "cocido", "kcal_100g": 164, "prot_100g": 8.9, "carb_100g": 27.4, "grasa_100g": 2.6, "porciones": [{"label": "1 taza (165 g)", "g": 165}, {"label": "100 g", "g": 100}]},
+      {"id": "pallares_cocidos", "nombre": "Pallares cocidos (solos)", "categoria": "Carbohidrato", "estado": "cocido", "kcal_100g": 115, "prot_100g": 7.8, "carb_100g": 20.9, "grasa_100g": 0.4, "porciones": [{"label": "1 taza (180 g)", "g": 180}, {"label": "100 g", "g": 100}]},
+      {"id": "arveja_partida", "nombre": "Arveja partida guisada (sola)", "categoria": "Carbohidrato", "estado": "cocido", "kcal_100g": 118, "prot_100g": 8.3, "carb_100g": 21.1, "grasa_100g": 0.4, "porciones": [{"label": "1 taza (180 g)", "g": 180}, {"label": "100 g", "g": 100}]},
+      {"id": "habas_sancochadas", "nombre": "Habas verdes sancochadas", "categoria": "Carbohidrato", "estado": "cocido", "kcal_100g": 110, "prot_100g": 7.6, "carb_100g": 19.6, "grasa_100g": 0.4, "porciones": [{"label": "1 taza (150 g)", "g": 150}, {"label": "100 g", "g": 100}]},
+      {"id": "pan_frances", "nombre": "Pan francés peruano", "categoria": "Carbohidrato", "estado": "cocido", "kcal_100g": 275, "prot_100g": 8.5, "carb_100g": 55, "grasa_100g": 2.2, "porciones": [{"label": "1 pan (40 g)", "g": 40}, {"label": "2 panes (80 g)", "g": 80}]},
+      {"id": "pan_tres_puntas", "nombre": "Pan tres puntas arequipeño", "categoria": "Carbohidrato", "estado": "cocido", "kcal_100g": 282, "prot_100g": 8.6, "carb_100g": 56, "grasa_100g": 2.5, "porciones": [{"label": "1 pan (55 g)", "g": 55}, {"label": "2 panes (110 g)", "g": 110}]},
+      {"id": "pan_ciabatta", "nombre": "Pan ciabatta", "categoria": "Carbohidrato", "estado": "cocido", "kcal_100g": 271, "prot_100g": 9, "carb_100g": 52, "grasa_100g": 3.2, "porciones": [{"label": "1 pan (60 g)", "g": 60}, {"label": "2 panes (120 g)", "g": 120}]},
+      {"id": "pan_molde_blanco", "nombre": "Pan de molde blanco", "categoria": "Carbohidrato", "estado": "empaquetado", "kcal_100g": 266, "prot_100g": 8.2, "carb_100g": 50, "grasa_100g": 3.4, "porciones": [{"label": "2 tajadas (50 g)", "g": 50}, {"label": "4 tajadas (100 g)", "g": 100}]},
+      {"id": "pan_molde_integral", "nombre": "Pan de molde integral", "categoria": "Carbohidrato", "estado": "empaquetado", "kcal_100g": 252, "prot_100g": 10.5, "carb_100g": 43, "grasa_100g": 3.8, "porciones": [{"label": "2 tajadas (55 g)", "g": 55}, {"label": "4 tajadas (110 g)", "g": 110}]},
+      {"id": "tortilla_trigo", "nombre": "Tortilla de trigo / wrap", "categoria": "Carbohidrato", "estado": "empaquetado", "kcal_100g": 305, "prot_100g": 8.5, "carb_100g": 51, "grasa_100g": 7.5, "porciones": [{"label": "1 tortilla mediana (40 g)", "g": 40}, {"label": "1 tortilla grande (60 g)", "g": 60}]},
+      {"id": "galleta_soda", "nombre": "Galletas de soda / agua", "categoria": "Carbohidrato", "estado": "empaquetado", "kcal_100g": 435, "prot_100g": 9.5, "carb_100g": 71, "grasa_100g": 12.5, "porciones": [{"label": "1 paquetito (34 g)", "g": 34}, {"label": "2 paquetitos (68 g)", "g": 68}]},
+      {"id": "ensalada_fresca", "nombre": "Ensalada fresca mixta (lechuga, tomate, pepino sin aliño)", "categoria": "Verdura/Fruta", "estado": "crudo", "kcal_100g": 20, "prot_100g": 1.1, "carb_100g": 3.8, "grasa_100g": 0.2, "porciones": [{"label": "1 porción (120 g)", "g": 120}, {"label": "1 bowl (200 g)", "g": 200}]},
+      {"id": "ensalada_criolla", "nombre": "Sarsa / ensalada criolla (cebolla, tomate, limón)", "categoria": "Verdura/Fruta", "estado": "crudo", "kcal_100g": 42, "prot_100g": 1.2, "carb_100g": 7.8, "grasa_100g": 0.8, "porciones": [{"label": "1 porción (80 g)", "g": 80}, {"label": "120 g", "g": 120}]},
+      {"id": "brocoli_cocido", "nombre": "Brócoli sancochado / al vapor", "categoria": "Verdura/Fruta", "estado": "cocido", "kcal_100g": 35, "prot_100g": 2.4, "carb_100g": 7.2, "grasa_100g": 0.4, "porciones": [{"label": "1 taza (120 g)", "g": 120}, {"label": "200 g", "g": 200}]},
+      {"id": "vainitas_cocidas", "nombre": "Vainitas sancochadas", "categoria": "Verdura/Fruta", "estado": "cocido", "kcal_100g": 35, "prot_100g": 1.9, "carb_100g": 7.9, "grasa_100g": 0.3, "porciones": [{"label": "1 taza (120 g)", "g": 120}, {"label": "100 g", "g": 100}]},
+      {"id": "zanahoria_cocida", "nombre": "Zanahoria sancochada / cruda", "categoria": "Verdura/Fruta", "estado": "cocido", "kcal_100g": 38, "prot_100g": 0.9, "carb_100g": 8.9, "grasa_100g": 0.2, "porciones": [{"label": "1 mediana (80 g)", "g": 80}, {"label": "100 g", "g": 100}]},
+      {"id": "verduras_salteadas", "nombre": "Verduras salteadas (brócoli, pimiento, cebolla)", "categoria": "Verdura/Fruta", "estado": "cocido", "kcal_100g": 68, "prot_100g": 2.2, "carb_100g": 8.5, "grasa_100g": 3.1, "porciones": [{"label": "1 porción (150 g)", "g": 150}, {"label": "200 g", "g": 200}]},
+      {"id": "espinaca_cocida", "nombre": "Espinaca / acelga cocida", "categoria": "Verdura/Fruta", "estado": "cocido", "kcal_100g": 23, "prot_100g": 2.9, "carb_100g": 3.8, "grasa_100g": 0.3, "porciones": [{"label": "100 g", "g": 100}, {"label": "150 g", "g": 150}]},
+      {"id": "zapallo_cocido", "nombre": "Zapallo macre cocido", "categoria": "Verdura/Fruta", "estado": "cocido", "kcal_100g": 26, "prot_100g": 1, "carb_100g": 6.5, "grasa_100g": 0.1, "porciones": [{"label": "150 g", "g": 150}, {"label": "200 g", "g": 200}]},
+      {"id": "tomate_crudo", "nombre": "Tomate fresco", "categoria": "Verdura/Fruta", "estado": "crudo", "kcal_100g": 18, "prot_100g": 0.9, "carb_100g": 3.9, "grasa_100g": 0.2, "porciones": [{"label": "1 mediano (120 g)", "g": 120}, {"label": "100 g", "g": 100}]},
+      {"id": "pepino_crudo", "nombre": "Pepino fresco", "categoria": "Verdura/Fruta", "estado": "crudo", "kcal_100g": 15, "prot_100g": 0.7, "carb_100g": 3.6, "grasa_100g": 0.1, "porciones": [{"label": "1/2 pepino (100 g)", "g": 100}, {"label": "150 g", "g": 150}]},
+      {"id": "champinones_salteados", "nombre": "Champiñones salteados", "categoria": "Verdura/Fruta", "estado": "cocido", "kcal_100g": 46, "prot_100g": 3.2, "carb_100g": 4.5, "grasa_100g": 1.8, "porciones": [{"label": "100 g", "g": 100}, {"label": "150 g", "g": 150}]},
+      {"id": "platano", "nombre": "Plátano de seda", "categoria": "Verdura/Fruta", "estado": "crudo", "kcal_100g": 89, "prot_100g": 1.1, "carb_100g": 22.8, "grasa_100g": 0.3, "porciones": [{"label": "1 mediano (110 g)", "g": 110}, {"label": "1 grande (140 g)", "g": 140}]},
+      {"id": "platano_isla", "nombre": "Plátano de isla", "categoria": "Verdura/Fruta", "estado": "crudo", "kcal_100g": 96, "prot_100g": 1.2, "carb_100g": 24.5, "grasa_100g": 0.3, "porciones": [{"label": "1 unidad (120 g)", "g": 120}]},
+      {"id": "manzana", "nombre": "Manzana (con cáscara)", "categoria": "Verdura/Fruta", "estado": "crudo", "kcal_100g": 52, "prot_100g": 0.3, "carb_100g": 13.8, "grasa_100g": 0.2, "porciones": [{"label": "1 mediana (160 g)", "g": 160}, {"label": "100 g", "g": 100}]},
+      {"id": "mandarina", "nombre": "Mandarina", "categoria": "Verdura/Fruta", "estado": "crudo", "kcal_100g": 53, "prot_100g": 0.8, "carb_100g": 13.3, "grasa_100g": 0.3, "porciones": [{"label": "1 mediana (90 g)", "g": 90}, {"label": "2 medianas (180 g)", "g": 180}]},
+      {"id": "naranja", "nombre": "Naranja", "categoria": "Verdura/Fruta", "estado": "crudo", "kcal_100g": 47, "prot_100g": 0.9, "carb_100g": 11.8, "grasa_100g": 0.1, "porciones": [{"label": "1 mediana (140 g)", "g": 140}]},
+      {"id": "papaya", "nombre": "Papaya picada", "categoria": "Verdura/Fruta", "estado": "crudo", "kcal_100g": 43, "prot_100g": 0.5, "carb_100g": 10.8, "grasa_100g": 0.3, "porciones": [{"label": "1 taza (150 g)", "g": 150}, {"label": "250 g", "g": 250}]},
+      {"id": "pina", "nombre": "Piña picada", "categoria": "Verdura/Fruta", "estado": "crudo", "kcal_100g": 50, "prot_100g": 0.5, "carb_100g": 13.1, "grasa_100g": 0.1, "porciones": [{"label": "1 taza (160 g)", "g": 160}, {"label": "100 g", "g": 100}]},
+      {"id": "fresas", "nombre": "Fresas frescas", "categoria": "Verdura/Fruta", "estado": "crudo", "kcal_100g": 32, "prot_100g": 0.7, "carb_100g": 7.7, "grasa_100g": 0.3, "porciones": [{"label": "1 taza (150 g)", "g": 150}, {"label": "100 g", "g": 100}]},
+      {"id": "mango", "nombre": "Mango fresco", "categoria": "Verdura/Fruta", "estado": "crudo", "kcal_100g": 60, "prot_100g": 0.8, "carb_100g": 15, "grasa_100g": 0.4, "porciones": [{"label": "1 taza (165 g)", "g": 165}, {"label": "1/2 mango (150 g)", "g": 150}]},
+      {"id": "uvas", "nombre": "Uvas frescas", "categoria": "Verdura/Fruta", "estado": "crudo", "kcal_100g": 69, "prot_100g": 0.7, "carb_100g": 18.1, "grasa_100g": 0.2, "porciones": [{"label": "1 taza (150 g)", "g": 150}, {"label": "100 g", "g": 100}]},
+      {"id": "sandia", "nombre": "Sandía fresca", "categoria": "Verdura/Fruta", "estado": "crudo", "kcal_100g": 30, "prot_100g": 0.6, "carb_100g": 7.6, "grasa_100g": 0.2, "porciones": [{"label": "1 tajada (250 g)", "g": 250}, {"label": "150 g", "g": 150}]},
+      {"id": "pera", "nombre": "Pera fresca", "categoria": "Verdura/Fruta", "estado": "crudo", "kcal_100g": 57, "prot_100g": 0.4, "carb_100g": 15.2, "grasa_100g": 0.1, "porciones": [{"label": "1 mediana (160 g)", "g": 160}]},
+      {"id": "durazno", "nombre": "Durazno fresco", "categoria": "Verdura/Fruta", "estado": "crudo", "kcal_100g": 39, "prot_100g": 0.9, "carb_100g": 9.5, "grasa_100g": 0.3, "porciones": [{"label": "1 mediano (130 g)", "g": 130}]},
+      {"id": "arandanos", "nombre": "Arándanos frescos", "categoria": "Verdura/Fruta", "estado": "crudo", "kcal_100g": 57, "prot_100g": 0.7, "carb_100g": 14.5, "grasa_100g": 0.3, "porciones": [{"label": "1/2 taza (75 g)", "g": 75}, {"label": "100 g", "g": 100}]},
+      {"id": "palta", "nombre": "Palta / aguacate", "categoria": "Lácteo/Grasa", "estado": "crudo", "kcal_100g": 160, "prot_100g": 2, "carb_100g": 8.5, "grasa_100g": 14.7, "porciones": [{"label": "1/4 palta (50 g)", "g": 50}, {"label": "1/2 palta (100 g)", "g": 100}]},
+      {"id": "aceite_oliva", "nombre": "Aceite de oliva", "categoria": "Lácteo/Grasa", "estado": "empaquetado", "kcal_100g": 884, "prot_100g": 0, "carb_100g": 0, "grasa_100g": 100, "porciones": [{"label": "1 cdita (5 g)", "g": 5}, {"label": "1 cda (10 g)", "g": 10}, {"label": "15 g", "g": 15}]},
+      {"id": "aceite_vegetal", "nombre": "Aceite vegetal (para cocinar/freír)", "categoria": "Lácteo/Grasa", "estado": "empaquetado", "kcal_100g": 884, "prot_100g": 0, "carb_100g": 0, "grasa_100g": 100, "porciones": [{"label": "1 cdita (5 g)", "g": 5}, {"label": "1 cda (10 g)", "g": 10}]},
+      {"id": "mantequilla", "nombre": "Mantequilla con sal", "categoria": "Lácteo/Grasa", "estado": "empaquetado", "kcal_100g": 717, "prot_100g": 0.9, "carb_100g": 0.1, "grasa_100g": 81, "porciones": [{"label": "1 cdita (5 g)", "g": 5}, {"label": "1 cda (12 g)", "g": 12}]},
+      {"id": "mantequilla_mani", "nombre": "Mantequilla de maní natural", "categoria": "Lácteo/Grasa", "estado": "empaquetado", "kcal_100g": 588, "prot_100g": 25, "carb_100g": 20, "grasa_100g": 50, "porciones": [{"label": "1 cda (15 g)", "g": 15}, {"label": "2 cdas (30 g)", "g": 30}]},
+      {"id": "mani_tostado", "nombre": "Maní tostado", "categoria": "Lácteo/Grasa", "estado": "empaquetado", "kcal_100g": 585, "prot_100g": 24.3, "carb_100g": 21.5, "grasa_100g": 49.7, "porciones": [{"label": "1 puñado (30 g)", "g": 30}, {"label": "50 g", "g": 50}]},
+      {"id": "almendras", "nombre": "Almendras", "categoria": "Lácteo/Grasa", "estado": "empaquetado", "kcal_100g": 579, "prot_100g": 21.2, "carb_100g": 21.6, "grasa_100g": 49.9, "porciones": [{"label": "1 puñado (28 g)", "g": 28}, {"label": "50 g", "g": 50}]},
+      {"id": "nueces_pecanas", "nombre": "Nueces / pecanas", "categoria": "Lácteo/Grasa", "estado": "empaquetado", "kcal_100g": 670, "prot_100g": 12, "carb_100g": 14, "grasa_100g": 68, "porciones": [{"label": "1 puñado (25 g)", "g": 25}, {"label": "40 g", "g": 40}]},
+      {"id": "semillas_chia", "nombre": "Semillas de chía / linaza", "categoria": "Lácteo/Grasa", "estado": "empaquetado", "kcal_100g": 486, "prot_100g": 16.5, "carb_100g": 42, "grasa_100g": 30.7, "porciones": [{"label": "1 cda (12 g)", "g": 12}, {"label": "2 cdas (24 g)", "g": 24}]},
+      {"id": "aceitunas", "nombre": "Aceitunas negras de botija", "categoria": "Lácteo/Grasa", "estado": "empaquetado", "kcal_100g": 145, "prot_100g": 1, "carb_100g": 3.8, "grasa_100g": 14.5, "porciones": [{"label": "5 aceitunas (25 g)", "g": 25}, {"label": "10 aceitunas (50 g)", "g": 50}]},
+      {"id": "leche_evaporada_entera", "nombre": "Leche evaporada entera (sin diluir)", "categoria": "Lácteo/Grasa", "estado": "empaquetado", "kcal_100g": 134, "prot_100g": 6.8, "carb_100g": 10, "grasa_100g": 7.6, "porciones": [{"label": "1/2 taza (120 ml)", "g": 120}, {"label": "1 taza (240 ml)", "g": 240}]},
+      {"id": "leche_evaporada_light", "nombre": "Leche evaporada light / roja (sin diluir)", "categoria": "Lácteo/Grasa", "estado": "empaquetado", "kcal_100g": 95, "prot_100g": 7, "carb_100g": 10.5, "grasa_100g": 2.8, "porciones": [{"label": "1/2 taza (120 ml)", "g": 120}, {"label": "1 taza (240 ml)", "g": 240}]},
+      {"id": "leche_fresca_entera", "nombre": "Leche fresca entera (UHT)", "categoria": "Lácteo/Grasa", "estado": "empaquetado", "kcal_100g": 61, "prot_100g": 3.2, "carb_100g": 4.8, "grasa_100g": 3.3, "porciones": [{"label": "1 vaso (250 ml)", "g": 250}, {"label": "100 ml", "g": 100}]},
+      {"id": "leche_fresca_descremada", "nombre": "Leche fresca descremada / sin lactosa light", "categoria": "Lácteo/Grasa", "estado": "empaquetado", "kcal_100g": 38, "prot_100g": 3.3, "carb_100g": 5, "grasa_100g": 0.5, "porciones": [{"label": "1 vaso (250 ml)", "g": 250}, {"label": "100 ml", "g": 100}]},
+      {"id": "yogur_natural_bebible", "nombre": "Yogur natural bebible (sin azúcar)", "categoria": "Lácteo/Grasa", "estado": "empaquetado", "kcal_100g": 58, "prot_100g": 3.5, "carb_100g": 4.7, "grasa_100g": 2.8, "porciones": [{"label": "1 vaso (200 ml)", "g": 200}, {"label": "100 ml", "g": 100}]},
+      {"id": "yogur_frutado", "nombre": "Yogur frutado regular (fresa/vainilla)", "categoria": "Lácteo/Grasa", "estado": "empaquetado", "kcal_100g": 82, "prot_100g": 3.1, "carb_100g": 13.5, "grasa_100g": 1.8, "porciones": [{"label": "1 vaso (200 ml)", "g": 200}, {"label": "1 botella (300 ml)", "g": 300}]},
+      {"id": "bebida_almendras", "nombre": "Bebida de almendras sin azúcar", "categoria": "Lácteo/Grasa", "estado": "empaquetado", "kcal_100g": 15, "prot_100g": 0.5, "carb_100g": 0.3, "grasa_100g": 1.2, "porciones": [{"label": "1 vaso (250 ml)", "g": 250}]},
+      {"id": "salsa_huancaina", "nombre": "Salsa huancaína (sola)", "categoria": "Salsa/Extra", "estado": "cocido", "kcal_100g": 210, "prot_100g": 6.5, "carb_100g": 11, "grasa_100g": 15.5, "porciones": [{"label": "1 cda (20 g)", "g": 20}, {"label": "2 cdas (40 g)", "g": 40}, {"label": "Porción (80 g)", "g": 80}]},
+      {"id": "salsa_ocopa", "nombre": "Salsa ocopa arequipeña (sola)", "categoria": "Salsa/Extra", "estado": "cocido", "kcal_100g": 225, "prot_100g": 7.2, "carb_100g": 12, "grasa_100g": 16.5, "porciones": [{"label": "1 cda (20 g)", "g": 20}, {"label": "2 cdas (40 g)", "g": 40}, {"label": "Porción (80 g)", "g": 80}]},
+      {"id": "crema_aji_amarillo", "nombre": "Crema de ají amarillo / pollería", "categoria": "Salsa/Extra", "estado": "cocido", "kcal_100g": 290, "prot_100g": 2, "carb_100g": 6, "grasa_100g": 28, "porciones": [{"label": "1 cda (15 g)", "g": 15}, {"label": "2 cdas (30 g)", "g": 30}]},
+      {"id": "rocoto_molido", "nombre": "Rocoto molido / llajua", "categoria": "Salsa/Extra", "estado": "crudo", "kcal_100g": 45, "prot_100g": 1.5, "carb_100g": 6.5, "grasa_100g": 1.5, "porciones": [{"label": "1 cda (15 g)", "g": 15}, {"label": "2 cdas (30 g)", "g": 30}]},
+      {"id": "salsa_pesto", "nombre": "Salsa pesto / verde de albahaca (sola)", "categoria": "Salsa/Extra", "estado": "cocido", "kcal_100g": 320, "prot_100g": 7.5, "carb_100g": 7, "grasa_100g": 29, "porciones": [{"label": "1 cda (20 g)", "g": 20}, {"label": "2 cdas (40 g)", "g": 40}]},
+      {"id": "mayonesa_regular", "nombre": "Mayonesa regular", "categoria": "Salsa/Extra", "estado": "empaquetado", "kcal_100g": 680, "prot_100g": 1, "carb_100g": 1.5, "grasa_100g": 75, "porciones": [{"label": "1 cda (15 g)", "g": 15}, {"label": "2 cdas (30 g)", "g": 30}]},
+      {"id": "mayonesa_light", "nombre": "Mayonesa light", "categoria": "Salsa/Extra", "estado": "empaquetado", "kcal_100g": 260, "prot_100g": 1, "carb_100g": 8, "grasa_100g": 24, "porciones": [{"label": "1 cda (15 g)", "g": 15}, {"label": "2 cdas (30 g)", "g": 30}]},
+      {"id": "salsa_tartara", "nombre": "Salsa tártara", "categoria": "Salsa/Extra", "estado": "cocido", "kcal_100g": 380, "prot_100g": 1.5, "carb_100g": 8, "grasa_100g": 38, "porciones": [{"label": "1 cda (15 g)", "g": 15}, {"label": "2 cdas (30 g)", "g": 30}]},
+      {"id": "ketchup", "nombre": "Kétchup", "categoria": "Salsa/Extra", "estado": "empaquetado", "kcal_100g": 112, "prot_100g": 1.2, "carb_100g": 26, "grasa_100g": 0.2, "porciones": [{"label": "1 cda (15 g)", "g": 15}, {"label": "2 cdas (30 g)", "g": 30}]},
+      {"id": "mostaza", "nombre": "Mostaza", "categoria": "Salsa/Extra", "estado": "empaquetado", "kcal_100g": 66, "prot_100g": 4.4, "carb_100g": 5.8, "grasa_100g": 3.3, "porciones": [{"label": "1 cda (15 g)", "g": 15}]},
+      {"id": "sillao", "nombre": "Sillao (salsa de soya)", "categoria": "Salsa/Extra", "estado": "empaquetado", "kcal_100g": 53, "prot_100g": 8.1, "carb_100g": 4.9, "grasa_100g": 0.1, "porciones": [{"label": "1 cda (15 ml)", "g": 15}]},
+      {"id": "miel_abeja", "nombre": "Miel de abeja", "categoria": "Salsa/Extra", "estado": "empaquetado", "kcal_100g": 304, "prot_100g": 0.3, "carb_100g": 82.4, "grasa_100g": 0, "porciones": [{"label": "1 cdita (7 g)", "g": 7}, {"label": "1 cda (20 g)", "g": 20}]},
+      {"id": "azucar_rubia", "nombre": "Azúcar rubia / blanca", "categoria": "Salsa/Extra", "estado": "empaquetado", "kcal_100g": 387, "prot_100g": 0, "carb_100g": 99.5, "grasa_100g": 0, "porciones": [{"label": "1 cdita (5 g)", "g": 5}, {"label": "2 cditas (10 g)", "g": 10}]},
+      {"id": "mermelada", "nombre": "Mermelada de fruta", "categoria": "Salsa/Extra", "estado": "empaquetado", "kcal_100g": 250, "prot_100g": 0.4, "carb_100g": 65, "grasa_100g": 0.1, "porciones": [{"label": "1 cda (20 g)", "g": 20}]},
+      {"id": "chocolate_bitter", "nombre": "Chocolate bitter 70% cacao", "categoria": "Salsa/Extra", "estado": "empaquetado", "kcal_100g": 598, "prot_100g": 7.8, "carb_100g": 45.9, "grasa_100g": 42.6, "porciones": [{"label": "2 cuadraditos (20 g)", "g": 20}, {"label": "40 g", "g": 40}]},
+      {"id": "plato_tallarines_verdes", "nombre": "Tallarines verdes con bistec", "categoria": "Plato Perú", "estado": "plato", "kcal_100g": 185, "prot_100g": 11.5, "carb_100g": 18.5, "grasa_100g": 7.2, "porciones": [{"label": "Chica (320 g)", "g": 320}, {"label": "Mediana (440 g)", "g": 440}, {"label": "Grande (560 g)", "g": 560}]},
+      {"id": "plato_tallarines_rojos", "nombre": "Tallarines rojos con pollo", "categoria": "Plato Perú", "estado": "plato", "kcal_100g": 162, "prot_100g": 10.5, "carb_100g": 19, "grasa_100g": 4.8, "porciones": [{"label": "Chica (320 g)", "g": 320}, {"label": "Mediana (440 g)", "g": 440}, {"label": "Grande (560 g)", "g": 560}]},
+      {"id": "plato_aji_fideos", "nombre": "Ají de fideos (arequipeño)", "categoria": "Plato Perú", "estado": "plato", "kcal_100g": 158, "prot_100g": 7.8, "carb_100g": 18, "grasa_100g": 6.1, "porciones": [{"label": "Chica (300 g)", "g": 300}, {"label": "Mediana (420 g)", "g": 420}, {"label": "Grande (520 g)", "g": 520}]},
+      {"id": "plato_aji_gallina", "nombre": "Ají de gallina con arroz", "categoria": "Plato Perú", "estado": "plato", "kcal_100g": 168, "prot_100g": 10.2, "carb_100g": 16.5, "grasa_100g": 6.8, "porciones": [{"label": "Chica (320 g)", "g": 320}, {"label": "Mediana (440 g)", "g": 440}, {"label": "Grande (550 g)", "g": 550}]},
+      {"id": "plato_lomo_saltado", "nombre": "Lomo saltado con arroz y papas", "categoria": "Plato Perú", "estado": "plato", "kcal_100g": 165, "prot_100g": 10.8, "carb_100g": 16.2, "grasa_100g": 6.3, "porciones": [{"label": "Chica (350 g)", "g": 350}, {"label": "Mediana (480 g)", "g": 480}, {"label": "Grande (600 g)", "g": 600}]},
+      {"id": "plato_arroz_con_pollo", "nombre": "Arroz con pollo + huancaína", "categoria": "Plato Perú", "estado": "plato", "kcal_100g": 162, "prot_100g": 9.6, "carb_100g": 18.2, "grasa_100g": 5.5, "porciones": [{"label": "Chica (350 g)", "g": 350}, {"label": "Mediana (460 g)", "g": 460}, {"label": "Grande (580 g)", "g": 580}]},
+      {"id": "plato_seco_frejoles", "nombre": "Seco de carne con frejoles y arroz", "categoria": "Plato Perú", "estado": "plato", "kcal_100g": 148, "prot_100g": 10.5, "carb_100g": 15.8, "grasa_100g": 4.7, "porciones": [{"label": "Chica (360 g)", "g": 360}, {"label": "Mediana (480 g)", "g": 480}, {"label": "Grande (600 g)", "g": 600}]},
+      {"id": "plato_estofado_pollo", "nombre": "Estofado de pollo con arroz y papa", "categoria": "Plato Perú", "estado": "plato", "kcal_100g": 138, "prot_100g": 9.8, "carb_100g": 14.6, "grasa_100g": 4.4, "porciones": [{"label": "Chica (340 g)", "g": 340}, {"label": "Mediana (460 g)", "g": 460}, {"label": "Grande (580 g)", "g": 580}]},
+      {"id": "plato_asado_cerdo_pure", "nombre": "Asado de cerdo con puré de papa y arroz", "categoria": "Plato Perú", "estado": "plato", "kcal_100g": 166, "prot_100g": 11, "carb_100g": 15.5, "grasa_100g": 6.6, "porciones": [{"label": "Chica (340 g)", "g": 340}, {"label": "Mediana (460 g)", "g": 460}, {"label": "Grande (580 g)", "g": 580}]},
+      {"id": "plato_asado_res_pure", "nombre": "Asado de res con puré de papa y arroz", "categoria": "Plato Perú", "estado": "plato", "kcal_100g": 156, "prot_100g": 11.4, "carb_100g": 15.2, "grasa_100g": 5.5, "porciones": [{"label": "Chica (340 g)", "g": 340}, {"label": "Mediana (460 g)", "g": 460}, {"label": "Grande (580 g)", "g": 580}]},
+      {"id": "plato_arroz_chaufa", "nombre": "Arroz chaufa de pollo", "categoria": "Plato Perú", "estado": "plato", "kcal_100g": 172, "prot_100g": 9.4, "carb_100g": 21, "grasa_100g": 5.5, "porciones": [{"label": "Chica (320 g)", "g": 320}, {"label": "Mediana (450 g)", "g": 450}, {"label": "Grande (580 g)", "g": 580}]},
+      {"id": "plato_chaufa_cerdo", "nombre": "Arroz chaufa de cerdo / especial", "categoria": "Plato Perú", "estado": "plato", "kcal_100g": 188, "prot_100g": 10.2, "carb_100g": 20.5, "grasa_100g": 7.2, "porciones": [{"label": "Chica (320 g)", "g": 320}, {"label": "Mediana (450 g)", "g": 450}, {"label": "Grande (580 g)", "g": 580}]},
+      {"id": "plato_ceviche", "nombre": "Ceviche de pescado (con camote y choclo)", "categoria": "Plato Perú", "estado": "plato", "kcal_100g": 118, "prot_100g": 14.2, "carb_100g": 10.4, "grasa_100g": 2.1, "porciones": [{"label": "Chica (320 g)", "g": 320}, {"label": "Mediana (420 g)", "g": 420}, {"label": "Grande (540 g)", "g": 540}]},
+      {"id": "plato_pollo_brasa", "nombre": "1/4 Pollo a la brasa con papas fritas", "categoria": "Plato Perú", "estado": "plato", "kcal_100g": 218, "prot_100g": 14.8, "carb_100g": 14.5, "grasa_100g": 11.2, "porciones": [{"label": "1/4 pecho + papas (420 g)", "g": 420}, {"label": "1/4 pierna + papas (450 g)", "g": 450}]},
+      {"id": "plato_lentejas_pescado", "nombre": "Lentejas con arroz y pescado/pollo", "categoria": "Plato Perú", "estado": "plato", "kcal_100g": 142, "prot_100g": 11.2, "carb_100g": 16.8, "grasa_100g": 3.2, "porciones": [{"label": "Chica (360 g)", "g": 360}, {"label": "Mediana (480 g)", "g": 480}, {"label": "Grande (580 g)", "g": 580}]},
+      {"id": "plato_cau_cau", "nombre": "Cau cau de pollo/mondongo con arroz", "categoria": "Plato Perú", "estado": "plato", "kcal_100g": 134, "prot_100g": 9.2, "carb_100g": 15.5, "grasa_100g": 3.8, "porciones": [{"label": "Chica (340 g)", "g": 340}, {"label": "Mediana (460 g)", "g": 460}, {"label": "Grande (560 g)", "g": 560}]},
+      {"id": "plato_carapulcra", "nombre": "Carapulcra de cerdo/pollo con arroz", "categoria": "Plato Perú", "estado": "plato", "kcal_100g": 168, "prot_100g": 9.6, "carb_100g": 17.8, "grasa_100g": 6.4, "porciones": [{"label": "Chica (340 g)", "g": 340}, {"label": "Mediana (460 g)", "g": 460}, {"label": "Grande (560 g)", "g": 560}]},
+      {"id": "plato_olluquito", "nombre": "Olluquito con carne y arroz", "categoria": "Plato Perú", "estado": "plato", "kcal_100g": 122, "prot_100g": 8.5, "carb_100g": 14.8, "grasa_100g": 3.2, "porciones": [{"label": "Chica (340 g)", "g": 340}, {"label": "Mediana (460 g)", "g": 460}]},
+      {"id": "plato_saltado_pollo_verduras", "nombre": "Saltado de verduras con pollo y arroz", "categoria": "Plato Perú", "estado": "plato", "kcal_100g": 132, "prot_100g": 10.5, "carb_100g": 14.2, "grasa_100g": 3.6, "porciones": [{"label": "Chica (340 g)", "g": 340}, {"label": "Mediana (460 g)", "g": 460}]},
+      {"id": "plato_causa_rellena", "nombre": "Causa rellena de pollo / atún", "categoria": "Plato Perú", "estado": "plato", "kcal_100g": 158, "prot_100g": 7.8, "carb_100g": 17.5, "grasa_100g": 6.2, "porciones": [{"label": "1 porción entrada (180 g)", "g": 180}, {"label": "1 porción grande (280 g)", "g": 280}]},
+      {"id": "plato_papa_huancaina", "nombre": "Papa a la huancaína (entrada)", "categoria": "Plato Perú", "estado": "plato", "kcal_100g": 145, "prot_100g": 4.8, "carb_100g": 15.5, "grasa_100g": 7.2, "porciones": [{"label": "1 porción (220 g)", "g": 220}, {"label": "Porción grande (320 g)", "g": 320}]},
+      {"id": "plato_rocoto_relleno", "nombre": "Rocoto relleno + pastel de papa", "categoria": "Plato Perú", "estado": "plato", "kcal_100g": 182, "prot_100g": 10.5, "carb_100g": 13.4, "grasa_100g": 9.6, "porciones": [{"label": "Chica (340 g)", "g": 340}, {"label": "Mediana (450 g)", "g": 450}, {"label": "Grande (560 g)", "g": 560}]},
+      {"id": "plato_adobo_arequipeno", "nombre": "Adobo arequipeño + pan tres puntas", "categoria": "Plato Perú", "estado": "plato", "kcal_100g": 176, "prot_100g": 11.4, "carb_100g": 11.8, "grasa_100g": 9.1, "porciones": [{"label": "Mediana (450 g)", "g": 450}, {"label": "Grande (580 g)", "g": 580}]},
+      {"id": "plato_solterito", "nombre": "Solterito arequipeño", "categoria": "Plato Perú", "estado": "plato", "kcal_100g": 128, "prot_100g": 6.5, "carb_100g": 11.5, "grasa_100g": 6.2, "porciones": [{"label": "Entrada (180 g)", "g": 180}, {"label": "Plato (280 g)", "g": 280}]},
+      {"id": "plato_chupe_camarones", "nombre": "Chupe de camarones", "categoria": "Plato Perú", "estado": "plato", "kcal_100g": 115, "prot_100g": 7.8, "carb_100g": 10.2, "grasa_100g": 4.6, "porciones": [{"label": "Mediana (450 g)", "g": 450}, {"label": "Grande (600 g)", "g": 600}]},
+      {"id": "plato_caldo_gallina", "nombre": "Caldo de gallina completo", "categoria": "Plato Perú", "estado": "plato", "kcal_100g": 98, "prot_100g": 7.5, "carb_100g": 8.5, "grasa_100g": 3.8, "porciones": [{"label": "Mediana (500 g)", "g": 500}, {"label": "Grande (650 g)", "g": 650}]},
+      {"id": "plato_sopa_criolla", "nombre": "Sopa criolla / a la minuta", "categoria": "Plato Perú", "estado": "plato", "kcal_100g": 92, "prot_100g": 6.2, "carb_100g": 9.5, "grasa_100g": 3.2, "porciones": [{"label": "Mediana (450 g)", "g": 450}, {"label": "Grande (600 g)", "g": 600}]},
+      {"id": "plato_sopa_pollo", "nombre": "Sopa de pollo con fideos y verduras", "categoria": "Plato Perú", "estado": "plato", "kcal_100g": 58, "prot_100g": 4.5, "carb_100g": 6.2, "grasa_100g": 1.6, "porciones": [{"label": "1 plato (350 g)", "g": 350}, {"label": "Grande (500 g)", "g": 500}]},
+      {"id": "plato_pan_chicharron", "nombre": "Pan con chicharrón criollo + camote", "categoria": "Plato Perú", "estado": "plato", "kcal_100g": 275, "prot_100g": 13.5, "carb_100g": 27, "grasa_100g": 12.5, "porciones": [{"label": "1 sándwich (220 g)", "g": 220}]},
+      {"id": "plato_pan_pollo", "nombre": "Pan con pollo deshilachado", "categoria": "Plato Perú", "estado": "plato", "kcal_100g": 235, "prot_100g": 13, "carb_100g": 25, "grasa_100g": 9.2, "porciones": [{"label": "1 sándwich (170 g)", "g": 170}]},
+      {"id": "plato_pan_palta", "nombre": "Pan con palta", "categoria": "Plato Perú", "estado": "plato", "kcal_100g": 215, "prot_100g": 5.2, "carb_100g": 30, "grasa_100g": 8.5, "porciones": [{"label": "1 pan (100 g)", "g": 100}]},
+      {"id": "plato_empanada", "nombre": "Empanada de carne / pollo al horno", "categoria": "Plato Perú", "estado": "plato", "kcal_100g": 295, "prot_100g": 9.5, "carb_100g": 32, "grasa_100g": 14.2, "porciones": [{"label": "1 empanada (120 g)", "g": 120}]},
     ];
 
     const DEFAULT_COMBOS = [
@@ -417,7 +564,11 @@
         if (p.activeSession) state.activeSession = p.activeSession;
         if (p.bodyProfile) state.bodyProfile = { ...state.bodyProfile, ...p.bodyProfile };
         if (p.nutriGoals) state.nutriGoals = { ...state.nutriGoals, ...p.nutriGoals };
-        if (p.foods?.length) state.foods = p.foods;
+        if (p.foods?.length) {
+          const existingIds = new Set(p.foods.map(f => f.id));
+          const updatedDefaults = DEFAULT_FOODS.filter(f => !existingIds.has(f.id));
+          state.foods = [...p.foods, ...updatedDefaults];
+        }
         if (p.combos?.length) state.combos = p.combos;
         if (Array.isArray(p.foodLogs)) state.foodLogs = p.foodLogs;
         if (Array.isArray(p.weightLogs)) state.weightLogs = p.weightLogs;
@@ -1529,8 +1680,14 @@
     function openAddFoodModal(block = 'Almuerzo', subtab = 'buscar') { foodModalState = { block, subtab, query: '', cat: 'Todos', selectedFoodId: null, grams: 150, portionLabel: '' }; renderAddFoodModal(); }
     function renderAddFoodModal() {
       const m = foodModalState; const selFood = m.selectedFoodId ? getFood(m.selectedFoodId) : null;
-      const cats = ['Todos', 'Plato Perú', 'Proteína', 'Carbohidrato', 'Grasa'];
-      const filteredFoods = state.foods.filter(f => (m.cat === 'Todos' || f.categoria === m.cat) && (!m.query.trim() || f.nombre.toLowerCase().includes(m.query.trim().toLowerCase())));
+      const normTxt = s => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      const qNorm = normTxt(m.query.trim());
+      const cats = ['Todos', 'Proteína', 'Carbohidrato', 'Verdura/Fruta', 'Lácteo/Grasa', 'Salsa/Extra', 'Plato Perú', 'Empaquetado'];
+      const filteredFoods = state.foods.filter(f => {
+        const catOk = m.cat === 'Todos' || f.categoria === m.cat || (m.cat === 'Lácteo/Grasa' && f.categoria === 'Grasa');
+        const qOk = !qNorm || normTxt(f.nombre).includes(qNorm) || normTxt(f.categoria).includes(qNorm) || (f.codigo_barras && f.codigo_barras.includes(qNorm));
+        return catOk && qOk;
+      });
       openModal(`
         <div class="space-y-3">
           <div class="flex items-center justify-between"><h3 class="text-sm font-bold">Añadir a ${escapeHtml(m.block)}</h3><button type="button" data-action="close-modal" class="text-[#94A3B8]"><i data-lucide="x" class="w-5 h-5"></i></button></div>
@@ -1553,43 +1710,176 @@
             <div class="space-y-1.5 max-h-[260px] overflow-y-auto pr-1">${filteredFoods.map(f => `<button type="button" data-action="food-select" data-id="${f.id}" class="w-full card-elev p-2.5 text-left flex items-center justify-between gap-2"><div class="min-w-0"><div class="text-xs font-semibold truncate">${escapeHtml(f.nombre)}</div><div class="text-[10px] text-[#94A3B8]">${escapeHtml(f.categoria)} · P:${f.prot_100g}g /100g</div></div><span class="text-xs font-mono font-bold text-[#CBD5E1] shrink-0">${f.kcal_100g} kcal</span></button>`).join('')}</div>
           `) : ''}
           ${m.subtab === 'combos' ? `<div class="space-y-2">${state.combos.map(cb => `<button type="button" data-action="apply-combo" data-id="${cb.id}" class="w-full card-elev p-3 text-left flex items-center justify-between gap-2"><div class="text-xs font-bold truncate">${escapeHtml(cb.nombre)}</div><span class="text-xs font-semibold text-[#E63946] shrink-0">+ 1 toque</span></button>`).join('')}</div>` : ''}
-          ${m.subtab === 'escaner' ? `<div class="space-y-3"><div class="bg-[#0F1217] rounded-xl border border-[#282E3A] p-3 text-center space-y-2"><video id="barcode-video" class="w-full max-h-40 rounded-lg hidden object-cover" autoplay playsinline muted></video><p id="barcode-status" class="text-xs text-[#94A3B8]">Escanea o escribe el código EAN/UPC (Open Food Facts).</p><button type="button" data-action="start-camera-scan" class="btn-ghost px-3 py-1.5 text-xs">Activar cámara (HTTPS)</button></div><div class="flex gap-2"><input type="text" id="bc-manual-input" class="flex-1 font-mono" placeholder="Ej. 3017624010701"><button type="button" data-action="lookup-barcode" class="btn-accent px-4 text-xs">Buscar</button></div><div id="bc-result"></div></div>` : ''}
+          ${m.subtab === 'escaner' ? `<div class="space-y-3"><div class="bg-[#0F1217] rounded-xl border border-[#282E3A] p-3 text-center space-y-2.5"><div id="barcode-reader" class="w-full rounded-lg overflow-hidden bg-black hidden"></div><p id="barcode-status" class="text-xs text-[#94A3B8]">Compatible con iPhone (Safari), Android y PC · EAN-13 / UPC.</p><div class="flex flex-wrap items-center justify-center gap-2"><button type="button" id="btn-start-scan" data-action="start-camera-scan" class="btn-accent px-3.5 py-2 text-xs">Activar cámara</button><button type="button" id="btn-stop-scan" data-action="stop-camera-scan" class="btn-ghost px-3 py-2 text-xs hidden">Detener</button><label class="btn-ghost px-3 py-2 text-xs cursor-pointer inline-flex items-center gap-1">Foto del código<input type="file" id="bc-file-input" accept="image/*" capture="environment" class="hidden"></label></div></div><div class="flex gap-2"><input type="text" id="bc-manual-input" inputmode="numeric" class="flex-1 font-mono text-xs" placeholder="Ej. 7750243001234"><button type="button" data-action="lookup-barcode" class="btn-accent px-4 text-xs">Buscar</button></div><div id="bc-result"></div></div>` : ''}
           ${m.subtab === 'rapida' ? `<div class="space-y-2.5"><input type="text" id="qa-name" class="w-full" placeholder="Ej. Menú ejecutivo"><div class="grid grid-cols-2 gap-2"><input type="number" id="qa-kcal" class="font-mono" placeholder="Kcal"><input type="number" id="qa-prot" class="font-mono" placeholder="Proteína g"></div><div class="grid grid-cols-2 gap-2"><input type="number" id="qa-carb" class="font-mono" placeholder="Carbos g"><input type="number" id="qa-fat" class="font-mono" placeholder="Grasas g"></div><button type="button" data-action="confirm-quick-add" class="btn-accent w-full py-2.5 text-sm">Guardar entrada rápida</button></div>` : ''}
         </div>
       `);
     }
 
-    let barcodeStream = null;
-    function stopBarcodeCamera() { if (barcodeStream) { barcodeStream.getTracks().forEach(t => t.stop()); barcodeStream = null; } clearInterval(window.__bcScanLoop); }
-    async function startCameraBarcodeScan() {
-      const status = document.getElementById('barcode-status'); const video = document.getElementById('barcode-video');
-      try {
-        barcodeStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
-        video.srcObject = barcodeStream; video.classList.remove('hidden'); status.textContent = 'Apunta al código de barras...';
-        if ('BarcodeDetector' in window) {
-          const detector = new BarcodeDetector({ formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e'] });
-          window.__bcScanLoop = setInterval(async () => {
-            try { const codes = await detector.detect(video); if (codes.length && codes[0].rawValue) { stopBarcodeCamera(); document.getElementById('bc-manual-input').value = codes[0].rawValue; lookupBarcode(codes[0].rawValue); } } catch (e) {}
-          }, 500);
-        }
-      } catch (e) { status.textContent = 'Cámara requiere HTTPS en tu iPhone. Puedes buscar el código abajo.'; }
+    let html5QrInstance = null;
+    async function stopBarcodeCamera() {
+      const stopBtn = document.getElementById('btn-stop-scan');
+      const startBtn = document.getElementById('btn-start-scan');
+      const readerEl = document.getElementById('barcode-reader');
+      if (html5QrInstance) {
+        try {
+          if (html5QrInstance.isScanning) await html5QrInstance.stop();
+          await html5QrInstance.clear();
+        } catch (e) {}
+        html5QrInstance = null;
+      }
+      if (stopBtn) stopBtn.classList.add('hidden');
+      if (startBtn) startBtn.classList.remove('hidden');
+      if (readerEl) readerEl.classList.add('hidden');
     }
-    async function lookupBarcode(code) {
-      const clean = (code || '').trim(); const resBox = document.getElementById('bc-result');
-      if (!clean) { showToast('Ingresa un código'); return; }
-      const local = state.foods.find(f => f.codigo_barras === clean);
-      if (local) { foodModalState.subtab = 'buscar'; foodModalState.selectedFoodId = local.id; foodModalState.grams = 100; renderAddFoodModal(); return; }
-      resBox.innerHTML = '<div class="text-xs text-[#94A3B8] py-2">Consultando Open Food Facts...</div>';
+
+    async function startCameraBarcodeScan() {
+      const status = document.getElementById('barcode-status');
+      const readerEl = document.getElementById('barcode-reader');
+      const startBtn = document.getElementById('btn-start-scan');
+      const stopBtn = document.getElementById('btn-stop-scan');
+      if (typeof Html5Qrcode === 'undefined') {
+        status.textContent = 'Librería del escáner no cargó (revisa tu internet) o ingresa el número abajo.';
+        return;
+      }
+      await stopBarcodeCamera();
+      readerEl.classList.remove('hidden');
+      if (startBtn) startBtn.classList.add('hidden');
+      if (stopBtn) stopBtn.classList.remove('hidden');
+      status.textContent = 'Iniciando cámara trasera... apunta horizontalmente al código de barras.';
       try {
-        const r = await fetch(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(clean)}.json?fields=product_name,nutriments`);
+        const formats = (typeof Html5QrcodeSupportedFormats !== 'undefined') ? [
+          Html5QrcodeSupportedFormats.EAN_13,
+          Html5QrcodeSupportedFormats.EAN_8,
+          Html5QrcodeSupportedFormats.UPC_A,
+          Html5QrcodeSupportedFormats.UPC_E,
+          Html5QrcodeSupportedFormats.CODE_128,
+          Html5QrcodeSupportedFormats.ITF
+        ] : undefined;
+        html5QrInstance = new Html5Qrcode('barcode-reader', { formatsToSupport: formats, verbose: false });
+        let detected = false;
+        await html5QrInstance.start(
+          { facingMode: 'environment' },
+          { fps: 12, qrbox: { width: 250, height: 105 }, aspectRatio: 1.6 },
+          async (decodedText) => {
+            if (detected || !decodedText) return;
+            detected = true;
+            const cleanCode = decodedText.replace(/\s+/g, '').trim();
+            if (navigator.vibrate) try { navigator.vibrate(60); } catch (e) {}
+            const inp = document.getElementById('bc-manual-input');
+            if (inp) inp.value = cleanCode;
+            status.textContent = `Código detectado: ${cleanCode}`;
+            await stopBarcodeCamera();
+            lookupBarcode(cleanCode);
+          },
+          () => {}
+        );
+        status.textContent = 'Centra las barras dentro del recuadro (buena luz y a ~15 cm).';
+      } catch (e) {
+        await stopBarcodeCamera();
+        status.textContent = 'No se pudo iniciar la cámara en vivo. Usa "Foto del código" o escribe el número abajo.';
+      }
+    }
+
+    async function scanBarcodeFromFile(file) {
+      if (!file) return;
+      const status = document.getElementById('barcode-status');
+      if (typeof Html5Qrcode === 'undefined') { status.textContent = 'Escáner no disponible sin internet.'; return; }
+      await stopBarcodeCamera();
+      status.textContent = 'Leyendo código desde la foto...';
+      try {
+        const readerEl = document.getElementById('barcode-reader');
+        readerEl.classList.remove('hidden');
+        const tempQr = new Html5Qrcode('barcode-reader', { verbose: false });
+        const decodedText = await tempQr.scanFile(file, true);
+        try { await tempQr.clear(); } catch (e) {}
+        readerEl.classList.add('hidden');
+        const cleanCode = (decodedText || '').replace(/\s+/g, '').trim();
+        const inp = document.getElementById('bc-manual-input');
+        if (inp) inp.value = cleanCode;
+        status.textContent = `Código detectado: ${cleanCode}`;
+        lookupBarcode(cleanCode);
+      } catch (e) {
+        const readerEl = document.getElementById('barcode-reader');
+        if (readerEl) readerEl.classList.add('hidden');
+        status.textContent = 'No se pudo leer el código en esa foto. Prueba acercándote un poco más o escríbelo abajo.';
+      }
+    }
+
+    async function lookupBarcode(code) {
+      const clean = (code || '').replace(/\s+/g, '').trim();
+      const resBox = document.getElementById('bc-result');
+      if (!clean) { showToast('Ingresa un código de barras'); return; }
+      const local = state.foods.find(f => f.codigo_barras === clean);
+      if (local) {
+        foodModalState.subtab = 'buscar'; foodModalState.selectedFoodId = local.id;
+        foodModalState.grams = local.porciones?.[0]?.g || 100;
+        renderAddFoodModal(); showToast(`Encontrado: ${local.nombre}`); return;
+      }
+      resBox.innerHTML = '<div class="text-xs text-[#94A3B8] py-2">Buscando en tu catálogo y Open Food Facts...</div>';
+
+      // 1. Buscar primero en Supabase (por si tú o un cercano ya guardaron este código)
+      if (state.supabase.url && state.supabase.anonKey) {
+        try {
+          const base = state.supabase.url.replace(/\/$/, '');
+          const sr = await fetch(`${base}/rest/v1/alimentos?codigo_barras=eq.${encodeURIComponent(clean)}&limit=1`, { headers: getSupabaseHeaders() });
+          if (sr.ok) {
+            const rows = await sr.json();
+            if (rows && rows.length) {
+              const r0 = rows[0];
+              const nf = { id: r0.id, nombre: r0.nombre, categoria: r0.categoria || 'Empaquetado', estado: r0.estado || 'empaquetado', codigo_barras: clean, kcal_100g: Number(r0.kcal_100g)||0, prot_100g: Number(r0.prot_100g)||0, carb_100g: Number(r0.carb_100g)||0, grasa_100g: Number(r0.grasa_100g)||0, porciones: Array.isArray(r0.porciones) && r0.porciones.length ? r0.porciones : [{label:'100 g',g:100}] };
+              state.foods.unshift(nf); saveState();
+              foodModalState.subtab = 'buscar'; foodModalState.selectedFoodId = nf.id; foodModalState.grams = nf.porciones[0].g || 100;
+              renderAddFoodModal(); showToast('Cargado desde tu nube'); return;
+            }
+          }
+        } catch (e) {}
+      }
+
+      // 2. Buscar en Open Food Facts
+      try {
+        const r = await fetch(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(clean)}.json?fields=product_name,brands,serving_size,serving_quantity,nutriments`);
         const data = await r.json();
         if (data.status === 1 && data.product) {
-          const n = data.product.nutriments || {};
-          const nf = { id: 'bc_' + clean, nombre: data.product.product_name || ('Producto ' + clean), categoria: 'Empaquetado', estado: 'empaquetado', codigo_barras: clean, kcal_100g: Math.round(n['energy-kcal_100g']||0), prot_100g: Math.round((n.proteins_100g||0)*10)/10, carb_100g: Math.round((n.carbohydrates_100g||0)*10)/10, grasa_100g: Math.round((n.fat_100g||0)*10)/10, porciones: [{label:'100 g',g:100}] };
-          state.foods.unshift(nf); saveState(); foodModalState.subtab = 'buscar'; foodModalState.selectedFoodId = nf.id; foodModalState.grams = 100; renderAddFoodModal(); showToast('Importado y guardado'); return;
+          const p = data.product;
+          const n = p.nutriments || {};
+          let kcal = Number(n['energy-kcal_100g']);
+          if (!kcal && n['energy_100g']) kcal = Number(n['energy_100g']) / 4.184;
+          if (!kcal && n['energy-kcal']) kcal = Number(n['energy-kcal']);
+          const prot = Number(n.proteins_100g || n.proteins || 0);
+          const carb = Number(n.carbohydrates_100g || n.carbohydrates || 0);
+          const fat = Number(n.fat_100g || n.fat || 0);
+          const rawName = (p.product_name || '').trim();
+          const brand = (p.brands || '').split(',')[0].trim();
+          const fullName = rawName ? (brand && !rawName.toLowerCase().includes(brand.toLowerCase()) ? `${rawName} (${brand})` : rawName) : (`Producto ${clean}`);
+          const porciones = [{ label: '100 g / ml', g: 100 }];
+          const sq = parseFloat(p.serving_quantity);
+          if (sq && sq > 0 && sq !== 100) porciones.unshift({ label: `1 porción (${Math.round(sq)} g)`, g: Math.round(sq) });
+          const nf = { id: 'bc_' + clean, nombre: fullName, categoria: 'Empaquetado', estado: 'empaquetado', codigo_barras: clean, kcal_100g: Math.round(kcal || 0), prot_100g: Math.round(prot*10)/10, carb_100g: Math.round(carb*10)/10, grasa_100g: Math.round(fat*10)/10, porciones };
+          state.foods.unshift(nf); saveState();
+          supabasePost('alimentos', { ...nf, user_id: null });
+          foodModalState.subtab = 'buscar'; foodModalState.selectedFoodId = nf.id; foodModalState.grams = porciones[0].g;
+          renderAddFoodModal(); showToast('Importado de Open Food Facts'); return;
         }
       } catch (e) {}
-      resBox.innerHTML = `<div class="card-elev p-3 space-y-2 border-amber-500/40"><div class="text-xs font-bold text-amber-300">No encontrado — guárdalo una sola vez (por 100 g)</div><input type="text" id="newbc-name" class="w-full text-xs" placeholder="Nombre del producto"><div class="grid grid-cols-4 gap-1.5"><input type="number" id="newbc-kcal" class="text-xs text-center" placeholder="Kcal"><input type="number" id="newbc-prot" class="text-xs text-center" placeholder="Prot"><input type="number" id="newbc-carb" class="text-xs text-center" placeholder="Carb"><input type="number" id="newbc-fat" class="text-xs text-center" placeholder="Gras"></div><button type="button" data-action="save-custom-barcode" data-code="${escapeHtml(clean)}" class="btn-accent w-full py-2 text-xs">Guardar y usar</button></div>`;
+
+      // 3. No encontrado -> formulario rápido con opción Por 100 g o Por porción
+      resBox.innerHTML = `<div class="card-elev p-3 space-y-2.5 border-amber-500/40">
+        <div class="text-xs font-bold text-amber-300">Código ${escapeHtml(clean)} no está en Open Food Facts</div>
+        <p class="text-[11px] text-[#94A3B8]">Guárdalo una sola vez mirando la etiqueta y quedará listo para siempre.</p>
+        <input type="text" id="newbc-name" class="w-full text-xs" placeholder="Ej. Leche Gloria Light / Yogur Griego">
+        <div class="grid grid-cols-2 gap-2">
+          <div><label class="text-[10px] text-[#94A3B8] block mb-0.5">Valores de etiqueta por:</label><input type="number" id="newbc-baseg" value="100" class="w-full text-xs font-mono" placeholder="100"></div>
+          <div class="flex items-end"><span class="text-[10px] text-[#94A3B8] pb-2">g o ml (cambia a 30, 200, etc. si la etiqueta es por porción)</span></div>
+        </div>
+        <div class="grid grid-cols-4 gap-1.5">
+          <input type="number" id="newbc-kcal" class="text-xs text-center font-mono" placeholder="Kcal">
+          <input type="number" step="0.1" id="newbc-prot" class="text-xs text-center font-mono" placeholder="Prot">
+          <input type="number" step="0.1" id="newbc-carb" class="text-xs text-center font-mono" placeholder="Carb">
+          <input type="number" step="0.1" id="newbc-fat" class="text-xs text-center font-mono" placeholder="Gras">
+        </div>
+        <button type="button" data-action="save-custom-barcode" data-code="${escapeHtml(clean)}" class="btn-accent w-full py-2 text-xs">Guardar en catálogo y usar</button>
+      </div>`;
     }
 
     function openWeightModal() {
@@ -1794,11 +2084,28 @@
         saveState(); closeModal(); render(); showToast(`Combo "${cb.nombre}" añadido`); return;
       }
       if (act === 'start-camera-scan') { startCameraBarcodeScan(); return; }
+      if (act === 'stop-camera-scan') { stopBarcodeCamera(); return; }
       if (act === 'lookup-barcode') { lookupBarcode(document.getElementById('bc-manual-input')?.value); return; }
       if (act === 'save-custom-barcode') {
         const code = btn.dataset.code;
-        const nf = { id:'bc_'+code, nombre:(document.getElementById('newbc-name').value||'').trim()||('Producto '+code), categoria:'Empaquetado', estado:'empaquetado', codigo_barras:code, kcal_100g:parseFloat(document.getElementById('newbc-kcal').value)||0, prot_100g:parseFloat(document.getElementById('newbc-prot').value)||0, carb_100g:parseFloat(document.getElementById('newbc-carb').value)||0, grasa_100g:parseFloat(document.getElementById('newbc-fat').value)||0, porciones:[{label:'100 g',g:100}] };
-        state.foods.unshift(nf); saveState(); foodModalState.subtab = 'buscar'; foodModalState.selectedFoodId = nf.id; foodModalState.grams = 100; renderAddFoodModal(); return;
+        const baseG = Math.max(1, parseFloat(document.getElementById('newbc-baseg')?.value) || 100);
+        const factor = 100 / baseG;
+        const porciones = [{ label: '100 g / ml', g: 100 }];
+        if (Math.round(baseG) !== 100) porciones.unshift({ label: `1 porción (${Math.round(baseG)} g)`, g: Math.round(baseG) });
+        const nf = {
+          id: 'bc_' + code,
+          nombre: (document.getElementById('newbc-name').value || '').trim() || ('Producto ' + code),
+          categoria: 'Empaquetado', estado: 'empaquetado', codigo_barras: code,
+          kcal_100g: Math.round((parseFloat(document.getElementById('newbc-kcal').value) || 0) * factor),
+          prot_100g: Math.round((parseFloat(document.getElementById('newbc-prot').value) || 0) * factor * 10) / 10,
+          carb_100g: Math.round((parseFloat(document.getElementById('newbc-carb').value) || 0) * factor * 10) / 10,
+          grasa_100g: Math.round((parseFloat(document.getElementById('newbc-fat').value) || 0) * factor * 10) / 10,
+          porciones
+        };
+        state.foods.unshift(nf); saveState();
+        supabasePost('alimentos', { ...nf, user_id: null });
+        foodModalState.subtab = 'buscar'; foodModalState.selectedFoodId = nf.id; foodModalState.grams = porciones[0].g;
+        renderAddFoodModal(); showToast('Producto guardado en catálogo'); return;
       }
       if (act === 'confirm-quick-add') {
         const kcal = parseFloat(document.getElementById('qa-kcal').value) || 0; if (kcal <= 0) { showToast('Ingresa calorías'); return; }
@@ -1885,6 +2192,7 @@
     });
 
     document.addEventListener('change', e => {
+      if (e.target.id === 'bc-file-input' && e.target.files?.[0]) { scanBarcodeFromFile(e.target.files[0]); return; }
       if (e.target.id === 'prog-ex-select') { state.progressExerciseId = e.target.value; render(); return; }
     });
 
