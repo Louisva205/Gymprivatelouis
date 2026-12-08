@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#0D0F12">
-  <title>Octágono Fit — v1.1</title>
+  <title>Octágono Fit — v1.2</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -100,7 +100,7 @@
         </div>
         <div class="min-w-0">
           <h1 class="text-sm font-bold tracking-tight truncate">OCTÁGONO FIT</h1>
-          <p id="header-user-sub" class="text-[11px] text-[#94A3B8] truncate">Modo local · v1.0</p>
+          <p id="header-user-sub" class="text-[11px] text-[#94A3B8] truncate">Modo local · v1.2</p>
         </div>
       </div>
       <button id="btn-header-profile" type="button" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[#171A21] border border-[#282E3A] text-xs font-medium text-[#CBD5E1] shrink-0">
@@ -263,7 +263,54 @@
       { id:'mma_saco_patadas', nombre:'Saco bajo — Patadas y Low Kicks', tipo:'mma', modo_registro:'rounds', patron:'combate_patadas', equipo_requerido:['saco_box'], musculos_pct:{tibial_anterior:25,pantorrillas:20,cuadriceps:20,gluteos:20,oblicuos:15}, descanso_default_seg:60, sustitutos_ids:['mma_sombra'] },
       { id:'mma_sombra', nombre:'Sombra técnica (Striking + Footwork)', tipo:'mma', modo_registro:'rounds', patron:'combate_golpeo', equipo_requerido:['peso_corporal'], musculos_pct:{hombro_ant:25,pantorrillas:25,tibial_anterior:15,oblicuos:20,abdomen:15}, descanso_default_seg:60, sustitutos_ids:['mma_saco_boxeo'] },
       { id:'mma_grappling', nombre:'Grappling / Clinch y derribos', tipo:'mma', modo_registro:'rounds', patron:'combate_grappling', equipo_requerido:['peso_corporal'], musculos_pct:{cuello:20,espalda_alta:20,antebrazo:20,lumbares:15,abdomen:15,gluteos:10}, descanso_default_seg:60, sustitutos_ids:[] },
-      { id:'mma_sparring', nombre:'Sparring MMA completo', tipo:'mma', modo_registro:'rounds', patron:'combate_sparring', equipo_requerido:['peso_corporal'], musculos_pct:{hombro_ant:15,cuello:15,abdomen:15,oblicuos:15,cuadriceps:15,pantorrillas:15,tibial_anterior:10}, descanso_default_seg:60, sustitutos_ids:['mma_sombra'] }
+      { id:'mma_sparring', nombre:'Sparring MMA completo', tipo:'mma', modo_registro:'rounds', patron:'combate_sparring', equipo_requerido:['peso_corporal'], musculos_pct:{hombro_ant:15,cuello:15,abdomen:15,oblicuos:15,cuadriceps:15,pantorrillas:15,tibial_anterior:10}, descanso_default_seg:60, sustitutos_ids:['mma_sombra'] },
+      {"id": "press_inclinado_maquina", "nombre": "Press inclinado en máquina de placas", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "empuje_inclinado", "equipo_requerido": ["maquina_pecho_convergente"], "musculos_pct": {"pectoral": 65, "hombro_ant": 20, "triceps": 15}, "descanso_default_seg": 120, "sustitutos_ids": ["press_inclinado_mancuernas", "press_inclinado_barra", "press_maquina_convergente"]},
+      {"id": "press_declinado_barra", "nombre": "Press declinado con barra", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "empuje_horizontal", "equipo_requerido": ["barra", "banca_plana", "rack"], "musculos_pct": {"pectoral": 60, "triceps": 25, "hombro_ant": 15}, "descanso_default_seg": 120, "sustitutos_ids": ["press_banca_barra", "fondos_paralelas", "press_banca_mancuernas"]},
+      {"id": "pec_deck_maquina", "nombre": "Pec Deck / Contractora de pecho en máquina", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_pecho", "equipo_requerido": ["maquina_pecho_convergente"], "musculos_pct": {"pectoral": 85, "hombro_ant": 15}, "descanso_default_seg": 75, "sustitutos_ids": ["cruces_polea", "aperturas_mancuernas"]},
+      {"id": "cruces_polea_baja", "nombre": "Cruces en polea baja (pecho superior)", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_pecho", "equipo_requerido": ["polea_baja"], "musculos_pct": {"pectoral": 75, "hombro_ant": 25}, "descanso_default_seg": 75, "sustitutos_ids": ["cruces_polea", "aperturas_mancuernas", "pec_deck_maquina"]},
+      {"id": "pullover_mancuerna", "nombre": "Pullover con mancuerna en banco", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_pecho", "equipo_requerido": ["mancuernas", "banca_plana"], "musculos_pct": {"pectoral": 55, "dorsales": 35, "triceps": 10}, "descanso_default_seg": 90, "sustitutos_ids": ["pullover_polea_cuerda", "aperturas_mancuernas"]},
+      {"id": "jalon_unilateral_polea", "nombre": "Jalón unilateral en polea alta", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "traccion_vertical", "equipo_requerido": ["polea_alta"], "musculos_pct": {"dorsales": 65, "espalda_alta": 15, "biceps": 15, "antebrazo": 5}, "descanso_default_seg": 90, "sustitutos_ids": ["jalon_discos_unilateral", "jalon_polea_neutro", "jalon_polea_ancho"]},
+      {"id": "pullover_polea_cuerda", "nombre": "Pullover en polea alta con cuerda (brazos rectos)", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_dorsal", "equipo_requerido": ["polea_alta"], "musculos_pct": {"dorsales": 75, "espalda_alta": 10, "triceps": 10, "abdomen": 5}, "descanso_default_seg": 75, "sustitutos_ids": ["pullover_mancuerna", "jalon_polea_neutro"]},
+      {"id": "dominadas_supinas", "nombre": "Dominadas supinas (Chin-ups)", "tipo": "fuerza", "modo_registro": "corporal_reps", "patron": "traccion_vertical", "equipo_requerido": ["barra_dominadas"], "musculos_pct": {"dorsales": 50, "biceps": 35, "espalda_alta": 10, "antebrazo": 5}, "descanso_default_seg": 120, "sustitutos_ids": ["dominadas", "jalon_polea_neutro", "jalon_discos_unilateral"]},
+      {"id": "remo_t_bar", "nombre": "Remo en punta / T-Bar", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "traccion_horizontal", "equipo_requerido": ["barra"], "musculos_pct": {"espalda_alta": 50, "dorsales": 25, "biceps": 15, "lumbares": 10}, "descanso_default_seg": 120, "sustitutos_ids": ["remo_barra", "remo_discos_unilateral", "remo_polea_baja"]},
+      {"id": "remo_pecho_apoyado", "nombre": "Remo pecho apoyado con mancuernas (banco inclinado)", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "traccion_horizontal", "equipo_requerido": ["mancuernas", "banca_inclinada"], "musculos_pct": {"espalda_alta": 55, "dorsales": 25, "hombro_post": 10, "biceps": 10}, "descanso_default_seg": 90, "sustitutos_ids": ["remo_discos_unilateral", "remo_mancuerna", "remo_barra"]},
+      {"id": "encogimientos_mancuernas", "nombre": "Encogimientos de trapecio con mancuernas", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_trapecio", "equipo_requerido": ["mancuernas"], "musculos_pct": {"espalda_alta": 80, "antebrazo": 15, "cuello": 5}, "descanso_default_seg": 75, "sustitutos_ids": ["encogimientos_barra", "paseo_granjero"]},
+      {"id": "encogimientos_barra", "nombre": "Encogimientos de trapecio con barra", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_trapecio", "equipo_requerido": ["barra"], "musculos_pct": {"espalda_alta": 80, "antebrazo": 15, "cuello": 5}, "descanso_default_seg": 90, "sustitutos_ids": ["encogimientos_mancuernas", "paseo_granjero"]},
+      {"id": "remo_menton_polea", "nombre": "Remo al mentón agarre ancho (polea o barra)", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_hombro_lat", "equipo_requerido": ["polea_baja"], "musculos_pct": {"espalda_alta": 45, "hombro_lat": 40, "biceps": 15}, "descanso_default_seg": 75, "sustitutos_ids": ["elevaciones_lat_polea", "encogimientos_mancuernas"]},
+      {"id": "hiperextensiones_lumbares", "nombre": "Hiperextensiones lumbares en banco 45°", "tipo": "fuerza", "modo_registro": "corporal_reps", "patron": "bisagra_cadera", "equipo_requerido": ["peso_corporal"], "musculos_pct": {"lumbares": 55, "gluteos": 25, "isquiotibiales": 20}, "descanso_default_seg": 90, "sustitutos_ids": ["peso_muerto_rumano", "buenos_dias_barra"]},
+      {"id": "buenos_dias_barra", "nombre": "Buenos días (Good Morning) con barra", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "bisagra_cadera", "equipo_requerido": ["barra", "rack"], "musculos_pct": {"lumbares": 45, "isquiotibiales": 35, "gluteos": 20}, "descanso_default_seg": 120, "sustitutos_ids": ["peso_muerto_rumano", "hiperextensiones_lumbares"]},
+      {"id": "press_hombro_maquina", "nombre": "Press de hombro en máquina de placas", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "empuje_vertical", "equipo_requerido": ["maquina_discos_unilateral"], "musculos_pct": {"hombro_ant": 60, "hombro_lat": 20, "triceps": 20}, "descanso_default_seg": 120, "sustitutos_ids": ["press_hombro_mancuernas", "press_militar_barra"]},
+      {"id": "press_arnold", "nombre": "Press Arnold con mancuernas", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "empuje_vertical", "equipo_requerido": ["mancuernas", "banca_inclinada"], "musculos_pct": {"hombro_ant": 50, "hombro_lat": 30, "triceps": 20}, "descanso_default_seg": 90, "sustitutos_ids": ["press_hombro_mancuernas", "press_militar_barra"]},
+      {"id": "elevaciones_frontales", "nombre": "Elevaciones frontales con mancuerna / disco", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_hombro_ant", "equipo_requerido": ["mancuernas"], "musculos_pct": {"hombro_ant": 80, "hombro_lat": 15, "pectoral": 5}, "descanso_default_seg": 60, "sustitutos_ids": ["press_hombro_mancuernas", "press_arnold"]},
+      {"id": "elevaciones_lat_sentado", "nombre": "Elevaciones laterales sentado con mancuernas", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_hombro_lat", "equipo_requerido": ["mancuernas", "banca_plana"], "musculos_pct": {"hombro_lat": 85, "espalda_alta": 10, "hombro_ant": 5}, "descanso_default_seg": 60, "sustitutos_ids": ["elevaciones_lat_mancuerna", "elevaciones_lat_polea"]},
+      {"id": "reverse_pec_deck", "nombre": "Pájaros en máquina (Reverse Pec Deck)", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_hombro_post", "equipo_requerido": ["maquina_pecho_convergente"], "musculos_pct": {"hombro_post": 70, "espalda_alta": 30}, "descanso_default_seg": 75, "sustitutos_ids": ["pajaros_mancuernas", "face_pull"]},
+      {"id": "pajaros_polea_cruzada", "nombre": "Cruces invertidos en polea alta (hombro posterior)", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_hombro_post", "equipo_requerido": ["polea_alta"], "musculos_pct": {"hombro_post": 70, "espalda_alta": 30}, "descanso_default_seg": 75, "sustitutos_ids": ["face_pull", "pajaros_mancuernas", "reverse_pec_deck"]},
+      {"id": "curl_inclinado_mancuernas", "nombre": "Curl inclinado en banco con mancuernas", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_biceps", "equipo_requerido": ["mancuernas", "banca_inclinada"], "musculos_pct": {"biceps": 85, "antebrazo": 15}, "descanso_default_seg": 75, "sustitutos_ids": ["curl_mancuernas", "curl_barra", "curl_polea_baja"]},
+      {"id": "curl_predicador", "nombre": "Curl predicador / banco Scott", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_biceps", "equipo_requerido": ["barra"], "musculos_pct": {"biceps": 85, "antebrazo": 15}, "descanso_default_seg": 75, "sustitutos_ids": ["curl_barra", "curl_concentrado", "curl_mancuernas"]},
+      {"id": "curl_polea_baja", "nombre": "Curl de bíceps en polea baja", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_biceps", "equipo_requerido": ["polea_baja"], "musculos_pct": {"biceps": 85, "antebrazo": 15}, "descanso_default_seg": 75, "sustitutos_ids": ["curl_barra", "curl_mancuernas", "curl_inclinado_mancuernas"]},
+      {"id": "curl_concentrado", "nombre": "Curl concentrado con mancuerna", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_biceps", "equipo_requerido": ["mancuernas", "banca_plana"], "musculos_pct": {"biceps": 90, "antebrazo": 10}, "descanso_default_seg": 60, "sustitutos_ids": ["curl_predicador", "curl_mancuernas"]},
+      {"id": "ext_triceps_overhead_polea", "nombre": "Extensión de tríceps sobre la cabeza en polea", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_triceps", "equipo_requerido": ["polea_alta"], "musculos_pct": {"triceps": 95, "abdomen": 5}, "descanso_default_seg": 75, "sustitutos_ids": ["press_frances", "ext_triceps_polea", "ext_triceps_mancuerna_copa"]},
+      {"id": "ext_triceps_mancuerna_copa", "nombre": "Copa / extensión sobre la cabeza con mancuerna", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_triceps", "equipo_requerido": ["mancuernas"], "musculos_pct": {"triceps": 95, "abdomen": 5}, "descanso_default_seg": 75, "sustitutos_ids": ["ext_triceps_overhead_polea", "press_frances", "ext_triceps_polea"]},
+      {"id": "press_cerrado_barra", "nombre": "Press de banca agarre cerrado (tríceps)", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "empuje_horizontal", "equipo_requerido": ["barra", "banca_plana", "rack"], "musculos_pct": {"triceps": 55, "pectoral": 30, "hombro_ant": 15}, "descanso_default_seg": 120, "sustitutos_ids": ["fondos_paralelas", "press_frances", "ext_triceps_polea"]},
+      {"id": "patada_triceps_polea", "nombre": "Patada de tríceps unilateral en polea", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_triceps", "equipo_requerido": ["polea_baja"], "musculos_pct": {"triceps": 95, "hombro_post": 5}, "descanso_default_seg": 60, "sustitutos_ids": ["ext_triceps_polea", "ext_triceps_overhead_polea"]},
+      {"id": "curl_invertido_barra", "nombre": "Curl invertido con barra (antebrazo / braquiorradial)", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_antebrazo", "equipo_requerido": ["barra"], "musculos_pct": {"antebrazo": 70, "biceps": 30}, "descanso_default_seg": 60, "sustitutos_ids": ["curl_martillo", "curl_muneca_mancuerna"]},
+      {"id": "curl_muneca_mancuerna", "nombre": "Curl de muñeca con mancuerna / barra", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_antebrazo", "equipo_requerido": ["mancuernas", "banca_plana"], "musculos_pct": {"antebrazo": 100}, "descanso_default_seg": 60, "sustitutos_ids": ["paseo_granjero", "curl_invertido_barra"]},
+      {"id": "dead_hang_barra", "nombre": "Colgado en barra (Dead Hang — agarre)", "tipo": "funcional", "modo_registro": "corporal_tiempo", "patron": "agarre", "equipo_requerido": ["barra_dominadas"], "musculos_pct": {"antebrazo": 70, "dorsales": 20, "espalda_alta": 10}, "descanso_default_seg": 60, "sustitutos_ids": ["paseo_granjero", "curl_muneca_mancuerna"]},
+      {"id": "extension_cuello_arnes", "nombre": "Extensión de cuello (arnés o disco)", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "cuello", "equipo_requerido": ["arnes_cuello"], "musculos_pct": {"cuello": 80, "espalda_alta": 20}, "descanso_default_seg": 60, "sustitutos_ids": ["flexion_cuello", "cuello_isometrico"]},
+      {"id": "extension_cuadriceps", "nombre": "Extensión de cuádriceps en máquina", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_cuadriceps", "equipo_requerido": ["maquina_pierna"], "musculos_pct": {"cuadriceps": 100}, "descanso_default_seg": 75, "sustitutos_ids": ["hack_squat", "prensa_45", "zancadas_bulgaras"]},
+      {"id": "sentadilla_frontal", "nombre": "Sentadilla frontal con barra", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "dominante_rodilla", "equipo_requerido": ["barra", "rack"], "musculos_pct": {"cuadriceps": 60, "gluteos": 20, "abdomen": 15, "espalda_alta": 5}, "descanso_default_seg": 150, "sustitutos_ids": ["sentadilla_libre", "hack_squat", "goblet_squat"]},
+      {"id": "zancadas_caminando", "nombre": "Zancadas caminando con mancuernas", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "unilateral_pierna", "equipo_requerido": ["mancuernas"], "musculos_pct": {"cuadriceps": 50, "gluteos": 35, "isquiotibiales": 10, "abdomen": 5}, "descanso_default_seg": 90, "sustitutos_ids": ["zancadas_bulgaras", "prensa_45", "goblet_squat"]},
+      {"id": "curl_femoral_sentado", "nombre": "Curl femoral sentado en máquina", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_isquios", "equipo_requerido": ["maquina_pierna"], "musculos_pct": {"isquiotibiales": 90, "pantorrillas": 10}, "descanso_default_seg": 75, "sustitutos_ids": ["curl_femoral", "peso_muerto_rumano"]},
+      {"id": "pm_rumano_mancuernas", "nombre": "Peso muerto rumano con mancuernas", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "bisagra_cadera", "equipo_requerido": ["mancuernas"], "musculos_pct": {"isquiotibiales": 50, "gluteos": 35, "lumbares": 15}, "descanso_default_seg": 120, "sustitutos_ids": ["peso_muerto_rumano", "curl_femoral"]},
+      {"id": "hip_thrust_barra", "nombre": "Hip Thrust con barra", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "bisagra_cadera", "equipo_requerido": ["barra", "banca_plana"], "musculos_pct": {"gluteos": 70, "isquiotibiales": 20, "cuadriceps": 10}, "descanso_default_seg": 120, "sustitutos_ids": ["puente_gluteo_unilateral", "peso_muerto_rumano"]},
+      {"id": "puente_gluteo_unilateral", "nombre": "Puente de glúteo unilateral", "tipo": "funcional", "modo_registro": "corporal_reps", "patron": "bisagra_cadera", "equipo_requerido": ["peso_corporal"], "musculos_pct": {"gluteos": 70, "isquiotibiales": 20, "abdomen": 10}, "descanso_default_seg": 60, "sustitutos_ids": ["hip_thrust_barra", "kb_swing"]},
+      {"id": "gemelos_sentado", "nombre": "Elevación de talones sentado (sóleo)", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_pantorrilla", "equipo_requerido": ["maquina_pierna"], "musculos_pct": {"pantorrillas": 100}, "descanso_default_seg": 60, "sustitutos_ids": ["gemelos_pie", "gemelos_prensa"]},
+      {"id": "gemelos_prensa", "nombre": "Elevación de talones en prensa 45°", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_pantorrilla", "equipo_requerido": ["prensa_45"], "musculos_pct": {"pantorrillas": 100}, "descanso_default_seg": 60, "sustitutos_ids": ["gemelos_pie", "gemelos_sentado"]},
+      {"id": "caminata_talones_tibial", "nombre": "Caminata en talones con carga (tibial MMA)", "tipo": "funcional", "modo_registro": "peso_tiempo", "patron": "tibial", "equipo_requerido": ["mancuernas"], "musculos_pct": {"tibial": 85, "pantorrillas": 15}, "descanso_default_seg": 60, "sustitutos_ids": ["tib_raises"]},
+      {"id": "crunch_polea_alta", "nombre": "Crunch abdominal en polea alta con cuerda", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "core_flexion", "equipo_requerido": ["polea_alta"], "musculos_pct": {"abdomen": 85, "oblicuos": 15}, "descanso_default_seg": 60, "sustitutos_ids": ["rueda_abdominal", "elevacion_piernas_colgado"]},
+      {"id": "elevacion_piernas_colgado", "nombre": "Elevación de piernas colgado en barra", "tipo": "fuerza", "modo_registro": "corporal_reps", "patron": "core_flexion", "equipo_requerido": ["barra_dominadas"], "musculos_pct": {"abdomen": 75, "oblicuos": 15, "antebrazo": 10}, "descanso_default_seg": 60, "sustitutos_ids": ["rueda_abdominal", "crunch_polea_alta"]},
+      {"id": "pallof_press_polea", "nombre": "Pallof Press en polea (anti-rotación)", "tipo": "funcional", "modo_registro": "peso_reps", "patron": "core_rotacion", "equipo_requerido": ["polea_baja"], "musculos_pct": {"oblicuos": 60, "abdomen": 35, "hombro_ant": 5}, "descanso_default_seg": 60, "sustitutos_ids": ["russian_twist", "lenador_polea"]},
+      {"id": "lenador_polea", "nombre": "Leñador / Woodchopper en polea", "tipo": "funcional", "modo_registro": "peso_reps", "patron": "core_rotacion", "equipo_requerido": ["polea_alta"], "musculos_pct": {"oblicuos": 65, "abdomen": 25, "hombro_ant": 10}, "descanso_default_seg": 60, "sustitutos_ids": ["pallof_press_polea", "russian_twist"]}
     ];
 
     const DEFAULT_TEMPLATES = [
@@ -558,7 +605,11 @@
         if (!raw) return;
         const p = JSON.parse(raw);
         if (p.profiles?.length) state.profiles = p.profiles;
-        if (p.exercises?.length) state.exercises = p.exercises;
+        if (p.exercises?.length) {
+          const existingExIds = new Set(p.exercises.map(e => e.id));
+          const missingEx = DEFAULT_EXERCISES.filter(e => !existingExIds.has(e.id));
+          state.exercises = [...p.exercises, ...missingEx];
+        }
         if (p.templates?.length) state.templates = p.templates;
         if (Array.isArray(p.sessions)) state.sessions = p.sessions;
         if (p.activeSession) state.activeSession = p.activeSession;
@@ -595,6 +646,60 @@
     function getActiveProfile() { return state.profiles.find(p => p.es_activo) || state.profiles[0]; }
     function getExercise(id) { return state.exercises.find(e => e.id === id); }
     function getFood(id) { return state.foods.find(f => f.id === id); }
+    function normSearchTxt(s) { return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+    function getPrimaryMuscle(ex) {
+      if (!ex || !ex.musculos_pct) return 'pectoral';
+      let bestM = 'pectoral', bestVal = -1;
+      Object.entries(ex.musculos_pct).forEach(([m, v]) => { if (v > bestVal) { bestVal = v; bestM = m; } });
+      return bestM;
+    }
+    function getMuscleLabel(mId) {
+      return MUSCLES.find(m => m.id === mId)?.label || mId;
+    }
+    function getExerciseOrderScore(ex, isPureMma = false) {
+      if (!ex) return 50;
+      const pat = ex.patron || '';
+      const eq = ex.equipo_requerido || [];
+      const pm = getPrimaryMuscle(ex);
+      const isFreeBar = eq.includes('barra') || eq.includes('rack');
+      const isBodyCompound = eq.includes('barra_dominadas') || eq.includes('paralelas');
+      const isFreeDumbbell = eq.includes('mancuernas') || eq.includes('kettlebell');
+      const isSmallPrimary = ['biceps','triceps','antebrazo','cuello','abdomen','oblicuos','pantorrillas','tibial'].includes(pm);
+
+      if (ex.tipo === 'mma') {
+        if (!isPureMma) return 92; // En sesión mixta, el acondicionamiento MMA va al final
+        if (ex.id.includes('sombra')) return 15;
+        if (ex.id.includes('saco')) return 35;
+        if (ex.id.includes('grappling')) return 55;
+        return 70;
+      }
+
+      // 1. Aislamientos y accesorios de músculos pequeños / core / agarre siempre al final
+      if (pat.startsWith('core_')) return 86;
+      if (pat === 'agarre' || pat === 'aislamiento_antebrazo') return 88;
+      if (pat === 'cuello') return 90;
+      if (pat === 'aislamiento_pantorrilla' || pat === 'tibial') return 82;
+      if (pat === 'aislamiento_biceps' || pat === 'aislamiento_triceps') return 72;
+      if (pat.startsWith('aislamiento_')) return isFreeDumbbell ? 58 : 62;
+
+      // 2. Compuestos grandes (multiarticulares)
+      const isLowerBig = ['dominante_rodilla', 'bisagra_cadera'].includes(pat);
+      const isUpperBig = ['empuje_horizontal', 'empuje_inclinado', 'empuje_vertical', 'traccion_vertical', 'traccion_horizontal'].includes(pat);
+      if (isLowerBig && !isSmallPrimary) {
+        if (isFreeBar) return 10;        // Sentadilla libre, Peso muerto, Sentadilla frontal
+        if (isFreeDumbbell) return 24;   // Zancadas, Goblet, PM rumano mancuernas, KB swing
+        return 32;                       // Prensa 45, Hack squat
+      }
+      if (isUpperBig && !isSmallPrimary) {
+        if (isFreeBar) return 16;        // Press banca barra, Press militar barra, Remo barra
+        if (isBodyCompound) return 20;   // Dominadas, Fondos
+        if (isFreeDumbbell) return 28;   // Press mancuernas, Remo mancuerna
+        return 36;                       // Máquinas de placas, poleas
+      }
+      if (pat === 'unilateral_pierna') return 30;
+      if (isSmallPrimary) return 66;     // Ej. Press cerrado (tríceps dominante) va tras pecho pero antes de polea
+      return isFreeBar ? 25 : (isFreeDumbbell ? 38 : 45);
+    }
     function isExerciseCompatible(ex, profile) {
       if (!ex || !profile) return true;
       return (ex.equipo_requerido || []).every(eq => eq === 'peso_corporal' || profile.equipos.includes(eq));
@@ -914,7 +1019,7 @@
       const userSub = document.getElementById('header-user-sub');
       if (state.supabase.userEmail) userSub.textContent = state.supabase.userEmail;
       else if (state.bodyProfile.nombre) userSub.textContent = `${state.bodyProfile.nombre} · Modo local`;
-      else userSub.textContent = 'Modo local · v1.0';
+      else userSub.textContent = 'Modo local · v1.2';
 
       document.querySelectorAll('.nav-btn').forEach(btn => {
         const on = btn.dataset.tab === state.activeTab;
@@ -1887,28 +1992,244 @@
       openModal(`<div class="space-y-3"><div class="flex items-center justify-between"><h3 class="text-sm font-bold">Registrar peso en ayunas</h3><button type="button" data-action="close-modal" class="text-[#94A3B8]"><i data-lucide="x" class="w-5 h-5"></i></button></div><div class="grid grid-cols-2 gap-2"><div><label class="text-[10px] text-[#94A3B8] block mb-1">Peso (kg)</label><input type="number" step="0.1" id="wt-kg" value="${latest ? latest.peso_kg : state.bodyProfile.peso_base_kg}" class="w-full font-mono"></div><div><label class="text-[10px] text-[#94A3B8] block mb-1">Cintura cm (opc.)</label><input type="number" step="0.5" id="wt-cint" value="${state.bodyProfile.cintura_cm || ''}" class="w-full font-mono"></div></div><button type="button" data-action="save-weight" class="btn-accent w-full py-2.5 text-sm">Guardar peso</button></div>`);
     }
 
+    let substituteModalState = { itemIdx: 0, query: '' };
     function openSubstituteModal(itemIdx) {
-      const item = state.activeSession.items[itemIdx]; const currentEx = getExercise(item.ejercicio_id); const profile = getActiveProfile();
-      const candidates = state.exercises.filter(e => e.id !== currentEx.id && ((currentEx.sustitutos_ids||[]).includes(e.id) || e.patron === currentEx.patron)).sort((a,b) => (isExerciseCompatible(b, profile)?1:0) - (isExerciseCompatible(a, profile)?1:0));
-      openModal(`<div class="space-y-3"><div class="flex items-center justify-between"><div><h3 class="text-sm font-bold">Sustituir ejercicio</h3><p class="text-xs text-[#94A3B8]">Original: ${escapeHtml(currentEx.nombre)}</p></div><button type="button" data-action="close-modal" class="text-[#94A3B8]"><i data-lucide="x" class="w-5 h-5"></i></button></div><div class="space-y-2">${candidates.map(cand => `<button type="button" data-action="apply-substitute" data-idx="${itemIdx}" data-newid="${cand.id}" class="w-full card-elev p-3 text-left flex items-center justify-between gap-2 ${isExerciseCompatible(cand,profile)?'':'opacity-60'}"><div class="min-w-0"><div class="text-xs font-bold truncate">${escapeHtml(cand.nombre)}</div><div class="text-[11px] text-[#94A3B8]">${isExerciseCompatible(cand,profile)?'Disponible en '+escapeHtml(profile.nombre):'Otro equipo'}</div></div><span class="text-xs font-semibold text-[#E63946] shrink-0">Elegir</span></button>`).join('') || '<p class="text-xs text-[#94A3B8]">Sin sustitutos directos.</p>'}</div></div>`);
+      substituteModalState = { itemIdx, query: '' };
+      renderSubstituteModal();
     }
+    function renderSubstituteModal() {
+      const { itemIdx, query } = substituteModalState;
+      const item = state.activeSession.items[itemIdx]; const currentEx = getExercise(item.ejercicio_id); const profile = getActiveProfile();
+      const qn = normSearchTxt(query.trim());
+      const primaryM = getPrimaryMuscle(currentEx);
+      const isDirect = e => (currentEx.sustitutos_ids || []).includes(e.id) || e.patron === currentEx.patron;
+      const hitsSameMuscle = e => getPrimaryMuscle(e) === primaryM || (e.musculos_pct?.[primaryM] || 0) >= 30;
+      const matchesQuery = e => !qn || normSearchTxt(e.nombre).includes(qn) || normSearchTxt(getMuscleLabel(getPrimaryMuscle(e))).includes(qn);
+
+      const allOthers = state.exercises.filter(e => e.id !== currentEx.id && matchesQuery(e));
+      const scoreCand = (e) => (isDirect(e) ? 200 : 0) + (getPrimaryMuscle(e) === primaryM ? 100 : 0) + (e.musculos_pct?.[primaryM] || 0);
+
+      // Tier 1: Compatible with active equipment (same pattern OR same primary muscle >=30%)
+      const compatSame = allOthers.filter(e => isExerciseCompatible(e, profile) && (isDirect(e) || hitsSameMuscle(e))).sort((a,b) => scoreCand(b) - scoreCand(a));
+      const compatIds = new Set(compatSame.map(e => e.id));
+
+      // Tier 2: Other equipment (same pattern or same primary muscle)
+      const otherEqSame = allOthers.filter(e => !compatIds.has(e.id) && (isDirect(e) || hitsSameMuscle(e))).sort((a,b) => scoreCand(b) - scoreCand(a)).slice(0, 12);
+      const shownIds = new Set([...compatIds, ...otherEqSame.map(e => e.id)]);
+
+      // Tier 3: Search matches outside the muscle group when user types a query
+      const extraMatches = qn ? allOthers.filter(e => !shownIds.has(e.id)).slice(0, 20) : [];
+
+      const renderSubBtn = (cand, dim = false) => {
+        const tag = isDirect(cand) ? 'Sustituto directo' : `Mismo músculo (${getMuscleLabel(primaryM)})`;
+        return `<button type="button" data-action="apply-substitute" data-idx="${itemIdx}" data-newid="${cand.id}" class="w-full card-elev p-3 text-left flex items-center justify-between gap-2 ${dim ? 'opacity-60' : 'border-emerald-500/25'}"><div class="min-w-0"><div class="text-xs font-bold truncate">${escapeHtml(cand.nombre)}</div><div class="text-[11px] text-[#94A3B8]">${escapeHtml(tag)} · ${isExerciseCompatible(cand, profile) ? '✓ ' + escapeHtml(profile.nombre) : 'Otro equipo'}</div></div><span class="text-xs font-semibold text-[#E63946] shrink-0">Elegir</span></button>`;
+      };
+
+      openModal(`<div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <div><h3 class="text-sm font-bold">Sustituir ejercicio</h3><p class="text-xs text-[#94A3B8]">Original: ${escapeHtml(currentEx.nombre)} (${escapeHtml(getMuscleLabel(primaryM))})</p></div>
+          <button type="button" data-action="close-modal" class="text-[#94A3B8]"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <input type="text" id="sub-search-input" value="${escapeHtml(query)}" placeholder="Buscar cualquier ejercicio o máquina..." class="w-full text-xs">
+        <div class="space-y-2 max-h-[350px] overflow-y-auto pr-0.5">
+          ${compatSame.length ? `<div class="text-[10px] uppercase tracking-wider text-emerald-400 font-bold">Disponibles en ${escapeHtml(profile.nombre)} (${compatSame.length})</div>${compatSame.map(c => renderSubBtn(c, false)).join('')}` : `<div class="text-[11px] text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded-xl p-2.5">No hay alternativas de ${escapeHtml(getMuscleLabel(primaryM))} marcadas en "${escapeHtml(profile.nombre)}". Revisa abajo o busca libremente.</div>`}
+          ${otherEqSame.length ? `<div class="text-[10px] uppercase tracking-wider text-[#94A3B8] font-semibold pt-2">Mismo músculo en otro equipo (${otherEqSame.length})</div>${otherEqSame.map(c => renderSubBtn(c, true)).join('')}` : ''}
+          ${extraMatches.length ? `<div class="text-[10px] uppercase tracking-wider text-[#94A3B8] font-semibold pt-2">Otros resultados del catálogo</div>${extraMatches.map(c => renderSubBtn(c, !isExerciseCompatible(c, profile))).join('')}` : ''}
+        </div>
+      </div>`);
+      const inp = document.getElementById('sub-search-input');
+      if (inp && query) { inp.focus(); inp.setSelectionRange(query.length, query.length); }
+    }
+
+    let smartGenState = { focus: 'mixto', count: 5, targetMuscles: [] };
     function openSmartGeneratorModal() {
+      smartGenState = { focus: 'mixto', count: 5, targetMuscles: [] };
+      renderSmartGeneratorModal();
+    }
+    function renderSmartGeneratorModal() {
       const profile = getActiveProfile();
-      openModal(`<div class="space-y-3.5"><div class="flex items-center justify-between"><h3 class="text-sm font-bold">Generador Inteligente</h3><button type="button" data-action="close-modal" class="text-[#94A3B8]"><i data-lucide="x" class="w-5 h-5"></i></button></div><p class="text-xs text-[#94A3B8]">Equipo activo: <strong>${escapeHtml(profile.nombre)}</strong>. Priorizará músculos frescos.</p><select id="sg-focus" class="w-full"><option value="mixto">Mixto (Fuerza + Funcional)</option><option value="fuerza">Hipertrofia</option><option value="funcional">Funcional / KB</option><option value="mma">MMA / Combate</option></select><select id="sg-count" class="w-full"><option value="4">4 ejercicios (~35 min)</option><option value="5" selected>5 ejercicios (~50 min)</option><option value="6">6 ejercicios (~65 min)</option></select><button type="button" data-action="run-smart-gen" class="btn-accent w-full py-2.5 text-sm">Crear e iniciar</button></div>`);
+      const sel = smartGenState.targetMuscles;
+      openModal(`<div class="space-y-3.5">
+        <div class="flex items-center justify-between">
+          <div><h3 class="text-sm font-bold">Generador Inteligente</h3><p class="text-[11px] text-[#94A3B8]">Equipo activo: <strong class="text-[#F1F5F9]">${escapeHtml(profile.nombre)}</strong></p></div>
+          <button type="button" data-action="close-modal" class="text-[#94A3B8]"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="text-[10px] text-[#94A3B8] block mb-1">Enfoque</label>
+            <select id="sg-focus" class="w-full text-xs">
+              <option value="mixto" ${smartGenState.focus==='mixto'?'selected':''}>Mixto (Fuerza + Func.)</option>
+              <option value="fuerza" ${smartGenState.focus==='fuerza'?'selected':''}>Hipertrofia</option>
+              <option value="funcional" ${smartGenState.focus==='funcional'?'selected':''}>Funcional / KB</option>
+              <option value="mma" ${smartGenState.focus==='mma'?'selected':''}>MMA / Combate</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-[10px] text-[#94A3B8] block mb-1">Ejercicios</label>
+            <select id="sg-count" class="w-full text-xs">
+              ${[3,4,5,6,7,8].map(n => `<option value="${n}" ${smartGenState.count===n?'selected':''}>${n} ejercicios (~${n*10} min)</option>`).join('')}
+            </select>
+          </div>
+        </div>
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="text-[11px] font-semibold">Músculo(s) prioritario(s)</label>
+            <button type="button" data-action="sg-clear-muscles" class="text-[11px] ${sel.length ? 'text-[#E63946] font-semibold' : 'text-[#94A3B8]'}">${sel.length ? 'Limpiar ('+sel.length+')' : 'Automático (frescos)'}</button>
+          </div>
+          <p class="text-[11px] text-[#94A3B8]">${sel.length ? 'Priorizará: ' + sel.map(m => getMuscleLabel(m)).join(', ') : 'Sin selección = elige automáticamente tus músculos más frescos.'}</p>
+          <div class="flex flex-wrap gap-1.5 max-h-[168px] overflow-y-auto pr-0.5">
+            ${MUSCLES.map(m => {
+              const active = sel.includes(m.id);
+              return `<button type="button" data-action="sg-toggle-muscle" data-muscle="${m.id}" class="px-2.5 py-1.5 rounded-full text-[11px] font-medium transition ${active ? 'bg-[#E63946] text-white' : 'bg-[#0F1217] text-[#CBD5E1] border border-[#282E3A]'}">${escapeHtml(m.label)}</button>`;
+            }).join('')}
+          </div>
+        </div>
+        <button type="button" data-action="run-smart-gen" class="btn-accent w-full py-2.5 text-sm">Crear e iniciar sesión</button>
+      </div>`);
     }
     function openFinishSessionModal() {
       const ses = state.activeSession; const dur = Math.floor((Date.now() - ses.startTs) / 1000);
       let count = 0, vol = 0; ses.items.forEach(it => it.sets.forEach(st => { if (st.completada) { count++; vol += (parseFloat(st.peso_kg)||0)*(parseInt(st.reps)||0); } }));
       openModal(`<div class="space-y-3.5"><div class="flex items-center justify-between"><h3 class="text-sm font-bold">Cerrar sesión (10 s)</h3><button type="button" data-action="close-modal" class="text-[#94A3B8]"><i data-lucide="x" class="w-5 h-5"></i></button></div><div class="grid grid-cols-3 gap-2 text-center"><div class="card-elev p-2.5"><div class="text-[10px] text-[#94A3B8]">Tiempo</div><div class="text-sm font-mono font-bold">${formatMMSS(dur)}</div></div><div class="card-elev p-2.5"><div class="text-[10px] text-[#94A3B8]">Series</div><div class="text-sm font-mono font-bold">${count}</div></div><div class="card-elev p-2.5"><div class="text-[10px] text-[#94A3B8]">Volumen</div><div class="text-sm font-mono font-bold">${Math.round(vol)} kg</div></div></div><input type="text" id="fin-notas" class="w-full" placeholder="Notas MMA / Técnica (opcional)"><input type="text" id="fin-molestias" class="w-full" placeholder="Molestias o golpes (opcional)"><button type="button" data-action="confirm-finish-session" class="btn-accent w-full py-2.5 text-sm">Guardar sesión</button></div>`);
     }
+    function syncTplDraftInputs() {
+      const d = window.__tplDraft; if (!d) return;
+      const nEl = document.getElementById('tpl-ed-name'); if (nEl) d.nombre = nEl.value;
+      const tEl = document.getElementById('tpl-ed-tag'); if (tEl) d.etiqueta = tEl.value;
+      const mEl = document.getElementById('tpl-ed-mode'); if (mEl) d.modo_programacion = mEl.value;
+      document.querySelectorAll('[data-tpl-series]').forEach(inp => {
+        const i = parseInt(inp.dataset.tplSeries);
+        if (d.ejercicios_config[i]) d.ejercicios_config[i].series = Math.max(1, parseInt(inp.value) || 3);
+      });
+      document.querySelectorAll('[data-tpl-rest]').forEach(inp => {
+        const i = parseInt(inp.dataset.tplRest);
+        if (d.ejercicios_config[i]) d.ejercicios_config[i].descanso_seg = Math.max(15, parseInt(inp.value) || 90);
+      });
+    }
+
     function openTemplateEditorModal(tplId = null) {
       const existing = tplId ? state.templates.find(t => t.id === tplId) : null;
       window.__tplDraft = existing ? structuredClone(existing) : { id: 'tpl_' + Date.now(), nombre: '', etiqueta: 'Hipertrofia', modo_programacion: 'dias', dias_semana: [], orden_rotacion: state.templates.length + 1, ejercicios_config: [] };
       renderTemplateEditorModal();
     }
+
     function renderTemplateEditorModal() {
       const d = window.__tplDraft;
-      openModal(`<div class="space-y-3"><div class="flex items-center justify-between"><h3 class="text-sm font-bold">${d.nombre ? 'Editar plantilla' : 'Nueva plantilla'}</h3><button type="button" data-action="close-modal" class="text-[#94A3B8]"><i data-lucide="x" class="w-5 h-5"></i></button></div><div class="grid grid-cols-3 gap-2"><input type="text" id="tpl-ed-name" value="${escapeHtml(d.nombre)}" placeholder="Nombre" class="col-span-2"><select id="tpl-ed-tag">${['Hipertrofia','Funcional','MMA','Mixto'].map(t=>`<option value="${t}" ${d.etiqueta===t?'selected':''}>${t}</option>`).join('')}</select></div><div class="card-elev p-3 space-y-2"><div class="flex items-center justify-between"><span class="text-xs">Programación</span><select id="tpl-ed-mode" class="text-xs py-1"><option value="dias" ${d.modo_programacion==='dias'?'selected':''}>Días de semana</option><option value="rotacion" ${d.modo_programacion==='rotacion'?'selected':''}>Rotación</option></select></div><div class="${d.modo_programacion==='dias'?'flex gap-1 justify-between':'hidden'}">${DAYS_ES.map((lbl, idx) => `<button type="button" data-action="toggle-tpl-day" data-day="${idx}" class="flex-1 py-1.5 rounded-lg text-[11px] font-semibold ${(d.dias_semana||[]).includes(idx)?'bg-[#E63946] text-white':'bg-[#0F1217] text-[#94A3B8] border border-[#282E3A]'}">${lbl}</button>`).join('')}</div></div><div class="space-y-1.5">${d.ejercicios_config.map((c, idx) => `<div class="flex items-center justify-between gap-2 bg-[#0F1217] px-2.5 py-2 rounded-xl border border-[#282E3A]"><span class="text-xs truncate flex-1">${escapeHtml(getExercise(c.ejercicio_id)?.nombre || c.ejercicio_id)}</span><input type="number" min="1" max="12" value="${c.series}" data-tpl-series="${idx}" class="w-14 text-center py-1 text-xs"><button type="button" data-action="tpl-rem-ex" data-idx="${idx}" class="text-[#E63946] text-xs px-1">✕</button></div>`).join('')}<div class="flex gap-1.5 pt-1"><select id="tpl-add-ex-select" class="flex-1 text-xs">${state.exercises.map(e=>`<option value="${e.id}">${escapeHtml(e.nombre)}</option>`).join('')}</select><button type="button" data-action="tpl-add-ex" class="btn-ghost px-3 text-xs">+ Añadir</button></div></div><button type="button" data-action="save-tpl" class="btn-accent w-full py-2.5 text-sm">Guardar</button></div>`);
+      openModal(`<div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <div><h3 class="text-sm font-bold">${d.nombre ? 'Editar plantilla' : 'Nueva plantilla'}</h3><p class="text-[11px] text-[#94A3B8]">Agrega, cambia, reordena o ajusta series</p></div>
+          <button type="button" data-action="close-modal" class="text-[#94A3B8]"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <input type="text" id="tpl-ed-name" value="${escapeHtml(d.nombre)}" placeholder="Nombre de rutina" class="col-span-2 text-xs">
+          <select id="tpl-ed-tag" class="text-xs">${['Hipertrofia','Funcional','MMA','Mixto'].map(t=>`<option value="${t}" ${d.etiqueta===t?'selected':''}>${t}</option>`).join('')}</select>
+        </div>
+        <div class="card-elev p-3 space-y-2">
+          <div class="flex items-center justify-between"><span class="text-xs">Programación</span><select id="tpl-ed-mode" class="text-xs py-1"><option value="dias" ${d.modo_programacion==='dias'?'selected':''}>Días de semana</option><option value="rotacion" ${d.modo_programacion==='rotacion'?'selected':''}>Rotación</option></select></div>
+          <div class="${d.modo_programacion==='dias'?'flex gap-1 justify-between':'hidden'}">${DAYS_ES.map((lbl, idx) => `<button type="button" data-action="toggle-tpl-day" data-day="${idx}" class="flex-1 py-1.5 rounded-lg text-[11px] font-semibold ${(d.dias_semana||[]).includes(idx)?'bg-[#E63946] text-white':'bg-[#0F1217] text-[#94A3B8] border border-[#282E3A]'}">${lbl}</button>`).join('')}</div>
+        </div>
+        <div class="space-y-2 max-h-[280px] overflow-y-auto pr-0.5">
+          ${d.ejercicios_config.length ? d.ejercicios_config.map((c, idx) => {
+            const ex = getExercise(c.ejercicio_id);
+            const pMus = ex ? getMuscleLabel(getPrimaryMuscle(ex)) : '';
+            return `<div class="bg-[#0F1217] p-2.5 rounded-xl border border-[#282E3A] space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0 flex-1">
+                  <div class="text-xs font-semibold truncate">${escapeHtml(ex?.nombre || c.ejercicio_id)}</div>
+                  <div class="text-[10px] text-[#94A3B8]">${escapeHtml(pMus)}${ex ? ' · ' + ex.tipo : ''}</div>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button type="button" data-action="tpl-move-ex" data-idx="${idx}" data-dir="-1" class="px-1.5 py-0.5 rounded bg-[#1F242D] text-[10px] text-[#CBD5E1] ${idx===0?'opacity-30':''}" title="Subir">↑</button>
+                  <button type="button" data-action="tpl-move-ex" data-idx="${idx}" data-dir="1" class="px-1.5 py-0.5 rounded bg-[#1F242D] text-[10px] text-[#CBD5E1] ${idx===d.ejercicios_config.length-1?'opacity-30':''}" title="Bajar">↓</button>
+                  <button type="button" data-action="tpl-swap-ex" data-idx="${idx}" class="px-2 py-0.5 rounded bg-[#1F242D] border border-[#282E3A] text-[10px] text-[#38BDF8] font-medium">Cambiar</button>
+                  <button type="button" data-action="tpl-rem-ex" data-idx="${idx}" class="text-[#E63946] text-xs px-1 font-bold">✕</button>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 text-[11px] text-[#94A3B8]">
+                <label class="flex items-center gap-1.5"><span>Series:</span><input type="number" min="1" max="12" value="${c.series}" data-tpl-series="${idx}" class="w-14 text-center py-1 text-xs font-mono"></label>
+                <label class="flex items-center gap-1.5"><span>Descanso(s):</span><input type="number" min="15" max="300" step="15" value="${c.descanso_seg || ex?.descanso_default_seg || 90}" data-tpl-rest="${idx}" class="w-16 text-center py-1 text-xs font-mono"></label>
+              </div>
+            </div>`;
+          }).join('') : '<div class="text-xs text-[#94A3B8] text-center py-4 bg-[#0F1217] rounded-xl border border-dashed border-[#282E3A]">Aún no hay ejercicios. Usa el botón de abajo para buscar y añadir.</div>'}
+        </div>
+        <button type="button" data-action="tpl-open-picker" class="btn-ghost w-full py-2.5 text-xs font-semibold flex items-center justify-center gap-1.5 border-[#E63946]/40 text-[#F1F5F9]">+ Buscar y añadir ejercicio (por músculo)</button>
+        <button type="button" data-action="save-tpl" class="btn-accent w-full py-2.5 text-sm">Guardar plantilla</button>
+      </div>`);
+    }
+
+    let exPickerState = { mode: 'live-add', swapIdx: -1, query: '', muscle: 'Todos' };
+    function openExercisePickerModal(mode = 'live-add', swapIdx = -1) {
+      let initMuscle = 'Todos';
+      if (mode === 'tpl-swap' && swapIdx >= 0 && window.__tplDraft?.ejercicios_config?.[swapIdx]) {
+        const curEx = getExercise(window.__tplDraft.ejercicios_config[swapIdx].ejercicio_id);
+        if (curEx) initMuscle = getPrimaryMuscle(curEx);
+      }
+      exPickerState = { mode, swapIdx, query: '', muscle: initMuscle };
+      renderExercisePickerModal();
+    }
+    function renderExercisePickerModal() {
+      const { mode, swapIdx, query, muscle } = exPickerState;
+      const profile = getActiveProfile();
+      const qn = normSearchTxt(query.trim());
+      const title = mode === 'tpl-swap' ? 'Cambiar ejercicio de plantilla' : (mode === 'tpl-add' ? 'Añadir ejercicio a plantilla' : 'Añadir ejercicio a sesión');
+      const filtered = state.exercises.filter(ex => {
+        const pm = getPrimaryMuscle(ex);
+        const mOk = muscle === 'Todos' || pm === muscle;
+        const qOk = !qn || normSearchTxt(ex.nombre).includes(qn) || normSearchTxt(getMuscleLabel(pm)).includes(qn) || normSearchTxt(ex.tipo).includes(qn);
+        return mOk && qOk;
+      });
+
+      // Group by primary muscle
+      const groups = {};
+      filtered.forEach(ex => {
+        const pm = getPrimaryMuscle(ex);
+        if (!groups[pm]) groups[pm] = [];
+        groups[pm].push(ex);
+      });
+      Object.keys(groups).forEach(k => groups[k].sort((a,b) => (isExerciseCompatible(b, profile)?1:0) - (isExerciseCompatible(a, profile)?1:0)));
+      const orderedGroupKeys = MUSCLES.map(m => m.id).filter(id => groups[id]?.length);
+
+      const renderExRow = (ex) => {
+        const compat = isExerciseCompatible(ex, profile);
+        const pm = getPrimaryMuscle(ex);
+        const pct = ex.musculos_pct?.[pm] || '';
+        return `<button type="button" data-action="ex-picker-select" data-id="${ex.id}" class="w-full card-elev p-2.5 text-left flex justify-between items-center gap-2 ${compat ? '' : 'opacity-65'}">
+          <div class="min-w-0">
+            <div class="text-xs font-semibold truncate">${compat ? '' : '⚠ '}${escapeHtml(ex.nombre)}</div>
+            <div class="text-[10px] text-[#94A3B8]">${escapeHtml(getMuscleLabel(pm))} ${pct ? pct + '%' : ''} · ${ex.tipo}${compat ? '' : ' · Otro equipo'}</div>
+          </div>
+          <span class="text-[11px] font-semibold text-[#E63946] shrink-0">${mode === 'tpl-swap' ? 'Cambiar' : '+ Añadir'}</span>
+        </button>`;
+      };
+
+      openModal(`<div class="space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            ${mode.startsWith('tpl-') ? `<button type="button" data-action="ex-picker-back" class="btn-ghost px-2 py-1 text-xs">←</button>` : ''}
+            <h3 class="text-sm font-bold truncate">${title}</h3>
+          </div>
+          <button type="button" data-action="close-modal" class="text-[#94A3B8]"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <input type="text" id="ex-picker-search" value="${escapeHtml(query)}" placeholder="Buscar ejercicio... ej. press inclinado, jalón, tibial" class="w-full text-xs">
+        <div class="flex flex-wrap gap-1.5 max-h-[96px] overflow-y-auto pr-0.5 pb-1">
+          <button type="button" data-action="ex-picker-muscle" data-muscle="Todos" class="px-2.5 py-1 rounded-full text-[11px] font-medium shrink-0 ${muscle==='Todos'?'bg-[#E63946] text-white':'bg-[#0F1217] text-[#94A3B8] border border-[#282E3A]'}">Todos (${state.exercises.length})</button>
+          ${MUSCLES.map(m => {
+            const cnt = state.exercises.filter(e => getPrimaryMuscle(e) === m.id).length;
+            if (!cnt) return '';
+            return `<button type="button" data-action="ex-picker-muscle" data-muscle="${m.id}" class="px-2.5 py-1 rounded-full text-[11px] font-medium shrink-0 ${muscle===m.id?'bg-[#E63946] text-white':'bg-[#0F1217] text-[#94A3B8] border border-[#282E3A]'}">${escapeHtml(m.label)} (${cnt})</button>`;
+          }).join('')}
+        </div>
+        <div class="space-y-3 max-h-[340px] overflow-y-auto pr-0.5">
+          ${orderedGroupKeys.length ? orderedGroupKeys.map(mId => `
+            <div class="space-y-1.5">
+              <div class="text-[10px] uppercase tracking-wider font-bold text-[#E63946] sticky top-0 z-10 bg-[#171A21] py-1.5">${escapeHtml(getMuscleLabel(mId))} (${groups[mId].length})</div>
+              ${groups[mId].map(renderExRow).join('')}
+            </div>
+          `).join('') : '<p class="text-xs text-[#94A3B8] text-center py-6">No se encontraron ejercicios con ese filtro.</p>'}
+        </div>
+      </div>`);
+      const inp = document.getElementById('ex-picker-search');
+      if (inp && query) { inp.focus(); inp.setSelectionRange(query.length, query.length); }
     }
     function openProfileEditorModal(profId = null) {
       const existing = profId ? state.profiles.find(p => p.id === profId) : null;
@@ -1922,8 +2243,7 @@
       openModal(`<div class="space-y-3"><div class="flex items-center justify-between"><h3 class="text-sm font-bold">Servidor Supabase</h3><button type="button" data-action="close-modal" class="text-[#94A3B8]"><i data-lucide="x" class="w-5 h-5"></i></button></div><p class="text-xs text-[#94A3B8]">Ejecuta los scripts SQL de Etapas 1, 2 y 3 en tu proyecto de Supabase y pega aquí tus credenciales.</p><input type="text" id="sb-url" value="${escapeHtml(state.supabase.url)}" class="w-full" placeholder="https://xxxx.supabase.co"><input type="text" id="sb-key" value="${escapeHtml(state.supabase.anonKey)}" class="w-full" placeholder="Anon Public Key"><button type="button" data-action="save-supabase" class="btn-accent w-full py-2.5 text-sm">Guardar credenciales</button></div>`);
     }
     function openAddLiveExModal() {
-      const profile = getActiveProfile();
-      openModal(`<div class="space-y-3"><div class="flex items-center justify-between"><h3 class="text-sm font-bold">Añadir ejercicio</h3><button type="button" data-action="close-modal" class="text-[#94A3B8]"><i data-lucide="x" class="w-5 h-5"></i></button></div><div class="space-y-1.5 max-h-[320px] overflow-y-auto">${state.exercises.map(ex=>`<button type="button" data-action="add-live-ex-pick" data-id="${ex.id}" class="w-full card-elev p-2.5 text-left flex justify-between items-center"><span class="text-xs font-medium truncate pr-2">${isExerciseCompatible(ex,profile)?'':'⚠ '}${escapeHtml(ex.nombre)}</span><span class="text-[10px] uppercase text-[#94A3B8]">${ex.tipo}</span></button>`).join('')}</div></div>`);
+      openExercisePickerModal('live-add');
     }
 
     // =========================================================================
@@ -1971,7 +2291,7 @@
       if (navBtn) { state.activeTab = navBtn.dataset.tab; render(); return; }
       if (e.target.closest('#floating-pill')) { state.activeTab = 'sesion_vivo'; render(); return; }
       if (e.target.closest('#btn-header-profile')) { state.activeTab = 'mas'; render(); return; }
-      const mEl = e.target.closest('[data-muscle]');
+      const mEl = !e.target.closest('[data-action]') ? e.target.closest('[data-muscle]') : null;
       if (mEl) { state.selectedMuscle = state.selectedMuscle === mEl.dataset.muscle ? null : mEl.dataset.muscle; render(); return; }
 
       const btn = e.target.closest('[data-action]');
@@ -2132,24 +2452,118 @@
       if (act === 'edit-tpl') { openTemplateEditorModal(btn.dataset.id); return; }
       if (act === 'delete-tpl') { state.templates = state.templates.filter(t => t.id !== btn.dataset.id); saveState(); render(); return; }
       if (act === 'toggle-tpl-day') { const day = parseInt(btn.dataset.day); const d = window.__tplDraft; d.nombre = document.getElementById('tpl-ed-name')?.value || d.nombre; d.dias_semana = d.dias_semana.includes(day) ? d.dias_semana.filter(x=>x!==day) : [...d.dias_semana, day].sort(); renderTemplateEditorModal(); return; }
-      if (act === 'tpl-add-ex') { const d = window.__tplDraft; d.nombre = document.getElementById('tpl-ed-name')?.value || d.nombre; const exId = document.getElementById('tpl-add-ex-select').value; d.ejercicios_config.push({ ejercicio_id: exId, series: 3, descanso_seg: getExercise(exId)?.descanso_default_seg || 90, superserie: '' }); renderTemplateEditorModal(); return; }
-      if (act === 'tpl-rem-ex') { window.__tplDraft.ejercicios_config.splice(parseInt(btn.dataset.idx), 1); renderTemplateEditorModal(); return; }
+      if (act === 'tpl-rem-ex') { syncTplDraftInputs(); window.__tplDraft.ejercicios_config.splice(parseInt(btn.dataset.idx), 1); renderTemplateEditorModal(); return; }
+      if (act === 'tpl-move-ex') {
+        syncTplDraftInputs();
+        const i = parseInt(btn.dataset.idx), dir = parseInt(btn.dataset.dir), arr = window.__tplDraft.ejercicios_config;
+        const j = i + dir;
+        if (j >= 0 && j < arr.length) { [arr[i], arr[j]] = [arr[j], arr[i]]; renderTemplateEditorModal(); }
+        return;
+      }
+      if (act === 'tpl-open-picker') { syncTplDraftInputs(); openExercisePickerModal('tpl-add'); return; }
+      if (act === 'tpl-swap-ex') { syncTplDraftInputs(); openExercisePickerModal('tpl-swap', parseInt(btn.dataset.idx)); return; }
+      if (act === 'ex-picker-back') { renderTemplateEditorModal(); return; }
+      if (act === 'ex-picker-muscle') { exPickerState.muscle = btn.dataset.muscle; renderExercisePickerModal(); return; }
+      if (act === 'ex-picker-select') {
+        const ex = getExercise(btn.dataset.id); if (!ex) return;
+        if (exPickerState.mode === 'tpl-add') {
+          window.__tplDraft.ejercicios_config.push({ ejercicio_id: ex.id, series: ex.tipo === 'mma' ? 4 : 3, descanso_seg: ex.descanso_default_seg || 90, superserie: '' });
+          renderTemplateEditorModal(); showToast(`Añadido: ${ex.nombre}`); return;
+        }
+        if (exPickerState.mode === 'tpl-swap' && exPickerState.swapIdx >= 0 && window.__tplDraft.ejercicios_config[exPickerState.swapIdx]) {
+          window.__tplDraft.ejercicios_config[exPickerState.swapIdx].ejercicio_id = ex.id;
+          window.__tplDraft.ejercicios_config[exPickerState.swapIdx].descanso_seg = ex.descanso_default_seg || 90;
+          renderTemplateEditorModal(); showToast(`Cambiado a: ${ex.nombre}`); return;
+        }
+        if (state.activeSession) {
+          const isR = ex.modo_registro === 'rounds';
+          state.activeSession.items.push({ ejercicio_id: ex.id, descanso_seg: ex.descanso_default_seg || 90, superserie: '', sets: Array.from({length:3}, () => ({ peso_kg:'', reps:'', segundos: isR ? 180 : '', rounds: isR ? 1 : 0, rpe: null, completada: false })) });
+          saveState(); closeModal(); render(); showToast(`Añadido: ${ex.nombre}`); return;
+        }
+        return;
+      }
       if (act === 'save-tpl') {
         const d = window.__tplDraft; d.nombre = (document.getElementById('tpl-ed-name').value||'').trim()||'Mi Rutina'; d.etiqueta = document.getElementById('tpl-ed-tag').value; d.modo_programacion = document.getElementById('tpl-ed-mode').value;
-        document.querySelectorAll('[data-tpl-series]').forEach(inp => { d.ejercicios_config[parseInt(inp.dataset.tplSeries)].series = Math.max(1, parseInt(inp.value)||3); });
+        syncTplDraftInputs();
         const idx = state.templates.findIndex(t => t.id === d.id); if (idx >= 0) state.templates[idx] = d; else state.templates.push(d);
         saveState(); closeModal(); render(); return;
       }
       if (act === 'open-smart-gen') { openSmartGeneratorModal(); return; }
+      if (act === 'sg-toggle-muscle') {
+        const fEl = document.getElementById('sg-focus'); if (fEl) smartGenState.focus = fEl.value;
+        const cEl = document.getElementById('sg-count'); if (cEl) smartGenState.count = parseInt(cEl.value) || 5;
+        const mId = btn.dataset.muscle;
+        const i = smartGenState.targetMuscles.indexOf(mId);
+        if (i >= 0) smartGenState.targetMuscles.splice(i, 1); else smartGenState.targetMuscles.push(mId);
+        renderSmartGeneratorModal(); return;
+      }
+      if (act === 'sg-clear-muscles') {
+        const fEl = document.getElementById('sg-focus'); if (fEl) smartGenState.focus = fEl.value;
+        const cEl = document.getElementById('sg-count'); if (cEl) smartGenState.count = parseInt(cEl.value) || 5;
+        smartGenState.targetMuscles = [];
+        renderSmartGeneratorModal(); return;
+      }
       if (act === 'run-smart-gen') {
-        const focus = document.getElementById('sg-focus').value; const count = parseInt(document.getElementById('sg-count').value)||5;
+        const focus = document.getElementById('sg-focus')?.value || smartGenState.focus || 'mixto';
+        const count = parseInt(document.getElementById('sg-count')?.value) || smartGenState.count || 5;
+        const targets = [...smartGenState.targetMuscles];
         const profile = getActiveProfile(); const { totals } = computeMuscleLoad(7);
-        let pool = state.exercises.filter(e => isExerciseCompatible(e, profile)); if (focus !== 'mixto') pool = pool.filter(e => e.tipo === focus);
-        if (!pool.length) pool = state.exercises.filter(e => isExerciseCompatible(e, profile));
-        const scored = pool.map(ex => ({ ex, score: Object.entries(ex.musculos_pct).reduce((a,[m,p])=>a+(totals[m]||0)*(p/100),0)+Math.random()*0.4 })).sort((a,b)=>a.score-b.score);
-        const chosen = []; const used = new Set();
-        for (const item of scored) { if (chosen.length >= count) break; if (!used.has(item.ex.patron) || scored.length <= count) { chosen.push({ ejercicio_id: item.ex.id, series: item.ex.tipo==='mma'?4:3, descanso_seg: item.ex.descanso_default_seg, superserie:'' }); used.add(item.ex.patron); } }
-        closeModal(); startTemplateSession({ id:'smart_'+Date.now(), nombre:`Sesión Inteligente (${focus.toUpperCase()})`, ejercicios_config: chosen }); return;
+        const compatAll = state.exercises.filter(e => isExerciseCompatible(e, profile));
+        let pool = focus !== 'mixto' ? compatAll.filter(e => e.tipo === focus) : [...compatAll];
+        if (!pool.length) pool = [...compatAll];
+
+        const chosen = []; const chosenIds = new Set(); const usedPatterns = new Set();
+        const addEx = (ex) => {
+          chosen.push({ ejercicio_id: ex.id, series: ex.tipo === 'mma' ? 4 : 3, descanso_seg: ex.descanso_default_seg || 90, superserie: '' });
+          chosenIds.add(ex.id); usedPatterns.add(ex.patron);
+        };
+
+        if (targets.length) {
+          // Round-robin balanced selection across all chosen priority muscles
+          const primaryPool = pool.some(e => targets.some(m => (e.musculos_pct?.[m] || 0) >= 25)) ? pool : compatAll;
+          let safety = 0;
+          while (chosen.length < count && safety < 40) {
+            safety++;
+            let addedInPass = false;
+            for (const mId of targets) {
+              if (chosen.length >= count) break;
+              const cands = primaryPool
+                .filter(e => !chosenIds.has(e.id) && (e.musculos_pct?.[mId] || 0) >= 20)
+                .sort((a, b) => {
+                  const pa = (getPrimaryMuscle(a) === mId ? 100 : 0) + (a.musculos_pct?.[mId] || 0) - (usedPatterns.has(a.patron) ? 35 : 0) + Math.random() * 8;
+                  const pb = (getPrimaryMuscle(b) === mId ? 100 : 0) + (b.musculos_pct?.[mId] || 0) - (usedPatterns.has(b.patron) ? 35 : 0) + Math.random() * 8;
+                  return pb - pa;
+                });
+              if (cands.length) { addEx(cands[0]); addedInPass = true; }
+            }
+            if (!addedInPass) break;
+          }
+        }
+
+        // Fill remaining slots (or full session if automatic mode) with freshest muscles
+        if (chosen.length < count) {
+          const scored = pool.filter(e => !chosenIds.has(e.id))
+            .map(ex => ({ ex, score: Object.entries(ex.musculos_pct).reduce((a,[m,p]) => a + (totals[m]||0)*(p/100), 0) + Math.random()*0.4 }))
+            .sort((a,b) => a.score - b.score);
+          for (const item of scored) {
+            if (chosen.length >= count) break;
+            if (!usedPatterns.has(item.ex.patron) || scored.length <= count) addEx(item.ex);
+          }
+          for (const item of scored) {
+            if (chosen.length >= count) break;
+            if (!chosenIds.has(item.ex.id)) addEx(item.ex);
+          }
+        }
+
+        // Orden biomecánico automático: compuestos peso libre -> compuestos máquina/polea -> aislamientos -> core/agarre/MMA
+        const isPureMma = focus === 'mma' && !targets.length;
+        chosen.sort((a, b) => getExerciseOrderScore(getExercise(a.ejercicio_id), isPureMma) - getExerciseOrderScore(getExercise(b.ejercicio_id), isPureMma));
+
+        const labelTargets = targets.length ? targets.slice(0, 3).map(m => getMuscleLabel(m)).join(' + ') + (targets.length > 3 ? '…' : '') : focus.toUpperCase();
+        closeModal();
+        startTemplateSession({ id: 'smart_' + Date.now(), nombre: `Sesión Inteligente (${labelTargets})`, ejercicios_config: chosen });
+        showToast('Ordenada: compuestos libres primero → aislamientos al final');
+        return;
       }
       if (act === 'toggle-sound') { state.soundOn = !state.soundOn; saveState(); render(); return; }
       if (act === 'open-substitute') { openSubstituteModal(parseInt(btn.dataset.idx)); return; }
@@ -2197,6 +2611,8 @@
     });
 
     document.addEventListener('input', e => {
+      if (e.target.id === 'ex-picker-search') { exPickerState.query = e.target.value; renderExercisePickerModal(); return; }
+      if (e.target.id === 'sub-search-input') { substituteModalState.query = e.target.value; renderSubstituteModal(); return; }
       if (e.target.id === 'lib-search-input') { state.librarySearch = e.target.value; render(); const inp = document.getElementById('lib-search-input'); if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); } return; }
       if (e.target.id === 'fm-search') { foodModalState.query = e.target.value; renderAddFoodModal(); const inp = document.getElementById('fm-search'); if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); } return; }
       if (e.target.id === 'fm-grams' && foodModalState.selectedFoodId) {
