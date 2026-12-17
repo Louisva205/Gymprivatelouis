@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#0D0F12">
-  <title>Octágono Fit — v1.4</title>
+  <title>Octágono Fit — v1.5</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -100,7 +100,7 @@
         </div>
         <div class="min-w-0">
           <h1 class="text-sm font-bold tracking-tight truncate">OCTÁGONO FIT</h1>
-          <p id="header-user-sub" class="text-[11px] text-[#94A3B8] truncate">Modo local · v1.4</p>
+          <p id="header-user-sub" class="text-[11px] text-[#94A3B8] truncate">Modo local · v1.5</p>
         </div>
       </div>
       <button id="btn-header-profile" type="button" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[#171A21] border border-[#282E3A] text-xs font-medium text-[#CBD5E1] shrink-0">
@@ -598,6 +598,7 @@
         avoidedExercises: [],
         lastSmartGenMinutes: 90,
         lastSmartGenSplit: 'ppl',
+        lastSmartGenTimeMode: 'normal',
         profiles: structuredClone(DEFAULT_PROFILES),
         exercises: structuredClone(DEFAULT_EXERCISES),
         templates: structuredClone(DEFAULT_TEMPLATES),
@@ -680,6 +681,7 @@
         if (Array.isArray(p.avoidedExercises)) state.avoidedExercises = p.avoidedExercises;
         if (typeof p.lastSmartGenMinutes === 'number') state.lastSmartGenMinutes = p.lastSmartGenMinutes;
         if (typeof p.lastSmartGenSplit === 'string') state.lastSmartGenSplit = p.lastSmartGenSplit;
+        if (['poco','normal','sobra'].includes(p.lastSmartGenTimeMode)) state.lastSmartGenTimeMode = p.lastSmartGenTimeMode;
       } catch (e) {}
     }
 
@@ -690,7 +692,7 @@
           sessions: state.sessions, activeSession: state.activeSession, bodyProfile: state.bodyProfile,
           nutriGoals: state.nutriGoals, foods: state.foods, combos: state.combos,
           foodLogs: state.foodLogs, weightLogs: state.weightLogs, waterLogs: state.waterLogs,
-          supabase: state.supabase, soundOn: state.soundOn, avoidedExercises: state.avoidedExercises, lastSmartGenMinutes: state.lastSmartGenMinutes, lastSmartGenSplit: state.lastSmartGenSplit
+          supabase: state.supabase, soundOn: state.soundOn, avoidedExercises: state.avoidedExercises, lastSmartGenMinutes: state.lastSmartGenMinutes, lastSmartGenSplit: state.lastSmartGenSplit, lastSmartGenTimeMode: state.lastSmartGenTimeMode
         }));
       } catch (e) {}
     }
@@ -754,37 +756,37 @@
       return isFreeBar ? 26 : (isFreeDumbbell ? 38 : 45);
     }
 
-    function getExercisePrescription(ex, durationMin = 90, focus = 'mixto', isFirstCompound = false) {
+    function getExercisePrescription(ex, timeMode = 'normal', focus = 'fuerza', isFirstCompound = false) {
       const score = getExerciseOrderScore(ex, focus === 'mma');
       const isRounds = ex?.modo_registro === 'rounds';
       const isTime = ex?.modo_registro?.includes('tiempo');
       if (isRounds) {
-        const series = durationMin >= 90 ? 5 : (durationMin <= 45 ? 3 : 4);
+        const series = timeMode === 'poco' ? 3 : (timeMode === 'sobra' ? 5 : 4);
         return { series, descanso_seg: 60, meta_reps: '3 min / round', tier: 4 };
       }
       if (score <= 26) {
-        // Tier 1: Compuesto pesado principal (peso libre)
-        const series = durationMin <= 45 ? 3 : (durationMin >= 105 && isFirstCompound ? 5 : 4);
-        const descanso_seg = durationMin <= 45 ? 120 : (durationMin >= 90 ? 165 : 150);
+        // Tier 1: Compuesto pesado principal (tope sano 3-4 series, nunca 5 en cadena)
+        const series = timeMode === 'poco' ? 3 : 4;
+        const descanso_seg = timeMode === 'poco' ? 120 : (timeMode === 'sobra' ? 165 : 150);
         const meta_reps = focus === 'funcional' ? '8–10 reps' : '6–8 reps';
         return { series, descanso_seg, meta_reps, tier: 1 };
       }
       if (score <= 46) {
-        // Tier 2: Compuesto secundario (mancuernas, máquinas, poleas, unilateral)
-        const series = durationMin >= 90 ? 4 : 3;
-        const descanso_seg = durationMin <= 45 ? 90 : (durationMin >= 90 ? 120 : 105);
+        // Tier 2: Compuesto secundario (mancuernas, máquinas, poleas, peso corporal)
+        const series = (timeMode === 'sobra' && isFirstCompound) ? 4 : 3;
+        const descanso_seg = timeMode === 'poco' ? 90 : (timeMode === 'sobra' ? 120 : 105);
         const meta_reps = '8–10 reps';
         return { series, descanso_seg, meta_reps, tier: 2 };
       }
       if (score <= 78) {
-        // Tier 3: Aislamientos
-        const series = durationMin <= 45 ? 2 : 3;
-        const descanso_seg = durationMin <= 45 ? 60 : (durationMin >= 90 ? 90 : 75);
+        // Tier 3: Aislamientos enfocados
+        const series = timeMode === 'poco' ? 2 : (timeMode === 'sobra' ? 3 : 3);
+        const descanso_seg = timeMode === 'poco' ? 60 : (timeMode === 'sobra' ? 90 : 75);
         const meta_reps = '10–15 reps';
         return { series, descanso_seg, meta_reps, tier: 3 };
       }
       // Tier 4: Core, agarre, pantorrillas, tibial, cuello
-      const series = durationMin <= 45 ? 2 : 3;
+      const series = timeMode === 'poco' ? 2 : 3;
       const descanso_seg = 60;
       const meta_reps = isTime ? '35–45 s' : '12–20 reps';
       return { series, descanso_seg, meta_reps, tier: 4 };
@@ -1131,7 +1133,7 @@
       const userSub = document.getElementById('header-user-sub');
       if (state.supabase.userEmail) userSub.textContent = state.supabase.userEmail;
       else if (state.bodyProfile.nombre) userSub.textContent = `${state.bodyProfile.nombre} · Modo local`;
-      else userSub.textContent = 'Modo local · v1.4';
+      else userSub.textContent = 'Modo local · v1.5';
 
       document.querySelectorAll('.nav-btn').forEach(btn => {
         const on = btn.dataset.tab === state.activeTab;
@@ -1437,9 +1439,12 @@
                     </div>
                   `).join('')}
                 </div>
-                <div class="flex items-center justify-between pt-1">
-                  <button type="button" data-action="add-set" data-idx="${idx}" class="text-xs text-[#CBD5E1] font-medium flex items-center gap-1"><i data-lucide="plus" class="w-3.5 h-3.5 text-[#E63946]"></i> Agregar serie</button>
-                  <button type="button" data-action="remove-live-ex" data-idx="${idx}" class="text-[11px] text-[#64748B]">Quitar</button>
+                <div class="flex items-center justify-between pt-1 gap-2">
+                  <div class="flex items-center gap-3">
+                    <button type="button" data-action="add-set" data-idx="${idx}" class="text-xs text-[#CBD5E1] font-medium flex items-center gap-1"><i data-lucide="plus" class="w-3.5 h-3.5 text-[#E63946]"></i> Serie</button>
+                    ${item.sets.length > 1 ? `<button type="button" data-action="remove-set" data-idx="${idx}" class="text-xs text-[#94A3B8] font-medium flex items-center gap-1"><i data-lucide="minus" class="w-3.5 h-3.5 text-[#94A3B8]"></i> Quitar serie</button>` : ''}
+                  </div>
+                  <button type="button" data-action="remove-live-ex" data-idx="${idx}" class="text-[11px] text-[#64748B]">Quitar ej.</button>
                 </div>
               </div>
             `;
@@ -2153,26 +2158,31 @@
       if (inp && query) { inp.focus(); inp.setSelectionRange(query.length, query.length); }
     }
 
-    let smartGenState = { focus: 'fuerza', durationMin: 90, splitId: 'ppl', subId: 'empuje', extraMuscles: [] };
+    let smartGenState = { focus: 'fuerza', timeMode: 'normal', splitId: 'ppl', subId: 'empuje', extraMuscles: [] };
     function openSmartGeneratorModal() {
       const { totals: recentTotals } = computeMuscleLoad(4);
       const splitId = state.lastSmartGenSplit || 'ppl';
       const subId = pickRecommendedSubId(splitId, recentTotals);
-      smartGenState = { focus: 'fuerza', durationMin: state.lastSmartGenMinutes || 90, splitId, subId, extraMuscles: [] };
+      smartGenState = { focus: 'fuerza', timeMode: state.lastSmartGenTimeMode || 'normal', splitId, subId, extraMuscles: [] };
       renderSmartGeneratorModal();
     }
     function renderSmartGeneratorModal() {
       const profile = getActiveProfile();
       const { totals: recentTotals } = computeMuscleLoad(4);
-      const dur = smartGenState.durationMin || 90;
+      const tm = smartGenState.timeMode || 'normal';
       const avCount = state.avoidedExercises.length;
-      const approxEx = dur <= 45 ? '4 ej.' : (dur <= 60 ? '5 ej.' : (dur <= 75 ? '5–6 ej.' : (dur <= 95 ? '6–7 ej.' : '7–8 ej.')));
       const activeSplit = getSplitById(smartGenState.splitId);
       const activeSub = activeSplit.subs.find(s => s.id === smartGenState.subId) || activeSplit.subs[0] || null;
       const splitMuscles = activeSub ? activeSub.muscles : [];
       const extras = smartGenState.extraMuscles.filter(m => !splitMuscles.includes(m));
       const allSubsFresh = activeSplit.subs.length > 0 && activeSplit.subs.every(s => computeSubdivisionFreshness(s.muscles, recentTotals) >= 92);
       const recSubId = pickRecommendedSubId(activeSplit.id, recentTotals);
+
+      const timeModes = [
+        { id: 'poco', title: 'Poco tiempo', sub: '~30–40 min · Súper compuestos' },
+        { id: 'normal', title: 'Tiempo normal', sub: '~55–75 min · Equilibrado' },
+        { id: 'sobra', title: 'Me sobra tiempo', sub: '~80–105 min · Más enfocados' }
+      ];
 
       openModal(`<div class="space-y-3">
         <div class="flex items-center justify-between">
@@ -2182,7 +2192,7 @@
         <div>
           <label class="text-[10px] text-[#94A3B8] block mb-1">Enfoque</label>
           <select id="sg-focus" class="w-full text-xs">
-            <option value="fuerza" ${smartGenState.focus==='fuerza'?'selected':''}>Hipertrofia (estricto gym/pesas)</option>
+            <option value="fuerza" ${smartGenState.focus==='fuerza'?'selected':''}>Hipertrofia (pesas, máquinas y peso corporal)</option>
             <option value="mixto" ${smartGenState.focus==='mixto'?'selected':''}>Mixto (Hipertrofia + Funcional/MMA)</option>
             <option value="funcional" ${smartGenState.focus==='funcional'?'selected':''}>Funcional / Kettlebell / Core</option>
             <option value="mma" ${smartGenState.focus==='mma'?'selected':''}>MMA / Combate + Acondicionamiento</option>
@@ -2190,12 +2200,11 @@
         </div>
         <div class="card-elev p-3 space-y-2">
           <div class="flex items-center justify-between">
-            <label class="text-[11px] font-semibold">Duración estimada</label>
-            <span id="sg-dur-label" class="text-xs font-mono font-bold text-[#E63946]">${dur} min · ~${approxEx}</span>
+            <label class="text-[11px] font-semibold">¿Cuánto tiempo tienes hoy?</label>
+            <span class="text-[10px] text-[#94A3B8]">Sin relleno de series</span>
           </div>
-          <input type="range" id="sg-duration" min="30" max="120" step="15" value="${dur}" class="w-full accent-[#E63946]">
-          <div class="grid grid-cols-4 gap-1.5">
-            ${[45,60,90,120].map(m => `<button type="button" data-action="sg-set-dur" data-min="${m}" class="py-1 rounded-lg text-[11px] font-semibold ${dur===m ? 'bg-[#E63946] text-white' : 'bg-[#0F1217] text-[#94A3B8] border border-[#282E3A]'}">${m} min</button>`).join('')}
+          <div class="grid grid-cols-3 gap-1.5">
+            ${timeModes.map(t => `<button type="button" data-action="sg-set-tmode" data-mode="${t.id}" class="p-2 rounded-xl text-left transition border ${tm===t.id ? 'bg-[#E63946]/15 border-[#E63946] text-white' : 'bg-[#0F1217] border-[#282E3A] text-[#CBD5E1]'}"><div class="text-[11px] font-bold leading-tight">${t.title}</div><div class="text-[9px] text-[#94A3B8] mt-0.5 leading-snug">${t.sub}</div></button>`).join('')}
           </div>
         </div>
 
@@ -2662,14 +2671,13 @@
       if (act === 'sg-clear-avoided') {
         state.avoidedExercises = []; saveState(); renderSmartGeneratorModal(); showToast('Lista "No sugerir" vaciada'); return;
       }
-      if (act === 'sg-set-dur') {
+      if (act === 'sg-set-tmode') {
         const fEl = document.getElementById('sg-focus'); if (fEl) smartGenState.focus = fEl.value;
-        smartGenState.durationMin = parseInt(btn.dataset.min) || 90;
+        smartGenState.timeMode = btn.dataset.mode || 'normal';
         renderSmartGeneratorModal(); return;
       }
       if (act === 'sg-set-split') {
         const fEl = document.getElementById('sg-focus'); if (fEl) smartGenState.focus = fEl.value;
-        const dEl = document.getElementById('sg-duration'); if (dEl) smartGenState.durationMin = parseInt(dEl.value) || 90;
         const { totals: recentTotals } = computeMuscleLoad(4);
         smartGenState.splitId = btn.dataset.split;
         smartGenState.subId = pickRecommendedSubId(smartGenState.splitId, recentTotals);
@@ -2677,13 +2685,11 @@
       }
       if (act === 'sg-set-sub') {
         const fEl = document.getElementById('sg-focus'); if (fEl) smartGenState.focus = fEl.value;
-        const dEl = document.getElementById('sg-duration'); if (dEl) smartGenState.durationMin = parseInt(dEl.value) || 90;
         smartGenState.subId = btn.dataset.sub;
         renderSmartGeneratorModal(); return;
       }
       if (act === 'sg-toggle-muscle') {
         const fEl = document.getElementById('sg-focus'); if (fEl) smartGenState.focus = fEl.value;
-        const dEl = document.getElementById('sg-duration'); if (dEl) smartGenState.durationMin = parseInt(dEl.value) || 90;
         const mId = btn.dataset.muscle;
         const sp = getSplitById(smartGenState.splitId);
         const sub = sp.subs.find(s => s.id === smartGenState.subId) || sp.subs[0] || null;
@@ -2697,50 +2703,49 @@
       }
       if (act === 'sg-clear-muscles') {
         const fEl = document.getElementById('sg-focus'); if (fEl) smartGenState.focus = fEl.value;
-        const dEl = document.getElementById('sg-duration'); if (dEl) smartGenState.durationMin = parseInt(dEl.value) || 90;
         smartGenState.extraMuscles = [];
         renderSmartGeneratorModal(); return;
       }
       if (act === 'run-smart-gen') {
         const focus = document.getElementById('sg-focus')?.value || smartGenState.focus || 'fuerza';
-        const durationMin = parseInt(document.getElementById('sg-duration')?.value) || smartGenState.durationMin || 90;
-        state.lastSmartGenMinutes = durationMin;
+        const timeMode = smartGenState.timeMode || 'normal';
+        state.lastSmartGenTimeMode = timeMode;
         state.lastSmartGenSplit = smartGenState.splitId;
 
         const sp = getSplitById(smartGenState.splitId);
         const sub = sp.subs.find(s => s.id === smartGenState.subId) || sp.subs[0] || null;
         const splitMuscles = sub ? [...sub.muscles] : [];
         const extras = smartGenState.extraMuscles.filter(m => !splitMuscles.includes(m));
-        // Unión estricta sin duplicados: Split + Extras
         const targets = [...new Set([...splitMuscles, ...extras])];
         if (sp.id === 'libre' && !targets.length) {
           showToast('Selecciona al menos 1 músculo en modo Libre o elige una división');
           return;
         }
 
-        const profile = getActiveProfile(); const { totals } = computeMuscleLoad(7);
+        const profile = getActiveProfile();
         const avoided = new Set(state.avoidedExercises || []);
         const isPureMma = focus === 'mma' && !extras.length && sp.id === 'libre';
         const SPECIALTY_COMBAT_IDS = new Set(['flexion_cuello', 'extension_cuello_arnes', 'tib_raises']);
+        const BODYWEIGHT_HYPERTROPHY_IDS = new Set(['flexiones_lastradas', 'fondos_paralelas', 'dominadas', 'dominadas_supinas', 'puente_gluteo_unilateral', 'elevacion_piernas_colgado']);
+        const PRESS_PATTERNS = new Set(['empuje_horizontal', 'empuje_inclinado', 'empuje_vertical']);
+        const PULL_PATTERNS = new Set(['traccion_vertical', 'traccion_horizontal']);
 
         const compatAll = state.exercises.filter(e => isExerciseCompatible(e, profile) && !avoided.has(e.id));
 
-        // Separación estricta por enfoque (evita colar funcionales/MMA en Hipertrofia salvo extra explícito)
         const matchesFocus = (e) => {
           const pm = getPrimaryMuscle(e);
           if (focus === 'mixto') return true;
           if (focus === 'fuerza') {
+            if (BODYWEIGHT_HYPERTROPHY_IDS.has(e.id)) return true;
             if (e.tipo === 'fuerza') {
               if (SPECIALTY_COMBAT_IDS.has(e.id) && !targets.includes(pm)) return false;
               return true;
             }
-            // Solo permitir un funcional si el usuario pidió explícitamente un músculo extra que no tiene opción de fuerza en su equipo
-            if (extras.includes(pm) && !compatAll.some(x => x.tipo === 'fuerza' && getPrimaryMuscle(x) === pm)) return true;
+            if (extras.includes(pm) && !compatAll.some(x => (x.tipo === 'fuerza' || BODYWEIGHT_HYPERTROPHY_IDS.has(x.id)) && getPrimaryMuscle(x) === pm)) return true;
             return false;
           }
           if (focus === 'funcional') {
             if (e.tipo === 'funcional') return true;
-            // Si falta cobertura funcional para un músculo elegido, permitir solo compuestos libres sin máquina
             if (targets.includes(pm) && e.tipo === 'fuerza' && !e.equipo_requerido.some(eq => eq.startsWith('maquina_') || eq === 'prensa_45' || eq === 'hack_squat')) return true;
             return false;
           }
@@ -2754,31 +2759,37 @@
         let activePool = compatAll.filter(matchesFocus);
         if (!activePool.length) activePool = [...compatAll];
 
+        // Configuración por modo de tiempo:
+        // poco: 3-4 súper compuestos | normal: 5-6 equilibrado | sobra: 6-7 con más enfocados + extras (sin inflar series a 5!)
+        const cfg = timeMode === 'poco'
+          ? { maxEx: 4, maxPresses: 2, maxPulls: 2, preferCompoundsOnly: true, warmupMin: 8 }
+          : (timeMode === 'sobra'
+            ? { maxEx: 7, maxPresses: 2, maxPulls: 3, preferCompoundsOnly: false, warmupMin: 12 }
+            : { maxEx: 5, maxPresses: 2, maxPulls: 2, preferCompoundsOnly: false, warmupMin: 10 });
+
         const LARGE_MUSCLES = new Set(['pectoral','dorsales','espalda_alta','cuadriceps','isquiotibiales','gluteos']);
         const capFor = (m) => {
-          const base = LARGE_MUSCLES.has(m) ? 8 : 5;
-          if (durationMin <= 45) return Math.max(3, base - 2);
-          if (durationMin >= 90) return base + 2;
+          const base = LARGE_MUSCLES.has(m) ? 7 : 4.5;
+          if (timeMode === 'poco') return Math.max(3, base - 2.5);
+          if (timeMode === 'sobra') return base + 2;
           return base;
         };
-        const maxEx = durationMin <= 45 ? 4 : (durationMin <= 60 ? 5 : (durationMin <= 75 ? 6 : (durationMin <= 95 ? 7 : 8)));
-        const warmupMin = durationMin >= 75 ? 12 : 10;
-        const workBudgetMin = Math.max(20, durationMin - warmupMin);
 
         const chosen = [];
         const chosenIds = new Set();
         const usedPatterns = new Set();
         const muscleVol = {};
-        let usedMin = 0;
+        let pressCount = 0;
+        let pullCount = 0;
 
         const addToSession = (ex) => {
-          const isFirstComp = chosen.filter(c => c.tier === 1).length === 0;
-          const presc = getExercisePrescription(ex, durationMin, focus, isFirstComp);
-          const exMin = estimateExerciseMinutes(presc.series, presc.descanso_seg, ex.modo_registro);
+          const isFirstComp = chosen.filter(c => c.tier <= 2).length === 0;
+          const presc = getExercisePrescription(ex, timeMode, focus, isFirstComp);
           chosen.push({ ex, ...presc });
           chosenIds.add(ex.id);
           usedPatterns.add(ex.patron);
-          usedMin += exMin;
+          if (PRESS_PATTERNS.has(ex.patron)) pressCount++;
+          if (PULL_PATTERNS.has(ex.patron)) pullCount++;
           const vals = Object.values(ex.musculos_pct || {});
           const maxP = Math.max(...vals, 1);
           Object.entries(ex.musculos_pct || {}).forEach(([m, p]) => {
@@ -2786,58 +2797,76 @@
           });
         };
 
-        // Reservar espacio para extras explícitos (ej. Cuello o Agarre añadidos sobre Arnold Pecho+Espalda)
-        const reservedForExtras = Math.min(extras.length, 2);
-        const mainExLimit = Math.max(2, maxEx - reservedForExtras);
-
-        // Fase 1: Selección principal para el bloque/división (sin patrones duplicados y descontando estímulo indirecto)
-        let guard = 0;
+        const reservedForExtras = timeMode === 'poco' ? Math.min(extras.length, 1) : Math.min(extras.length, 2);
+        const mainExLimit = Math.max(2, cfg.maxEx - reservedForExtras);
         const primaryTargets = splitMuscles.length ? splitMuscles : targets;
-        while (chosen.length < mainExLimit && usedMin < workBudgetMin - (reservedForExtras * 6) && guard < 30) {
+
+        // Fase 1: Selección equilibrada (tope estricto de 2 presses, cobertura obligatoria de músculos en 0 como hombro_lat, y en 'sobra' prioriza ángulos enfocados tras los compuestos)
+        let guard = 0;
+        while (chosen.length < mainExLimit && guard < 30) {
           guard++;
-          const remainingMin = workBudgetMin - (reservedForExtras * 6) - usedMin;
-          const candidates = activePool.filter(e => !chosenIds.has(e.id) && !usedPatterns.has(e.patron));
+          const candidates = activePool.filter(e => {
+            if (chosenIds.has(e.id) || usedPatterns.has(e.patron)) return false;
+            if (PRESS_PATTERNS.has(e.patron) && pressCount >= cfg.maxPresses) return false;
+            if (PULL_PATTERNS.has(e.patron) && pullCount >= cfg.maxPulls) return false;
+            return true;
+          });
           if (!candidates.length) break;
 
+          const uncoveredTargets = primaryTargets.filter(m => (muscleVol[m] || 0) < 0.8);
           let best = null, bestScore = -1e9;
+
           for (const ex of candidates) {
             const pm = getPrimaryMuscle(ex);
             const isIso = (ex.patron || '').startsWith('aislamiento_');
             const orderScore = getExerciseOrderScore(ex, isPureMma);
-            const presc = getExercisePrescription(ex, durationMin, focus, chosen.length === 0);
-            const exMin = estimateExerciseMinutes(presc.series, presc.descanso_seg, ex.modo_registro);
-            if (chosen.length >= 2 && exMin > remainingMin + 4) continue;
-
-            let utility = 0;
+            const isCompound = orderScore <= 46;
             const entries = Object.entries(ex.musculos_pct || {});
             const maxP = Math.max(...entries.map(([,p]) => p), 1);
-            let hitsNeededTarget = false;
+
+            let utility = 0;
+            let hitsNeeded = false;
             for (const [m, p] of entries) {
               if (!primaryTargets.includes(m)) continue;
               const cur = muscleVol[m] || 0;
               const cap = capFor(m);
               const deficit = Math.max(0, cap - cur);
-              if (deficit >= 1.2 && p >= 20) {
-                hitsNeededTarget = true;
+              if (deficit >= 1.0 && p >= 20) {
+                hitsNeeded = true;
                 const frac = p / maxP;
-                const zeroBonus = cur < 0.5 ? 2.2 : (cur < 2.2 ? 1.1 : 0.45);
-                utility += deficit * frac * zeroBonus * (LARGE_MUSCLES.has(m) ? 1.25 : 1.0);
+                // Fuerte prioridad a músculos del bloque que todavía tienen 0 estímulo (ej. hombro_lat en Push!)
+                const zeroBonus = cur < 0.5 ? 2.8 : (cur < 2.2 ? 1.0 : 0.4);
+                utility += deficit * frac * zeroBonus * (LARGE_MUSCLES.has(m) ? 1.15 : 1.0);
               }
             }
-            if (!hitsNeededTarget) continue;
-            if (isIso && (muscleVol[pm] || 0) >= 2.4) utility -= 12;
-            if (orderScore <= 38) utility += 3.5;
-            utility += Math.random() * 0.35;
+            if (!hitsNeeded) continue;
+
+            // En "Poco tiempo" priorizar compuestos multiarticulares; en "Me sobra tiempo" tras 2 compuestos premiar aislamientos enfocados
+            if (cfg.preferCompoundsOnly) {
+              utility += isCompound ? 6.0 : -1.5;
+            } else {
+              const compSoFar = chosen.filter(c => c.tier <= 2).length;
+              if (compSoFar < 2 && isCompound) utility += 4.0;
+              if (timeMode === 'sobra' && compSoFar >= 2 && isIso) utility += 3.5;
+            }
+
+            // Si aún hay músculos del bloque en 0 y este ejercicio los ataca directamente, empujarlo arriba
+            if (uncoveredTargets.includes(pm)) utility += 4.5;
+            // Evitar aislamientos redundantes si ese músculo ya tiene >=2.5 series indirectas (ej. elevaciones frontales tras 2 presses)
+            if (isIso && (muscleVol[pm] || 0) >= 2.5) utility -= 14;
+
+            utility += Math.random() * 0.3;
             if (utility > bestScore) { bestScore = utility; best = ex; }
           }
+
           if (!best || bestScore <= 0.5) break;
           addToSession(best);
         }
 
-        // Fase 1b: Garantizar cobertura de músculos extra elegidos (ej. Cuello, Agarre, Tibial) sin duplicar patrones
+        // Fase 1b: Garantizar cobertura de músculos extra elegidos (Cuello, Agarre, Abdomen, Tibial, etc.)
         if (extras.length) {
           for (const em of extras) {
-            if (chosen.length >= maxEx || usedMin >= workBudgetMin + 3) break;
+            if (chosen.length >= cfg.maxEx) break;
             if ((muscleVol[em] || 0) >= 2.5) continue;
             const extraCands = activePool
               .filter(e => !chosenIds.has(e.id) && !usedPatterns.has(e.patron) && (getPrimaryMuscle(e) === em || (e.musculos_pct?.[em] || 0) >= 40))
@@ -2846,24 +2875,21 @@
           }
         }
 
-        // Fase 2: Si sobra presupuesto real de tiempo (>8 min), subir +1 serie a los compuestos principales (máx 5) en lugar de meter relleno
-        if (usedMin + 8 < workBudgetMin && chosen.length > 0) {
-          for (const item of chosen) {
-            if (usedMin + 5 >= workBudgetMin) break;
-            if (item.tier <= 2 && item.series < 5) {
-              const extraMin = estimateExerciseMinutes(item.series + 1, item.descanso_seg, item.ex.modo_registro) - estimateExerciseMinutes(item.series, item.descanso_seg, item.ex.modo_registro);
-              if (usedMin + extraMin <= workBudgetMin + 3) {
-                item.series += 1;
-                usedMin += extraMin;
-              }
-            }
+        // Orden biomecánico base
+        chosen.sort((a, b) => getExerciseOrderScore(a.ex, isPureMma) - getExerciseOrderScore(b.ex, isPureMma));
+
+        // Intercalado inteligente de respiro: si hay 2 presses compuestos seguidos al inicio y existe Elevación Lateral,
+        // ponerla en medio (Press #1 -> Elevaciones laterales -> Press #2) para dar respiro sin pre-fatigar tríceps!
+        if (chosen.length >= 3 && PRESS_PATTERNS.has(chosen[0].ex.patron) && PRESS_PATTERNS.has(chosen[1].ex.patron)) {
+          const latIdx = chosen.findIndex((c, i) => i >= 2 && c.ex.patron === 'aislamiento_hombro_lat');
+          if (latIdx > 1) {
+            const [latItem] = chosen.splice(latIdx, 1);
+            chosen.splice(1, 0, latItem);
           }
         }
 
-        // Orden biomecánico final
-        chosen.sort((a, b) => getExerciseOrderScore(a.ex, isPureMma) - getExerciseOrderScore(b.ex, isPureMma));
-
-        const finalEstMin = Math.round(warmupMin + usedMin);
+        const totalWorkMin = chosen.reduce((acc, c) => acc + estimateExerciseMinutes(c.series, c.descanso_seg, c.ex.modo_registro), 0);
+        const finalEstMin = Math.round(cfg.warmupMin + totalWorkMin);
         const totalSets = chosen.reduce((a, c) => a + c.series, 0);
         const config = chosen.map(c => ({
           ejercicio_id: c.ex.id,
@@ -2883,11 +2909,7 @@
         saveState();
         closeModal();
         startTemplateSession({ id: 'smart_' + Date.now(), nombre: titleSuffix, ejercicios_config: config });
-        if (finalEstMin + 12 < durationMin) {
-          showToast(`Volumen óptimo cubierto en ~${finalEstMin} min (${chosen.length} ej., ${totalSets} series, sin relleno)`);
-        } else {
-          showToast(`Sesión lista: ~${finalEstMin} min · ${chosen.length} ejercicios · ${totalSets} series`);
-        }
+        showToast(`Sesión lista: ~${finalEstMin} min · ${chosen.length} ejercicios · ${totalSets} series`);
         return;
       }
       if (act === 'toggle-sound') { state.soundOn = !state.soundOn; saveState(); render(); return; }
@@ -2895,6 +2917,7 @@
       if (act === 'apply-substitute') { const idx = parseInt(btn.dataset.idx); const newEx = getExercise(btn.dataset.newid); if (newEx && state.activeSession) { state.activeSession.items[idx].ejercicio_id = newEx.id; state.activeSession.items[idx].descanso_seg = newEx.descanso_default_seg; saveState(); closeModal(); render(); } return; }
       if (act === 'toggle-set') { const item = state.activeSession.items[parseInt(btn.dataset.idx)]; const st = item.sets[parseInt(btn.dataset.sidx)]; st.completada = !st.completada; if (st.completada) { playBeep('rest'); startTimer(item.descanso_seg||90, 'Descanso entre series', 'rest'); } saveState(); render(); return; }
       if (act === 'cycle-rpe') { const st = state.activeSession.items[parseInt(btn.dataset.idx)].sets[parseInt(btn.dataset.sidx)]; const seq = [null,7,8,9,10]; st.rpe = seq[(seq.indexOf(st.rpe)+1)%seq.length]; saveState(); render(); return; }
+      if (act === 'remove-set') { const item = state.activeSession.items[parseInt(btn.dataset.idx)]; if (item && item.sets.length > 1) { item.sets.pop(); saveState(); render(); } return; }
       if (act === 'add-set') { const item = state.activeSession.items[parseInt(btn.dataset.idx)]; const l = item.sets[item.sets.length-1]||{peso_kg:'',reps:'',segundos:'',rounds:0}; item.sets.push({peso_kg:l.peso_kg,reps:l.reps,segundos:l.segundos,rounds:l.rounds,rpe:null,completada:false}); saveState(); render(); return; }
       if (act === 'remove-live-ex') { state.activeSession.items.splice(parseInt(btn.dataset.idx), 1); saveState(); render(); return; }
       if (act === 'open-add-live-ex') { openAddLiveExModal(); return; }
@@ -2936,14 +2959,6 @@
     });
 
     document.addEventListener('input', e => {
-      if (e.target.id === 'sg-duration') {
-        const dur = parseInt(e.target.value) || 90;
-        smartGenState.durationMin = dur;
-        const lbl = document.getElementById('sg-dur-label');
-        const approxEx = dur <= 45 ? '4 ej.' : (dur <= 60 ? '5 ej.' : (dur <= 75 ? '5–6 ej.' : (dur <= 95 ? '6–7 ej.' : '7–8 ej.')));
-        if (lbl) lbl.textContent = `${dur} min · ~${approxEx}`;
-        return;
-      }
       if (e.target.id === 'ex-picker-search') { exPickerState.query = e.target.value; renderExercisePickerModal(); return; }
       if (e.target.id === 'sub-search-input') { substituteModalState.query = e.target.value; renderSubstituteModal(); return; }
       if (e.target.id === 'lib-search-input') { state.librarySearch = e.target.value; render(); const inp = document.getElementById('lib-search-input'); if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); } return; }
