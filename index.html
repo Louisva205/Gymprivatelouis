@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#0D0F12">
-  <title>Octágono Fit — v1.5</title>
+  <title>Octágono Fit — v1.6</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -100,7 +100,7 @@
         </div>
         <div class="min-w-0">
           <h1 class="text-sm font-bold tracking-tight truncate">OCTÁGONO FIT</h1>
-          <p id="header-user-sub" class="text-[11px] text-[#94A3B8] truncate">Modo local · v1.5</p>
+          <p id="header-user-sub" class="text-[11px] text-[#94A3B8] truncate">Modo local · v1.6</p>
         </div>
       </div>
       <button id="btn-header-profile" type="button" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[#171A21] border border-[#282E3A] text-xs font-medium text-[#CBD5E1] shrink-0">
@@ -356,7 +356,80 @@
       {"id": "crunch_polea_alta", "nombre": "Crunch abdominal en polea alta con cuerda", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "core_flexion", "equipo_requerido": ["polea_alta"], "musculos_pct": {"abdomen": 85, "oblicuos": 15}, "descanso_default_seg": 60, "sustitutos_ids": ["rueda_abdominal", "elevacion_piernas_colgado"]},
       {"id": "elevacion_piernas_colgado", "nombre": "Elevación de piernas colgado en barra", "tipo": "fuerza", "modo_registro": "corporal_reps", "patron": "core_flexion", "equipo_requerido": ["barra_dominadas"], "musculos_pct": {"abdomen": 75, "oblicuos": 15, "antebrazo": 10}, "descanso_default_seg": 60, "sustitutos_ids": ["rueda_abdominal", "crunch_polea_alta"]},
       {"id": "pallof_press_polea", "nombre": "Pallof Press en polea (anti-rotación)", "tipo": "funcional", "modo_registro": "peso_reps", "patron": "core_rotacion", "equipo_requerido": ["polea_baja"], "musculos_pct": {"oblicuos": 60, "abdomen": 35, "hombro_ant": 5}, "descanso_default_seg": 60, "sustitutos_ids": ["russian_twist", "lenador_polea"]},
-      {"id": "lenador_polea", "nombre": "Leñador / Woodchopper en polea", "tipo": "funcional", "modo_registro": "peso_reps", "patron": "core_rotacion", "equipo_requerido": ["polea_alta"], "musculos_pct": {"oblicuos": 65, "abdomen": 25, "hombro_ant": 10}, "descanso_default_seg": 60, "sustitutos_ids": ["pallof_press_polea", "russian_twist"]}
+      {"id": "lenador_polea", "nombre": "Leñador / Woodchopper en polea", "tipo": "funcional", "modo_registro": "peso_reps", "patron": "core_rotacion", "equipo_requerido": ["polea_alta"], "musculos_pct": {"oblicuos": 65, "abdomen": 25, "hombro_ant": 10}, "descanso_default_seg": 60, "sustitutos_ids": ["pallof_press_polea", "russian_twist"]},
+      {"id": "flexiones_estandar", "nombre": "Flexiones estándar (peso corporal)", "tipo": "fuerza", "modo_registro": "corporal_reps", "patron": "empuje_horizontal", "equipo_requerido": ["peso_corporal"], "musculos_pct": {"pectoral": 60, "triceps": 25, "hombro_ant": 15}, "descanso_default_seg": 90, "sustitutos_ids": ["press_banca_mancuernas", "flexiones_lastradas", "press_banca_barra"]},
+      {"id": "flexiones_inclinadas", "nombre": "Flexiones inclinadas (manos elevadas)", "tipo": "fuerza", "modo_registro": "corporal_reps", "patron": "empuje_horizontal", "equipo_requerido": ["peso_corporal"], "musculos_pct": {"pectoral": 65, "triceps": 20, "hombro_ant": 15}, "descanso_default_seg": 75, "sustitutos_ids": ["flexiones_estandar", "press_banca_mancuernas"]},
+      {"id": "flexiones_declinadas", "nombre": "Flexiones declinadas (pies elevados — pecho superior)", "tipo": "fuerza", "modo_registro": "corporal_reps", "patron": "empuje_inclinado", "equipo_requerido": ["peso_corporal"], "musculos_pct": {"pectoral": 55, "hombro_ant": 25, "triceps": 20}, "descanso_default_seg": 90, "sustitutos_ids": ["press_inclinado_mancuernas", "flexiones_estandar"]},
+      {"id": "press_pecho_maquina_sentado", "nombre": "Press de pecho en máquina sentado", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "empuje_horizontal", "equipo_requerido": ["maquina_pecho_convergente"], "musculos_pct": {"pectoral": 65, "triceps": 20, "hombro_ant": 15}, "descanso_default_seg": 105, "sustitutos_ids": ["press_maquina_convergente", "press_banca_mancuernas", "press_banca_barra"]},
+      {"id": "press_banca_smith", "nombre": "Press de banca plano en máquina Smith", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "empuje_horizontal", "equipo_requerido": ["rack", "banca_plana"], "musculos_pct": {"pectoral": 60, "triceps": 25, "hombro_ant": 15}, "descanso_default_seg": 120, "sustitutos_ids": ["press_banca_barra", "press_banca_mancuernas", "press_pecho_maquina_sentado"]},
+      {"id": "press_inclinado_smith", "nombre": "Press inclinado en máquina Smith", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "empuje_inclinado", "equipo_requerido": ["rack", "banca_inclinada"], "musculos_pct": {"pectoral": 60, "hombro_ant": 25, "triceps": 15}, "descanso_default_seg": 120, "sustitutos_ids": ["press_inclinado_barra", "press_inclinado_mancuernas", "press_inclinado_maquina"]},
+      {"id": "press_declinado_mancuernas", "nombre": "Press declinado con mancuernas", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "empuje_horizontal", "equipo_requerido": ["mancuernas", "banca_plana"], "musculos_pct": {"pectoral": 65, "triceps": 20, "hombro_ant": 15}, "descanso_default_seg": 105, "sustitutos_ids": ["press_declinado_barra", "press_banca_mancuernas", "fondos_paralelas"]},
+      {"id": "cruces_polea_media", "nombre": "Cruces en polea media (altura del pecho)", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_pecho", "equipo_requerido": ["polea_alta"], "musculos_pct": {"pectoral": 85, "hombro_ant": 15}, "descanso_default_seg": 75, "sustitutos_ids": ["cruces_polea", "pec_deck_maquina", "cruces_polea_baja"]},
+      {"id": "press_suelo_mancuernas", "nombre": "Floor Press con mancuernas (en suelo)", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "empuje_horizontal", "equipo_requerido": ["mancuernas"], "musculos_pct": {"pectoral": 55, "triceps": 30, "hombro_ant": 15}, "descanso_default_seg": 105, "sustitutos_ids": ["press_banca_mancuernas", "flexiones_estandar"]},
+      {"id": "jalon_polea_supino", "nombre": "Jalón al pecho agarre supino (palmas hacia ti)", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "traccion_vertical", "equipo_requerido": ["polea_alta"], "musculos_pct": {"dorsales": 55, "biceps": 30, "espalda_alta": 10, "antebrazo": 5}, "descanso_default_seg": 90, "sustitutos_ids": ["jalon_polea_neutro", "dominadas_supinas", "jalon_discos_unilateral"]},
+      {"id": "jalon_triangulo_v", "nombre": "Jalón al pecho con triángulo (agarre V cerrado)", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "traccion_vertical", "equipo_requerido": ["polea_alta"], "musculos_pct": {"dorsales": 60, "espalda_alta": 20, "biceps": 15, "antebrazo": 5}, "descanso_default_seg": 90, "sustitutos_ids": ["jalon_polea_neutro", "jalon_polea_ancho", "jalon_discos_unilateral"]},
+      {"id": "dominadas_neutras", "nombre": "Dominadas agarre neutro", "tipo": "fuerza", "modo_registro": "corporal_reps", "patron": "traccion_vertical", "equipo_requerido": ["barra_dominadas"], "musculos_pct": {"dorsales": 55, "biceps": 25, "espalda_alta": 15, "antebrazo": 5}, "descanso_default_seg": 120, "sustitutos_ids": ["dominadas", "dominadas_supinas", "jalon_polea_neutro"]},
+      {"id": "dominadas_australianas", "nombre": "Remo invertido / Dominadas australianas", "tipo": "fuerza", "modo_registro": "corporal_reps", "patron": "traccion_horizontal", "equipo_requerido": ["peso_corporal"], "musculos_pct": {"espalda_alta": 45, "dorsales": 30, "biceps": 15, "hombro_post": 10}, "descanso_default_seg": 90, "sustitutos_ids": ["remo_mancuerna", "remo_polea_baja", "remo_barra"]},
+      {"id": "remo_polea_unilateral", "nombre": "Remo unilateral en polea baja (dorsal)", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "traccion_horizontal", "equipo_requerido": ["polea_baja"], "musculos_pct": {"dorsales": 60, "espalda_alta": 20, "biceps": 15, "antebrazo": 5}, "descanso_default_seg": 90, "sustitutos_ids": ["remo_mancuerna", "remo_discos_unilateral", "remo_polea_baja"]},
+      {"id": "remo_maquina_sentado", "nombre": "Remo sentado en máquina (agarre neutro)", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "traccion_horizontal", "equipo_requerido": ["maquina_discos_unilateral"], "musculos_pct": {"dorsales": 50, "espalda_alta": 30, "biceps": 15, "antebrazo": 5}, "descanso_default_seg": 105, "sustitutos_ids": ["remo_discos_unilateral", "remo_polea_baja", "remo_barra"]},
+      {"id": "remo_pendlay", "nombre": "Remo Pendlay con barra (estricto desde suelo)", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "traccion_horizontal", "equipo_requerido": ["barra"], "musculos_pct": {"espalda_alta": 50, "dorsales": 25, "lumbares": 15, "biceps": 10}, "descanso_default_seg": 120, "sustitutos_ids": ["remo_barra", "remo_t_bar"]},
+      {"id": "remo_barra_supino", "nombre": "Remo con barra agarre supino (Yates Row)", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "traccion_horizontal", "equipo_requerido": ["barra"], "musculos_pct": {"espalda_alta": 45, "dorsales": 30, "biceps": 20, "lumbares": 5}, "descanso_default_seg": 120, "sustitutos_ids": ["remo_barra", "remo_t_bar"]},
+      {"id": "remo_mancuernas_bilateral", "nombre": "Remo inclinado con dos mancuernas", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "traccion_horizontal", "equipo_requerido": ["mancuernas"], "musculos_pct": {"espalda_alta": 45, "dorsales": 30, "lumbares": 15, "biceps": 10}, "descanso_default_seg": 105, "sustitutos_ids": ["remo_mancuerna", "remo_pecho_apoyado", "remo_barra"]},
+      {"id": "encogimientos_smith", "nombre": "Encogimientos de trapecio en máquina Smith", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_trapecio", "equipo_requerido": ["rack"], "musculos_pct": {"espalda_alta": 85, "antebrazo": 10, "cuello": 5}, "descanso_default_seg": 75, "sustitutos_ids": ["encogimientos_barra", "encogimientos_mancuernas"]},
+      {"id": "remo_menton_mancuernas", "nombre": "Remo al mentón con mancuernas", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_hombro_lat", "equipo_requerido": ["mancuernas"], "musculos_pct": {"espalda_alta": 45, "hombro_lat": 40, "biceps": 15}, "descanso_default_seg": 75, "sustitutos_ids": ["remo_menton_polea", "elevaciones_lat_mancuerna"]},
+      {"id": "superman_suelo", "nombre": "Superman / extensión lumbar en suelo", "tipo": "funcional", "modo_registro": "corporal_reps", "patron": "core_estabilidad", "equipo_requerido": ["peso_corporal"], "musculos_pct": {"lumbares": 65, "gluteos": 25, "espalda_alta": 10}, "descanso_default_seg": 60, "sustitutos_ids": ["hiperextensiones_lumbares"]},
+      {"id": "peso_muerto_deficit", "nombre": "Peso muerto técnico / en déficit con barra", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "bisagra_cadera", "equipo_requerido": ["barra"], "musculos_pct": {"lumbares": 35, "isquiotibiales": 30, "gluteos": 25, "cuadriceps": 10}, "descanso_default_seg": 165, "sustitutos_ids": ["peso_muerto_conv", "peso_muerto_rumano"]},
+      {"id": "press_militar_sentado_barra", "nombre": "Press militar sentado con barra", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "empuje_vertical", "equipo_requerido": ["barra", "banca_inclinada", "rack"], "musculos_pct": {"hombro_ant": 60, "hombro_lat": 20, "triceps": 20}, "descanso_default_seg": 120, "sustitutos_ids": ["press_militar_barra", "press_hombro_mancuernas", "press_hombro_smith"]},
+      {"id": "press_hombro_smith", "nombre": "Press de hombro en máquina Smith", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "empuje_vertical", "equipo_requerido": ["rack", "banca_inclinada"], "musculos_pct": {"hombro_ant": 60, "hombro_lat": 20, "triceps": 20}, "descanso_default_seg": 120, "sustitutos_ids": ["press_militar_sentado_barra", "press_hombro_mancuernas", "press_hombro_maquina"]},
+      {"id": "elevaciones_frontales_polea", "nombre": "Elevaciones frontales en polea baja", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_hombro_ant", "equipo_requerido": ["polea_baja"], "musculos_pct": {"hombro_ant": 85, "hombro_lat": 15}, "descanso_default_seg": 60, "sustitutos_ids": ["elevaciones_frontales"]},
+      {"id": "flexiones_pica", "nombre": "Flexiones en pica / Pike Push-ups (hombro)", "tipo": "fuerza", "modo_registro": "corporal_reps", "patron": "empuje_vertical", "equipo_requerido": ["peso_corporal"], "musculos_pct": {"hombro_ant": 55, "triceps": 25, "hombro_lat": 20}, "descanso_default_seg": 90, "sustitutos_ids": ["press_hombro_mancuernas", "press_militar_barra"]},
+      {"id": "elevaciones_lat_maquina", "nombre": "Elevaciones laterales en máquina", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_hombro_lat", "equipo_requerido": ["maquina_discos_unilateral"], "musculos_pct": {"hombro_lat": 90, "espalda_alta": 10}, "descanso_default_seg": 75, "sustitutos_ids": ["elevaciones_lat_polea", "elevaciones_lat_mancuerna"]},
+      {"id": "elevaciones_lat_inclinado", "nombre": "Elevaciones laterales inclinado en banco (unilateral)", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_hombro_lat", "equipo_requerido": ["mancuernas", "banca_inclinada"], "musculos_pct": {"hombro_lat": 90, "espalda_alta": 10}, "descanso_default_seg": 60, "sustitutos_ids": ["elevaciones_lat_mancuerna", "elevaciones_lat_polea"]},
+      {"id": "elevaciones_lat_unilateral_manc", "nombre": "Elevaciones laterales a un brazo con mancuerna", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_hombro_lat", "equipo_requerido": ["mancuernas"], "musculos_pct": {"hombro_lat": 85, "espalda_alta": 10, "oblicuos": 5}, "descanso_default_seg": 60, "sustitutos_ids": ["elevaciones_lat_mancuerna", "elevaciones_lat_polea"]},
+      {"id": "remo_menton_barra", "nombre": "Remo al mentón con barra (agarre medio)", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_hombro_lat", "equipo_requerido": ["barra"], "musculos_pct": {"hombro_lat": 50, "espalda_alta": 35, "biceps": 15}, "descanso_default_seg": 75, "sustitutos_ids": ["remo_menton_mancuernas", "elevaciones_lat_mancuerna"]},
+      {"id": "pajaros_sentado_mancuernas", "nombre": "Pájaros sentado con mancuernas (pecho a rodillas)", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_hombro_post", "equipo_requerido": ["mancuernas", "banca_plana"], "musculos_pct": {"hombro_post": 70, "espalda_alta": 30}, "descanso_default_seg": 75, "sustitutos_ids": ["pajaros_mancuernas", "reverse_pec_deck", "face_pull"]},
+      {"id": "pajaros_polea_baja", "nombre": "Pájaros inclinados en polea baja", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_hombro_post", "equipo_requerido": ["polea_baja"], "musculos_pct": {"hombro_post": 70, "espalda_alta": 30}, "descanso_default_seg": 75, "sustitutos_ids": ["pajaros_polea_cruzada", "face_pull", "pajaros_mancuernas"]},
+      {"id": "face_pull_sentado", "nombre": "Face Pull sentado en polea (estricto)", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_hombro_post", "equipo_requerido": ["polea_alta"], "musculos_pct": {"hombro_post": 60, "espalda_alta": 40}, "descanso_default_seg": 75, "sustitutos_ids": ["face_pull", "reverse_pec_deck"]},
+      {"id": "curl_biceps_mancuernas_sim", "nombre": "Curl de bíceps con mancuernas (simultáneo)", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_biceps", "equipo_requerido": ["mancuernas"], "musculos_pct": {"biceps": 85, "antebrazo": 15}, "descanso_default_seg": 75, "sustitutos_ids": ["curl_mancuernas", "curl_barra", "curl_barra_z"]},
+      {"id": "curl_barra_z", "nombre": "Curl de bíceps con barra Z (EZ)", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_biceps", "equipo_requerido": ["barra"], "musculos_pct": {"biceps": 85, "antebrazo": 15}, "descanso_default_seg": 75, "sustitutos_ids": ["curl_barra", "curl_biceps_mancuernas_sim", "curl_polea_baja"]},
+      {"id": "curl_martillo_polea", "nombre": "Curl martillo en polea baja con cuerda", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_biceps", "equipo_requerido": ["polea_baja"], "musculos_pct": {"biceps": 65, "antebrazo": 35}, "descanso_default_seg": 75, "sustitutos_ids": ["curl_martillo", "curl_polea_baja"]},
+      {"id": "curl_predicador_mancuerna", "nombre": "Curl predicador unilateral con mancuerna", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_biceps", "equipo_requerido": ["mancuernas", "banca_inclinada"], "musculos_pct": {"biceps": 85, "antebrazo": 15}, "descanso_default_seg": 75, "sustitutos_ids": ["curl_predicador", "curl_concentrado", "curl_biceps_mancuernas_sim"]},
+      {"id": "curl_arana", "nombre": "Curl araña (Spider Curl) en banco inclinado", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_biceps", "equipo_requerido": ["mancuernas", "banca_inclinada"], "musculos_pct": {"biceps": 90, "antebrazo": 10}, "descanso_default_seg": 75, "sustitutos_ids": ["curl_predicador", "curl_concentrado"]},
+      {"id": "curl_bayesian_polea", "nombre": "Curl Bayesiano en polea baja (estiramiento máximo)", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_biceps", "equipo_requerido": ["polea_baja"], "musculos_pct": {"biceps": 90, "antebrazo": 10}, "descanso_default_seg": 75, "sustitutos_ids": ["curl_inclinado_mancuernas", "curl_polea_baja"]},
+      {"id": "ext_triceps_barra_recta", "nombre": "Extensión de tríceps en polea (barra recta / V)", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_triceps", "equipo_requerido": ["polea_alta"], "musculos_pct": {"triceps": 95, "antebrazo": 5}, "descanso_default_seg": 75, "sustitutos_ids": ["ext_triceps_polea", "ext_triceps_overhead_polea", "press_frances"]},
+      {"id": "ext_triceps_unilateral_polea", "nombre": "Extensión de tríceps unilateral en polea", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_triceps", "equipo_requerido": ["polea_alta"], "musculos_pct": {"triceps": 95, "antebrazo": 5}, "descanso_default_seg": 60, "sustitutos_ids": ["ext_triceps_polea", "patada_triceps_polea"]},
+      {"id": "fondos_bancos", "nombre": "Fondos de tríceps entre bancos (peso corporal)", "tipo": "fuerza", "modo_registro": "corporal_reps", "patron": "aislamiento_triceps", "equipo_requerido": ["banca_plana"], "musculos_pct": {"triceps": 70, "pectoral": 15, "hombro_ant": 15}, "descanso_default_seg": 75, "sustitutos_ids": ["fondos_paralelas", "ext_triceps_polea", "press_frances"]},
+      {"id": "press_frances_barra_z", "nombre": "Press francés / Rompecráneos con barra Z", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_triceps", "equipo_requerido": ["barra", "banca_plana"], "musculos_pct": {"triceps": 95, "antebrazo": 5}, "descanso_default_seg": 90, "sustitutos_ids": ["press_frances", "ext_triceps_overhead_polea", "ext_triceps_mancuerna_copa"]},
+      {"id": "patada_triceps_mancuerna", "nombre": "Patada de tríceps con mancuerna", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_triceps", "equipo_requerido": ["mancuernas", "banca_plana"], "musculos_pct": {"triceps": 95, "hombro_post": 5}, "descanso_default_seg": 60, "sustitutos_ids": ["patada_triceps_polea", "ext_triceps_polea"]},
+      {"id": "flexiones_diamante", "nombre": "Flexiones diamante (énfasis tríceps)", "tipo": "fuerza", "modo_registro": "corporal_reps", "patron": "aislamiento_triceps", "equipo_requerido": ["peso_corporal"], "musculos_pct": {"triceps": 60, "pectoral": 25, "hombro_ant": 15}, "descanso_default_seg": 75, "sustitutos_ids": ["fondos_bancos", "press_cerrado_barra", "flexiones_estandar"]},
+      {"id": "curl_muneca_invertido", "nombre": "Extensión de muñeca con mancuerna (antebrazo externo)", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_antebrazo", "equipo_requerido": ["mancuernas", "banca_plana"], "musculos_pct": {"antebrazo": 100}, "descanso_default_seg": 60, "sustitutos_ids": ["curl_muneca_mancuerna", "curl_invertido_barra"]},
+      {"id": "curl_invertido_polea", "nombre": "Curl invertido en polea baja (antebrazo)", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_antebrazo", "equipo_requerido": ["polea_baja"], "musculos_pct": {"antebrazo": 70, "biceps": 30}, "descanso_default_seg": 60, "sustitutos_ids": ["curl_invertido_barra", "curl_martillo"]},
+      {"id": "sostener_discos_pinza", "nombre": "Agarre de pinza con discos (Plate Pinch)", "tipo": "funcional", "modo_registro": "peso_tiempo", "patron": "agarre", "equipo_requerido": ["barra"], "musculos_pct": {"antebrazo": 100}, "descanso_default_seg": 60, "sustitutos_ids": ["paseo_granjero", "dead_hang_barra"]},
+      {"id": "flexion_lateral_cuello", "nombre": "Flexión lateral de cuello (arnés o resistencia manual)", "tipo": "funcional", "modo_registro": "corporal_reps", "patron": "cuello", "equipo_requerido": ["peso_corporal"], "musculos_pct": {"cuello": 85, "espalda_alta": 15}, "descanso_default_seg": 60, "sustitutos_ids": ["cuello_isometrico", "flexion_cuello"]},
+      {"id": "sentadilla_smith", "nombre": "Sentadilla en máquina Smith", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "dominante_rodilla", "equipo_requerido": ["rack"], "musculos_pct": {"cuadriceps": 60, "gluteos": 30, "isquiotibiales": 10}, "descanso_default_seg": 135, "sustitutos_ids": ["sentadilla_libre", "hack_squat", "prensa_45"]},
+      {"id": "sentadilla_sissy", "nombre": "Sentadilla Sissy / talones elevados (cuádriceps)", "tipo": "fuerza", "modo_registro": "corporal_reps", "patron": "aislamiento_cuadriceps", "equipo_requerido": ["peso_corporal"], "musculos_pct": {"cuadriceps": 90, "abdomen": 10}, "descanso_default_seg": 75, "sustitutos_ids": ["extension_cuadriceps", "sentadilla_copa_mancuerna"]},
+      {"id": "desplantes_estaticos", "nombre": "Desplantes / Estocadas estáticas con mancuernas", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "unilateral_pierna", "equipo_requerido": ["mancuernas"], "musculos_pct": {"cuadriceps": 50, "gluteos": 35, "isquiotibiales": 15}, "descanso_default_seg": 90, "sustitutos_ids": ["zancadas_bulgaras", "zancadas_caminando", "desplantes_reversa"]},
+      {"id": "desplantes_reversa", "nombre": "Zancadas hacia atrás (Reverse Lunges)", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "unilateral_pierna", "equipo_requerido": ["mancuernas"], "musculos_pct": {"cuadriceps": 45, "gluteos": 40, "isquiotibiales": 15}, "descanso_default_seg": 90, "sustitutos_ids": ["desplantes_estaticos", "zancadas_bulgaras", "zancadas_caminando"]},
+      {"id": "step_up_banco", "nombre": "Subidas al banco (Step-ups) con mancuernas", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "unilateral_pierna", "equipo_requerido": ["mancuernas", "banca_plana"], "musculos_pct": {"cuadriceps": 45, "gluteos": 45, "pantorrillas": 10}, "descanso_default_seg": 90, "sustitutos_ids": ["zancadas_bulgaras", "desplantes_estaticos"]},
+      {"id": "sentadilla_copa_mancuerna", "nombre": "Sentadilla Goblet con mancuerna", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "dominante_rodilla", "equipo_requerido": ["mancuernas"], "musculos_pct": {"cuadriceps": 55, "gluteos": 30, "abdomen": 15}, "descanso_default_seg": 90, "sustitutos_ids": ["goblet_squat", "sentadilla_libre", "prensa_45"]},
+      {"id": "curl_femoral_tumbado", "nombre": "Curl femoral tumbado en máquina", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_isquios", "equipo_requerido": ["maquina_pierna"], "musculos_pct": {"isquiotibiales": 90, "pantorrillas": 10}, "descanso_default_seg": 75, "sustitutos_ids": ["curl_femoral_sentado", "curl_femoral", "peso_muerto_rumano"]},
+      {"id": "peso_muerto_piernas_rigidas", "nombre": "Peso muerto piernas rígidas con barra", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "bisagra_cadera", "equipo_requerido": ["barra"], "musculos_pct": {"isquiotibiales": 55, "gluteos": 25, "lumbares": 20}, "descanso_default_seg": 135, "sustitutos_ids": ["peso_muerto_rumano", "pm_rumano_mancuernas"]},
+      {"id": "curl_femoral_unilateral_pie", "nombre": "Curl femoral unilateral de pie en máquina", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_isquios", "equipo_requerido": ["maquina_pierna"], "musculos_pct": {"isquiotibiales": 90, "gluteos": 10}, "descanso_default_seg": 60, "sustitutos_ids": ["curl_femoral_tumbado", "curl_femoral_sentado"]},
+      {"id": "peso_muerto_sumo", "nombre": "Peso muerto Sumo con barra", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "bisagra_cadera", "equipo_requerido": ["barra"], "musculos_pct": {"gluteos": 40, "cuadriceps": 30, "isquiotibiales": 20, "lumbares": 10}, "descanso_default_seg": 165, "sustitutos_ids": ["peso_muerto_conv", "hip_thrust_barra"]},
+      {"id": "abduccion_cadera_maquina", "nombre": "Abducción de cadera en máquina (glúteo medio)", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_gluteo", "equipo_requerido": ["maquina_pierna"], "musculos_pct": {"gluteos": 95, "oblicuos": 5}, "descanso_default_seg": 60, "sustitutos_ids": ["patada_gluteo_polea", "puente_gluteo_unilateral"]},
+      {"id": "aduccion_cadera_maquina", "nombre": "Aducción de cadera en máquina (aductores)", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_cuadriceps", "equipo_requerido": ["maquina_pierna"], "musculos_pct": {"cuadriceps": 55, "gluteos": 30, "isquiotibiales": 15}, "descanso_default_seg": 60, "sustitutos_ids": ["peso_muerto_sumo", "sentadilla_libre"]},
+      {"id": "patada_gluteo_polea", "nombre": "Patada de glúteo en polea baja", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_gluteo", "equipo_requerido": ["polea_baja"], "musculos_pct": {"gluteos": 85, "isquiotibiales": 15}, "descanso_default_seg": 60, "sustitutos_ids": ["hip_thrust_barra", "puente_gluteo_unilateral", "abduccion_cadera_maquina"]},
+      {"id": "gemelos_mancuerna_unilateral", "nombre": "Elevación de talón unilateral con mancuerna", "tipo": "fuerza", "modo_registro": "peso_reps", "patron": "aislamiento_pantorrilla", "equipo_requerido": ["mancuernas"], "musculos_pct": {"pantorrillas": 100}, "descanso_default_seg": 60, "sustitutos_ids": ["gemelos_pie", "gemelos_sentado", "gemelos_prensa"]},
+      {"id": "tib_raises_mancuerna", "nombre": "Elevación tibial sentado con mancuerna en pies", "tipo": "funcional", "modo_registro": "peso_reps", "patron": "tibial", "equipo_requerido": ["mancuernas", "banca_plana"], "musculos_pct": {"tibial": 90, "pantorrillas": 10}, "descanso_default_seg": 60, "sustitutos_ids": ["tib_raises", "caminata_talones_tibial"]},
+      {"id": "crunch_suelo", "nombre": "Crunch abdominal en colchoneta", "tipo": "fuerza", "modo_registro": "corporal_reps", "patron": "core_flexion", "equipo_requerido": ["peso_corporal"], "musculos_pct": {"abdomen": 85, "oblicuos": 15}, "descanso_default_seg": 60, "sustitutos_ids": ["crunch_polea_alta", "elevacion_piernas_suelo"]},
+      {"id": "elevacion_piernas_suelo", "nombre": "Elevación de piernas tumbado (abdomen inferior)", "tipo": "fuerza", "modo_registro": "corporal_reps", "patron": "core_flexion", "equipo_requerido": ["peso_corporal"], "musculos_pct": {"abdomen": 85, "oblicuos": 15}, "descanso_default_seg": 60, "sustitutos_ids": ["elevacion_piernas_colgado", "crunch_suelo"]},
+      {"id": "bicicleta_abdominal", "nombre": "Abdominales bicicleta (oblicuos + abdomen)", "tipo": "funcional", "modo_registro": "corporal_reps", "patron": "core_rotacion", "equipo_requerido": ["peso_corporal"], "musculos_pct": {"oblicuos": 55, "abdomen": 45}, "descanso_default_seg": 60, "sustitutos_ids": ["russian_twist", "plancha_lateral"]},
+      {"id": "plancha_lateral", "nombre": "Plancha lateral isométrica (oblicuos)", "tipo": "funcional", "modo_registro": "corporal_tiempo", "patron": "core_estabilidad", "equipo_requerido": ["peso_corporal"], "musculos_pct": {"oblicuos": 70, "abdomen": 20, "hombro_lat": 10}, "descanso_default_seg": 60, "sustitutos_ids": ["pallof_press_polea", "plancha_lastrada"]},
+      {"id": "dead_bug_core", "nombre": "Dead Bug / Bicho muerto (estabilidad core)", "tipo": "funcional", "modo_registro": "corporal_reps", "patron": "core_estabilidad", "equipo_requerido": ["peso_corporal"], "musculos_pct": {"abdomen": 75, "oblicuos": 25}, "descanso_default_seg": 60, "sustitutos_ids": ["plancha_lastrada", "rueda_abdominal"]},
+      {"id": "thrusters_mancuernas", "nombre": "Thrusters con mancuernas (sentadilla + press)", "tipo": "funcional", "modo_registro": "peso_reps", "patron": "dominante_rodilla", "equipo_requerido": ["mancuernas"], "musculos_pct": {"cuadriceps": 40, "gluteos": 20, "hombro_ant": 25, "triceps": 15}, "descanso_default_seg": 90, "sustitutos_ids": ["kb_clean_press", "goblet_squat"]},
+      {"id": "turkish_get_up", "nombre": "Levantamiento turco (Turkish Get-Up)", "tipo": "funcional", "modo_registro": "peso_reps", "patron": "core_estabilidad", "equipo_requerido": ["kettlebell"], "musculos_pct": {"abdomen": 30, "hombro_ant": 25, "gluteos": 25, "oblicuos": 20}, "descanso_default_seg": 90, "sustitutos_ids": ["kb_clean_press", "kb_swing"]},
+      {"id": "salto_cuerda_mma", "nombre": "Salto de cuerda (rounds acondicionamiento MMA)", "tipo": "mma", "modo_registro": "rounds", "patron": "mma_cardio", "equipo_requerido": ["peso_corporal"], "musculos_pct": {"pantorrillas": 55, "tibial": 25, "hombro_lat": 10, "abdomen": 10}, "descanso_default_seg": 60, "sustitutos_ids": ["mma_sombra"]},
+      {"id": "burpees_sprawl", "nombre": "Sprawl / Burpees explosivos (rounds MMA)", "tipo": "mma", "modo_registro": "rounds", "patron": "mma_acondicionamiento", "equipo_requerido": ["peso_corporal"], "musculos_pct": {"cuadriceps": 30, "pectoral": 25, "abdomen": 25, "hombro_ant": 20}, "descanso_default_seg": 60, "sustitutos_ids": ["mma_grappling", "mma_saco_boxeo"]}
     ];
 
     const DEFAULT_TEMPLATES = [
@@ -599,6 +672,7 @@
         lastSmartGenMinutes: 90,
         lastSmartGenSplit: 'ppl',
         lastSmartGenTimeMode: 'normal',
+        customRestByExercise: {},
         profiles: structuredClone(DEFAULT_PROFILES),
         exercises: structuredClone(DEFAULT_EXERCISES),
         templates: structuredClone(DEFAULT_TEMPLATES),
@@ -682,6 +756,7 @@
         if (typeof p.lastSmartGenMinutes === 'number') state.lastSmartGenMinutes = p.lastSmartGenMinutes;
         if (typeof p.lastSmartGenSplit === 'string') state.lastSmartGenSplit = p.lastSmartGenSplit;
         if (['poco','normal','sobra'].includes(p.lastSmartGenTimeMode)) state.lastSmartGenTimeMode = p.lastSmartGenTimeMode;
+        if (p.customRestByExercise && typeof p.customRestByExercise === 'object') state.customRestByExercise = p.customRestByExercise;
       } catch (e) {}
     }
 
@@ -692,7 +767,7 @@
           sessions: state.sessions, activeSession: state.activeSession, bodyProfile: state.bodyProfile,
           nutriGoals: state.nutriGoals, foods: state.foods, combos: state.combos,
           foodLogs: state.foodLogs, weightLogs: state.weightLogs, waterLogs: state.waterLogs,
-          supabase: state.supabase, soundOn: state.soundOn, avoidedExercises: state.avoidedExercises, lastSmartGenMinutes: state.lastSmartGenMinutes, lastSmartGenSplit: state.lastSmartGenSplit, lastSmartGenTimeMode: state.lastSmartGenTimeMode
+          supabase: state.supabase, soundOn: state.soundOn, avoidedExercises: state.avoidedExercises, lastSmartGenMinutes: state.lastSmartGenMinutes, lastSmartGenSplit: state.lastSmartGenSplit, lastSmartGenTimeMode: state.lastSmartGenTimeMode, customRestByExercise: state.customRestByExercise
         }));
       } catch (e) {}
     }
@@ -1133,7 +1208,7 @@
       const userSub = document.getElementById('header-user-sub');
       if (state.supabase.userEmail) userSub.textContent = state.supabase.userEmail;
       else if (state.bodyProfile.nombre) userSub.textContent = `${state.bodyProfile.nombre} · Modo local`;
-      else userSub.textContent = 'Modo local · v1.5';
+      else userSub.textContent = 'Modo local · v1.6';
 
       document.querySelectorAll('.nav-btn').forEach(btn => {
         const on = btn.dataset.tab === state.activeTab;
@@ -1408,11 +1483,11 @@
                     </div>
                     <div class="text-[11px] text-[#94A3B8] mt-0.5 flex items-center gap-2 flex-wrap">
                       <span>${prev ? 'Ant: ' + escapeHtml(prev.text) : 'Sin marca previa'}</span>
-                      <span>· Desc ${item.descanso_seg}s</span>${item.meta_reps ? `<span class="text-[#38BDF8] font-medium">· Meta ${escapeHtml(item.meta_reps)}</span>` : ''}
+                      <button type="button" data-action="open-edit-rest" data-idx="${idx}" class="px-1.5 py-0.5 rounded-md bg-[#1F242D] border border-[#282E3A] text-[#F1F5F9] font-mono text-[10px] hover:border-[#E63946]">⏱ ${item.descanso_seg}s ✎</button>${item.meta_reps ? `<span class="text-[#38BDF8] font-medium">· Meta ${escapeHtml(item.meta_reps)}</span>` : ''}
                     </div>
                     ${showReturn ? `<div class="text-[11px] text-amber-300 mt-1">Modo Retorno (75–80%): sugerido ${retLow}–${retHigh} kg</div>` : ''}
                   </div>
-                  <button type="button" data-action="open-substitute" data-idx="${idx}" class="px-2.5 py-1 rounded-lg text-[11px] font-medium shrink-0 ${compat ? 'bg-[#1F242D] text-[#CBD5E1] border border-[#282E3A]' : 'bg-amber-500/20 text-amber-300 border border-amber-500/40'}">Sustituir</button>
+                  <div class="flex items-center gap-1 shrink-0"><button type="button" data-action="open-ex-detail" data-id="${item.ejercicio_id}" class="btn-ghost px-2 py-1.5 text-[11px] text-[#38BDF8]" title="Ver técnica y cuidados">Técnica</button><button type="button" data-action="open-substitute" data-idx="${idx}" class="px-2.5 py-1 rounded-lg text-[11px] font-medium shrink-0 ${compat ? 'bg-[#1F242D] text-[#CBD5E1] border border-[#282E3A]' : 'bg-amber-500/20 text-amber-300 border border-amber-500/40'}">Sustituir</button></div>
                 </div>
                 ${isRounds ? `
                   <div class="flex items-center gap-2 bg-[#0F1217] rounded-xl p-2 border border-[#282E3A]">
@@ -1440,11 +1515,15 @@
                   `).join('')}
                 </div>
                 <div class="flex items-center justify-between pt-1 gap-2">
-                  <div class="flex items-center gap-3">
+                  <div class="flex items-center gap-2.5">
                     <button type="button" data-action="add-set" data-idx="${idx}" class="text-xs text-[#CBD5E1] font-medium flex items-center gap-1"><i data-lucide="plus" class="w-3.5 h-3.5 text-[#E63946]"></i> Serie</button>
-                    ${item.sets.length > 1 ? `<button type="button" data-action="remove-set" data-idx="${idx}" class="text-xs text-[#94A3B8] font-medium flex items-center gap-1"><i data-lucide="minus" class="w-3.5 h-3.5 text-[#94A3B8]"></i> Quitar serie</button>` : ''}
+                    ${item.sets.length > 1 ? `<button type="button" data-action="remove-set" data-idx="${idx}" class="text-xs text-[#94A3B8] font-medium flex items-center gap-1"><i data-lucide="minus" class="w-3.5 h-3.5 text-[#94A3B8]"></i> Quitar</button>` : ''}
                   </div>
-                  <button type="button" data-action="remove-live-ex" data-idx="${idx}" class="text-[11px] text-[#64748B]">Quitar ej.</button>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" data-action="move-live-ex" data-idx="${idx}" data-dir="-1" class="px-2 py-0.5 rounded-lg bg-[#1F242D] border border-[#282E3A] text-xs text-[#CBD5E1] ${idx===0?'opacity-30 pointer-events-none':''}" title="Subir ejercicio">↑</button>
+                    <button type="button" data-action="move-live-ex" data-idx="${idx}" data-dir="1" class="px-2 py-0.5 rounded-lg bg-[#1F242D] border border-[#282E3A] text-xs text-[#CBD5E1] ${idx===ses.items.length-1?'opacity-30 pointer-events-none':''}" title="Bajar ejercicio">↓</button>
+                    <button type="button" data-action="remove-live-ex" data-idx="${idx}" class="text-[11px] text-[#64748B] pl-1">Quitar ej.</button>
+                  </div>
                 </div>
               </div>
             `;
@@ -2110,6 +2189,202 @@
     }
 
     let substituteModalState = { itemIdx: 0, query: '' };
+    function getExerciseTechnique(ex) {
+      if (!ex) return { pasos: [], cuidados: [] };
+      const p = ex.patron || '';
+      const nm = (ex.nombre || '').toLowerCase();
+      const map = {
+        empuje_horizontal: {
+          pasos: ['Retrae y deprime los omóplatos apoyando bien la espalda alta y glúteos.', 'Baja de forma controlada hacia la línea media-baja del pecho con los codos a ~45° del torso.', 'Empuja explosivo manteniendo la trayectoria estable sin bloquear de golpe los codos.'],
+          cuidados: ['Evita abrir los codos a 90° en forma de "T" para proteger el hombro.', 'No despegues los pies ni los glúteos del banco; controla la bajada en 2 segundos.']
+        },
+        empuje_inclinado: {
+          pasos: ['Ajusta el banco entre 25° y 35° (demasiada inclinación pasa la carga al hombro).', 'Desciende hacia la parte alta del pectoral con codos ligeramente metidos (~45°).', 'Sube convergiendo suavemente sin chocar las mancuernas ni perder tensión.'],
+          cuidados: ['No arquees en exceso la espalda baja ni encorves los hombros hacia adelante arriba.', 'Controla el estiramiento abajo 1 segundo antes de empujar.']
+        },
+        empuje_vertical: {
+          pasos: ['Aprieta abdomen y glúteos para mantener la pelvis neutra y proteger la zona lumbar.', 'Inicia con los codos ligeramente por delante del torso (plano escapular, no totalmente abiertos).', 'Empuja verticalmente sobre la cabeza y baja controlado hasta la altura de la barbilla/clavícula.'],
+          cuidados: ['Evita hiperextender la espalda baja al subir pesos pesados.', 'Si sientes molestia en el hombro, rota ligeramente las palmas hacia adentro (agarre neutro).']
+        },
+        aislamiento_pecho: {
+          pasos: ['Saca el pecho, retrae omóplatos y mantén una ligera flexión fija en los codos.', 'Abre controlando el estiramiento del pectoral sin dejar caer los brazos detrás de la línea del hombro.', 'Cierra imaginando que juntas los codos frente al pecho y sostén 1 segundo la contracción.'],
+          cuidados: ['Prioriza el rango limpio y la tensión constante; nunca cargues peso que doble los hombros hacia adelante.']
+        },
+        traccion_vertical: {
+          pasos: ['Inicia cada repetición bajando los hombros (depresión escapular) antes de doblar los brazos.', 'Tira llevando los codos hacia abajo y hacia las costillas, acercando el pecho a la barra o agarre.', 'Extiende arriba de forma controlada sintiendo el estiramiento completo del dorsal.'],
+          cuidados: ['No te balancees ni tires con la espalda baja; piensa en jalar desde los codos, no desde las muñecas.']
+        },
+        traccion_horizontal: {
+          pasos: ['Estabiliza el torso y el core; estira los hombros hacia adelante en el inicio sin redondear la lumbar.', 'Tira llevando los codos pegados (dorsal) o a 45°–60° (espalda alta) apretando omóplatos atrás.', 'Haz una pausa breve en la contracción y vuelve lento en 2–3 segundos.'],
+          cuidados: ['Evita dar tirones con la zona lumbar; si el pecho se despega o te impulsas, baja un poco el peso.']
+        },
+        aislamiento_dorsal: {
+          pasos: ['Inclina ligeramente el torso con core firme y brazos casi rectos (codos apenas flexionados).', 'Lleva la barra o cuerda en arco hacia los muslos apretando las axilas (dorsales).', 'Sube lento hasta sentir el estiramiento sin encoger los hombros hacia las orejas.'],
+          cuidados: ['Mantén los codos fijos para que no se convierta en una extensión de tríceps.']
+        },
+        aislamiento_trapecio: {
+          pasos: ['Sujeta la carga con brazos extendidos y postura erguida, mirada al frente.', 'Eleva los hombros directamente hacia las orejas en línea recta y sostén 1–2 segundos arriba.', 'Desciende lentamente hasta estirar por completo el trapecio.'],
+          cuidados: ['No hagas círculos ni rotaciones con los hombros; el movimiento es estrictamente vertical.']
+        },
+        aislamiento_hombro_lat: {
+          pasos: ['Inclina el torso unos grados hacia adelante y eleva los brazos ligeramente en diagonal (plano escapular).', 'Lidera el movimiento con los codos y antebrazos hasta la altura del hombro.', 'Baja lento en 2 segundos manteniendo tensión antes de tocar el cuerpo.'],
+          cuidados: ['Evita encoger los trapecios o balancear la espalda; usa un peso que puedas controlar con pausa arriba.']
+        },
+        aislamiento_hombro_ant: {
+          pasos: ['Mantén el torso firme sin inclinarte hacia atrás.', 'Eleva la carga al frente hasta la altura de los ojos con codos casi extendidos.', 'Desciende controlado sin dejar caer el peso por inercia.'],
+          cuidados: ['No uses impulso de cadera; recuerda que el hombro frontal ya trabaja mucho en presses.']
+        },
+        aislamiento_hombro_post: {
+          pasos: ['Abre los brazos hacia los lados y ligeramente hacia atrás pensando en alejar las manos del cuerpo.', 'Lleva las escápulas a una retracción suave sin arquear la lumbar.', 'Controla el regreso sin perder tensión en la parte trasera del hombro.'],
+          cuidados: ['Usa cargas moderadas y repeticiones limpias (12–15); demasiado peso transfiere el trabajo al trapecio.']
+        },
+        aislamiento_biceps: {
+          pasos: ['Pega o fija los codos a los costados (o sobre el apoyo en banco Scott/inclinado).', 'Flexiona llevando el peso hacia el hombro manteniendo las muñecas neutras y firmes.', 'Baja en 2–3 segundos hasta extender casi por completo el brazo para aprovechar el estiramiento.'],
+          cuidados: ['Evita balancear la espalda o adelantar demasiado el codo al subir el peso.']
+        },
+        aislamiento_triceps: {
+          pasos: ['Fija los codos en su posición (pegados al torso o apuntando arriba en extensiones sobre la cabeza).', 'Extiende por completo el antebrazo apretando el tríceps al final del recorrido.', 'Regresa controlado logrando máxima flexión del codo sin mover el hombro.'],
+          cuidados: ['Si sientes molestia en el codo, calienta bien primero y controla la fase excéntrica sin rebotar.']
+        },
+        aislamiento_antebrazo: {
+          pasos: ['Apoya firmemente los antebrazos o fija el torso para aislar el movimiento de la muñeca.', 'Realiza todo el rango de flexión o extensión de forma lenta y controlada.', 'Sostén 1 segundo en el pico de contracción.'],
+          cuidados: ['No rebotes en el punto más bajo para cuidar los tendones de la muñeca.']
+        },
+        agarre: {
+          pasos: ['Sujeta la carga con firmeza, hombros atrás y abajo (sin encorvarte) y core activado.', 'Mantén postura alta y respiración controlada durante todo el tiempo objetivo.', 'Baja la carga de forma segura al terminar.'],
+          cuidados: ['Mantén la columna neutra; evita inclinarte hacia un lado si trabajas unilateral.']
+        },
+        cuello: {
+          pasos: ['Realiza el movimiento de forma muy lenta y estricta, sin sacudidas.', 'Completa el rango cómodo sintiendo la contracción controlada del cuello.', 'Respira constante y detén la serie ante cualquier pinzamiento.'],
+          cuidados: ['Nunca uses cargas pesadas ni movimientos bruscos; prioriza altas repeticiones (15–25) o isométricos seguros.']
+        },
+        dominante_rodilla: {
+          pasos: ['Coloca los pies al ancho de hombros (puntas ligeramente afuera), inhala profundo y compacta el core.', 'Baja flexionando rodillas y cadera de forma simultánea manteniendo los talones firmes.', 'Empuja el suelo de forma explosiva manteniendo las rodillas alineadas con las puntas de los pies.'],
+          cuidados: ['Evita que las rodillas colapsen hacia adentro (valgo) y no redondees la espalda baja en el fondo.']
+        },
+        unilateral_pierna: {
+          pasos: ['Distribuye ~80% del peso en la pierna delantera manteniendo el torso estable.', 'Desciende controlado buscando profundidad cómoda con la rodilla alineada sobre el pie.', 'Empuja fuerte a través de todo el pie delantero hasta subir sin bloquear de golpe.'],
+          cuidados: ['Controla el equilibrio antes de cargar peso alto; inclina ligeramente el torso adelante para más glúteo o más vertical para más cuádriceps.']
+        },
+        bisagra_cadera: {
+          pasos: ['Mantén la columna neutra, pecho orgulloso y la carga pegada a tus piernas en todo momento.', 'Empuja la cadera hacia atrás con rodillas semidobladas hasta sentir un estiramiento firme en isquios/glúteos.', 'Extiende la cadera contrayendo glúteos al subir sin hiperextender la espalda baja.'],
+          cuidados: ['Nunca redondees la zona lumbar; si la espalda se curva, reduce el rango o el peso.']
+        },
+        aislamiento_cuadriceps: {
+          pasos: ['Ajusta el respaldo y rodillo para que tu rodilla quede alineada con el eje de la máquina.', 'Extiende hasta arriba con control y haz una pausa de 1 segundo apretando el cuádriceps.', 'Baja lento en 2–3 segundos sin dejar golpear las placas.'],
+          cuidados: ['Evita impulsarte despegando la cadera del asiento.']
+        },
+        aislamiento_isquios: {
+          pasos: ['Alinea la rodilla con el eje de giro y fija la pelvis contra el asiento o banco.', 'Flexiona la rodilla llevando los talones con control hasta el final del recorrido.', 'Vuelve despacio resistiendo el peso para maximizar el estímulo en el femoral.'],
+          cuidados: ['No despegues la cadera ni arquees la espalda baja al jalar.']
+        },
+        aislamiento_gluteo: {
+          pasos: ['Estabiliza el torso y evita rotar la zona lumbar durante el movimiento.', 'Aprieta el glúteo con pausa de 1 segundo en la contracción máxima.', 'Regresa de forma lenta manteniendo la tensión continua.'],
+          cuidados: ['En patada en polea, no arquees la espalda baja para intentar subir más la pierna.']
+        },
+        aislamiento_pantorrilla: {
+          pasos: ['Baja el talón todo lo posible hasta sentir un estiramiento completo del gemelo y haz pausa de 1 segundo abajo.', 'Empuja sobre la punta de los pies hasta la máxima altura y sostén 1 segundo arriba.', 'Mantén el ritmo constante sin rebotar con el tendón de Aquiles.'],
+          cuidados: ['El rebote rápido quita casi todo el estímulo al músculo; la pausa abajo es la clave.']
+        },
+        tibial: {
+          pasos: ['Eleva la punta de los pies hacia las espinillas lo máximo posible (dorsiflexión completa).', 'Sostén 1 segundo arriba y baja controlado hasta estirar.', 'Trabaja en rango de 15–25 reps hasta sentir ardor limpio en la espinilla.'],
+          cuidados: ['Excelente para absorber impactos de patadas y trote; progresa la distancia/peso gradualmente.']
+        },
+        core_flexion: {
+          pasos: ['Exhala al contraer llevando las costillas hacia la pelvis (flexión real de columna, no solo doblar la cadera).', 'Sostén 1 segundo en la contracción máxima del abdomen.', 'Vuelve controlado sin relajar del todo ni tirar del cuello.'],
+          cuidados: ['No jales la cabeza con las manos ni arquees la espalda baja al bajar las piernas.']
+        },
+        core_rotacion: {
+          pasos: ['Fija la cadera y las piernas para que el giro o la resistencia nazca del tronco.', 'Controla tanto la ida como el regreso sin dejarte arrastrar por el peso.', 'Respira firme manteniendo el abdomen activado en todo el recorrido.'],
+          cuidados: ['Evita girar bruscamente con la zona lumbar; prioriza control y tensión lateral.']
+        },
+        core_estabilidad: {
+          pasos: ['Alinea cabeza, espalda y pelvis en una sola línea recta apretando glúteos y abdomen.', 'Respira corto y controlado sin dejar caer la cadera.', 'Detén la serie en cuanto la zona lumbar empiece a arquearse.'],
+          cuidados: ['Más vale 35 segundos con tensión perfecta que 90 segundos con la cadera caída.']
+        }
+      };
+      if (ex.tipo === 'mma') {
+        return {
+          pasos: ['Mantén la guardia alta, mentón protegido y desplazamiento constante sobre las puntas de los pies.', 'Trabaja por combinaciones limpias priorizando técnica, cadencia y exhalación en cada golpe o defensa.', 'Usa el minuto de descanso entre rounds para regular la respiración nasal.'],
+          cuidados: ['No bajes la mano contraria al golpear ni te quedes estático tras lanzar combinaciones.', 'Si sientes sobrecarga en espinillas o muñecas, ajusta la potencia o revisa el vendaje.']
+        };
+      }
+      return map[p] || {
+        pasos: ['Colócate en una postura estable con el core activado y el peso bien controlado.', 'Ejecuta todo el rango de movimiento cómodo con una fase de bajada lenta (2 s) y subida firme.', 'Respira de forma constante sin perder alineación articular.'],
+        cuidados: ['Prioriza siempre la técnica limpia sobre subir peso antes de tiempo; detente ante dolor articular agudo.']
+      };
+    }
+
+    function openExerciseDetailModal(exId) {
+      const ex = getExercise(exId); if (!ex) return;
+      const tech = getExerciseTechnique(ex);
+      const musclesSorted = Object.entries(ex.musculos_pct || {}).sort((a,b) => b[1] - a[1]);
+      const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent('tecnica ' + ex.nombre)}`;
+      const customRest = state.customRestByExercise?.[ex.id] || ex.descanso_default_seg || 90;
+      const isAv = state.avoidedExercises.includes(ex.id);
+      openModal(`<div class="space-y-3.5">
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-[10px] uppercase tracking-wider text-[#38BDF8] font-semibold">Ficha técnica · ${escapeHtml(ex.tipo)}</div>
+            <h3 class="text-sm font-bold leading-snug">${escapeHtml(ex.nombre)}</h3>
+            <p class="text-[11px] text-[#94A3B8] mt-0.5">Descanso base: ${customRest}s · Principal: ${escapeHtml(getMuscleLabel(getPrimaryMuscle(ex)))}</p>
+          </div>
+          <button type="button" data-action="close-modal" class="text-[#94A3B8] shrink-0"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <div class="card-elev p-3 space-y-2">
+          <div class="text-xs font-bold text-[#F1F5F9]">Cómo ejecutarlo</div>
+          <ol class="space-y-1.5 text-xs text-[#CBD5E1] list-decimal pl-4">
+            ${tech.pasos.map(p => `<li>${escapeHtml(p)}</li>`).join('')}
+          </ol>
+        </div>
+        <div class="bg-amber-500/10 border border-amber-500/30 rounded-xl p-3 space-y-1.5">
+          <div class="text-xs font-bold text-amber-300">Cuidados clave</div>
+          <ul class="space-y-1 text-xs text-amber-100/90 list-disc pl-4">
+            ${tech.cuidados.map(c => `<li>${escapeHtml(c)}</li>`).join('')}
+          </ul>
+        </div>
+        <div class="card-elev p-3 space-y-1.5">
+          <div class="text-[11px] font-semibold text-[#94A3B8]">Reparto muscular (100%)</div>
+          ${musclesSorted.map(([m, pct]) => `
+            <div class="flex items-center gap-2 text-xs">
+              <span class="w-36 truncate text-[#CBD5E1]">${escapeHtml(getMuscleLabel(m))}</span>
+              <div class="flex-1 h-2 bg-[#0F1217] rounded-full overflow-hidden"><div class="h-full bg-[#E63946] rounded-full" style="width:${pct}%"></div></div>
+              <span class="w-9 text-right font-mono text-[11px] text-[#F1F5F9]">${pct}%</span>
+            </div>
+          `).join('')}
+        </div>
+        <div class="flex gap-2">
+          <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="btn-accent flex-1 py-2.5 text-xs text-center">Ver técnica en YouTube ↗</a>
+          <button type="button" data-action="toggle-avoid-ex" data-id="${ex.id}" class="btn-ghost px-3 py-2.5 text-xs ${isAv ? 'text-amber-300 border-amber-500/40' : ''}">${isAv ? 'Reactivar' : '⊘ No sugerir'}</button>
+        </div>
+      </div>`);
+    }
+
+    function openEditRestModal(itemIdx) {
+      const item = state.activeSession?.items?.[itemIdx]; if (!item) return;
+      const ex = getExercise(item.ejercicio_id);
+      const cur = item.descanso_seg || ex?.descanso_default_seg || 90;
+      openModal(`<div class="space-y-3.5">
+        <div class="flex items-center justify-between">
+          <div class="min-w-0"><h3 class="text-sm font-bold">Editar tiempo de descanso</h3><p class="text-xs text-[#94A3B8] truncate">${escapeHtml(ex?.nombre || item.ejercicio_id)}</p></div>
+          <button type="button" data-action="close-modal" class="text-[#94A3B8]"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <div class="flex items-center justify-center gap-3 py-2">
+          <button type="button" data-action="rest-modal-step" data-delta="-15" class="btn-ghost px-4 py-2 text-sm font-bold">-15s</button>
+          <input type="number" id="edit-rest-val" min="15" max="360" step="15" value="${cur}" class="w-24 text-center text-xl font-mono font-extrabold">
+          <button type="button" data-action="rest-modal-step" data-delta="15" class="btn-ghost px-4 py-2 text-sm font-bold">+15s</button>
+        </div>
+        <div class="grid grid-cols-4 gap-1.5">
+          ${[45,60,90,120,150,180,210,240].map(s => `<button type="button" data-action="rest-modal-preset" data-sec="${s}" class="py-1.5 rounded-lg text-xs font-mono font-semibold bg-[#0F1217] border border-[#282E3A] text-[#CBD5E1] hover:border-[#E63946]">${s}s</button>`).join('')}
+        </div>
+        <label class="flex items-center gap-2 text-xs text-[#CBD5E1] bg-[#0F1217] p-2.5 rounded-xl border border-[#282E3A]">
+          <input type="checkbox" id="edit-rest-save-default" checked class="accent-[#E63946] w-4 h-4">
+          <span>Guardar como mi descanso predeterminado para este ejercicio</span>
+        </label>
+        <button type="button" data-action="save-edit-rest" data-idx="${itemIdx}" class="btn-accent w-full py-2.5 text-sm">Aplicar descanso</button>
+      </div>`);
+    }
+
     function openSubstituteModal(itemIdx) {
       substituteModalState = { itemIdx, query: '' };
       renderSubstituteModal();
@@ -2365,6 +2640,7 @@
             <div class="text-[10px] text-[#94A3B8]">${escapeHtml(getMuscleLabel(pm))} ${pct ? pct + '%' : ''} · ${ex.tipo}${compat ? '' : ' · Otro equipo'}${isAv ? ' · <span class="text-amber-300">Evitado</span>' : ''}</div>
           </button>
           <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-action="open-ex-detail" data-id="${ex.id}" class="px-2 py-1 rounded-lg text-[10px] border bg-[#0F1217] text-[#38BDF8] border-[#282E3A]" title="Ver técnica">?</button>
             <button type="button" data-action="toggle-avoid-ex" data-id="${ex.id}" class="px-2 py-1 rounded-lg text-[10px] border ${isAv ? 'bg-amber-500/20 text-amber-300 border-amber-500/40' : 'bg-[#0F1217] text-[#94A3B8] border-[#282E3A]'}" title="Evitar en generador">${isAv ? 'Evitado' : '⊘'}</button>
             <button type="button" data-action="ex-picker-select" data-id="${ex.id}" class="text-[11px] font-semibold text-[#E63946] px-1">${mode === 'tpl-swap' ? 'Cambiar' : '+ Añadir'}</button>
           </div>
@@ -2424,7 +2700,7 @@
         plantillaId: tpl.id, nombre: tpl.nombre, startTs: Date.now(), perfilId: profile.id,
         items: tpl.ejercicios_config.map(c => {
           const ex = getExercise(c.ejercicio_id); const isR = ex?.modo_registro === 'rounds';
-          return { ejercicio_id: c.ejercicio_id, descanso_seg: c.descanso_seg || ex?.descanso_default_seg || 90, meta_reps: c.meta_reps || '', superserie: c.superserie || '', sets: Array.from({length: c.series || 3}, () => ({ peso_kg:'', reps:'', segundos: isR ? 180 : '', rounds: isR ? 1 : 0, rpe: null, completada: false })) };
+          return { ejercicio_id: c.ejercicio_id, descanso_seg: state.customRestByExercise?.[c.ejercicio_id] || c.descanso_seg || ex?.descanso_default_seg || 90, meta_reps: c.meta_reps || '', superserie: c.superserie || '', sets: Array.from({length: c.series || 3}, () => ({ peso_kg:'', reps:'', segundos: isR ? 180 : '', rounds: isR ? 1 : 0, rpe: null, completada: false })) };
         })
       };
       state.activeTab = 'sesion_vivo'; requestWakeLock(); saveState(); render();
@@ -2666,6 +2942,7 @@
         saveState();
         if (document.getElementById('ex-picker-search')) renderExercisePickerModal();
         else if (document.getElementById('sub-search-input')) renderSubstituteModal();
+        else openExerciseDetailModal(exId);
         return;
       }
       if (act === 'sg-clear-avoided') {
@@ -2726,7 +3003,7 @@
         const avoided = new Set(state.avoidedExercises || []);
         const isPureMma = focus === 'mma' && !extras.length && sp.id === 'libre';
         const SPECIALTY_COMBAT_IDS = new Set(['flexion_cuello', 'extension_cuello_arnes', 'tib_raises']);
-        const BODYWEIGHT_HYPERTROPHY_IDS = new Set(['flexiones_lastradas', 'fondos_paralelas', 'dominadas', 'dominadas_supinas', 'puente_gluteo_unilateral', 'elevacion_piernas_colgado']);
+        const BODYWEIGHT_HYPERTROPHY_IDS = new Set(['flexiones_estandar', 'flexiones_inclinadas', 'flexiones_declinadas', 'flexiones_lastradas', 'flexiones_diamante', 'flexiones_pica', 'fondos_paralelas', 'fondos_bancos', 'dominadas', 'dominadas_supinas', 'dominadas_neutras', 'dominadas_australianas', 'puente_gluteo_unilateral', 'sentadilla_sissy', 'crunch_suelo', 'elevacion_piernas_suelo', 'elevacion_piernas_colgado']);
         const PRESS_PATTERNS = new Set(['empuje_horizontal', 'empuje_inclinado', 'empuje_vertical']);
         const PULL_PATTERNS = new Set(['traccion_vertical', 'traccion_horizontal']);
 
@@ -2913,12 +3190,47 @@
         return;
       }
       if (act === 'toggle-sound') { state.soundOn = !state.soundOn; saveState(); render(); return; }
+      if (act === 'open-ex-detail') { openExerciseDetailModal(btn.dataset.id); return; }
+      if (act === 'open-edit-rest') { openEditRestModal(parseInt(btn.dataset.idx)); return; }
+      if (act === 'rest-modal-step') {
+        const inp = document.getElementById('edit-rest-val');
+        if (inp) inp.value = Math.max(15, Math.min(360, (parseInt(inp.value) || 90) + parseInt(btn.dataset.delta)));
+        return;
+      }
+      if (act === 'rest-modal-preset') {
+        const inp = document.getElementById('edit-rest-val');
+        if (inp) inp.value = parseInt(btn.dataset.sec) || 90;
+        return;
+      }
+      if (act === 'save-edit-rest') {
+        const idx = parseInt(btn.dataset.idx);
+        const sec = Math.max(15, Math.min(360, parseInt(document.getElementById('edit-rest-val')?.value) || 90));
+        const saveDef = document.getElementById('edit-rest-save-default')?.checked;
+        if (state.activeSession?.items?.[idx]) {
+          const item = state.activeSession.items[idx];
+          item.descanso_seg = sec;
+          if (saveDef) {
+            state.customRestByExercise = state.customRestByExercise || {};
+            state.customRestByExercise[item.ejercicio_id] = sec;
+          }
+          saveState(); closeModal(); render();
+          showToast(saveDef ? `Descanso fijado en ${sec}s para siempre` : `Descanso ajustado a ${sec}s`);
+        }
+        return;
+      }
       if (act === 'open-substitute') { openSubstituteModal(parseInt(btn.dataset.idx)); return; }
       if (act === 'apply-substitute') { const idx = parseInt(btn.dataset.idx); const newEx = getExercise(btn.dataset.newid); if (newEx && state.activeSession) { state.activeSession.items[idx].ejercicio_id = newEx.id; state.activeSession.items[idx].descanso_seg = newEx.descanso_default_seg; saveState(); closeModal(); render(); } return; }
       if (act === 'toggle-set') { const item = state.activeSession.items[parseInt(btn.dataset.idx)]; const st = item.sets[parseInt(btn.dataset.sidx)]; st.completada = !st.completada; if (st.completada) { playBeep('rest'); startTimer(item.descanso_seg||90, 'Descanso entre series', 'rest'); } saveState(); render(); return; }
       if (act === 'cycle-rpe') { const st = state.activeSession.items[parseInt(btn.dataset.idx)].sets[parseInt(btn.dataset.sidx)]; const seq = [null,7,8,9,10]; st.rpe = seq[(seq.indexOf(st.rpe)+1)%seq.length]; saveState(); render(); return; }
       if (act === 'remove-set') { const item = state.activeSession.items[parseInt(btn.dataset.idx)]; if (item && item.sets.length > 1) { item.sets.pop(); saveState(); render(); } return; }
       if (act === 'add-set') { const item = state.activeSession.items[parseInt(btn.dataset.idx)]; const l = item.sets[item.sets.length-1]||{peso_kg:'',reps:'',segundos:'',rounds:0}; item.sets.push({peso_kg:l.peso_kg,reps:l.reps,segundos:l.segundos,rounds:l.rounds,rpe:null,completada:false}); saveState(); render(); return; }
+      if (act === 'move-live-ex') {
+        const i = parseInt(btn.dataset.idx), dir = parseInt(btn.dataset.dir);
+        const arr = state.activeSession?.items || [];
+        const j = i + dir;
+        if (j >= 0 && j < arr.length) { [arr[i], arr[j]] = [arr[j], arr[i]]; saveState(); render(); }
+        return;
+      }
       if (act === 'remove-live-ex') { state.activeSession.items.splice(parseInt(btn.dataset.idx), 1); saveState(); render(); return; }
       if (act === 'open-add-live-ex') { openAddLiveExModal(); return; }
       if (act === 'add-live-ex-pick') { const ex = getExercise(btn.dataset.id); if (ex && state.activeSession) { const isR = ex.modo_registro==='rounds'; state.activeSession.items.push({ ejercicio_id:ex.id, descanso_seg:ex.descanso_default_seg, superserie:'', sets:Array.from({length:3},()=>({peso_kg:'',reps:'',segundos:isR?180:'',rounds:isR?1:0,rpe:null,completada:false})) }); saveState(); closeModal(); render(); } return; }
