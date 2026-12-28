@@ -6,7 +6,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#0D0F12">
-  <title>Octágono Fit — v1.7.1</title>
+  <meta name="apple-mobile-web-app-title" content="OctoFit">
+  <title>OctoFit — v1.8</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -115,6 +116,87 @@
       .brand-name {font-size:12px; gap:4px}
       #btn-header-profile {max-width:31%}
     }
+    /* OctoFit 1.8 */
+    :root{--bg:#101418;--card:#192025;--card-elev:#222b32;--border:#303b43;--accent:#47dfca;--ink:#082721;--muted:#afbdca;--hot:#ff926e;--soft:color-mix(in srgb,var(--accent) 13%,var(--card))}
+    :root[data-octo="carbon"]{--bg:#090a0c;--card:#15171b;--card-elev:#202329;--border:#30333b;--accent:#ff5368;--ink:#200009}
+    :root[data-octo="noche"]{--bg:#101525;--card:#192239;--card-elev:#232f4a;--border:#344367;--accent:#91aeff;--ink:#071534}
+    :root[data-octo="coral"]{--bg:#141519;--card:#202126;--card-elev:#2a2c33;--border:#3b3c41;--accent:#ff805f;--ink:#301408}
+    body{font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;font-variant-numeric:tabular-nums}
+    .app-shell>.app-topbar{background:var(--bg);border:0;padding-bottom:10px}
+    .app-topbar .brand-name{font-size:21px;font-weight:800;letter-spacing:-.8px}
+    .app-topbar .brand-name span{font-size:10px;color:var(--muted)}
+    #header-user-sub{display:none}
+    #btn-header-profile,.bottom-nav,.toast,.floating-pill{background:var(--card);border-color:var(--border)}
+    .bottom-nav{padding-bottom:max(5px,env(safe-area-inset-bottom));backdrop-filter:none}
+    .bottom-nav .nav-btn{min-height:48px;justify-content:center;background:none!important}
+    .nav-btn span{font-size:11px}
+    [class~="text-[#E63946]"],.accent18{color:var(--accent)!important}
+    [class~="text-[#94A3B8]"]{color:var(--muted)!important}
+    [class~="bg-[#0F1217]"],[class~="bg-[#0D0F12]"]{background:var(--bg)!important}
+    [class~="bg-[#171A21]"],[class~="bg-[#1F242D]"]{background:var(--card-elev)!important}
+    [class~="bg-[#E63946]"],.btn-accent{background:var(--accent)!important;color:var(--ink)!important}
+    [class*="bg-[#E63946]/"]:not(.nav-btn){background:var(--soft)!important}
+    [class*="border-[#E63946]"]{border-color:color-mix(in srgb,var(--accent) 45%,transparent)!important}
+    [class~="border-[#282E3A]"]{border-color:var(--border)!important}
+    .app-shell input,.modal-sheet input,.modal-sheet select,.app-shell select,.modal-sheet textarea{accent-color:var(--accent);border-color:var(--border)}
+    .modal-sheet{border-radius:26px 26px 0 0;overscroll-behavior:contain}
+    .app-shell .card{border-radius:19px}
+    .o18{font-size:14px;line-height:1.4;min-width:0;overflow-wrap:anywhere}
+    .o18 h2,.title18{font-size:26px;letter-spacing:-.85px;font-weight:750;line-height:1.2}
+    .o18 h3{font-size:17px;letter-spacing:-.25px;font-weight:650}
+    .o18 small,.hint18{display:block;font-size:12px;color:var(--muted);line-height:1.48}
+    .o18 b{font-weight:650}
+    .o18 button{font-size:14px;font-weight:600;min-height:42px;touch-action:manipulation}
+    .o18 .primary18{padding:12px 17px;border-radius:13px;background:var(--accent);color:var(--ink)}
+    .o18 button:active{opacity:.74}
+    .o18 input,.o18 select,.o18 textarea{display:block;min-width:0;max-width:100%;width:100%;margin-top:5px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:10px;color-scheme:dark}
+    .o18 input[type=range]{padding:0;height:26px;border:none}
+    .o18 input[type=checkbox]{display:inline-block;width:20px;height:20px;vertical-align:middle;margin:0 7px 0 0}
+    .o18 label{display:block;color:var(--muted);font-size:13px;min-width:0}
+    .o18 label output{float:right;color:var(--text);font-weight:650}
+    .stack18{display:grid;gap:13px;grid-template-columns:minmax(0,1fr)}
+    .pair18{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .row18{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .row18>*{min-width:0}
+    .panel18{padding:16px;background:var(--card);border-radius:19px;border:1px solid var(--border)}
+    .hero18{position:relative;isolation:isolate;overflow:hidden;padding:20px;background:linear-gradient(118deg,var(--card) 40%,var(--card-elev));border-radius:22px;border:1px solid var(--border)}
+    .hero18>svg{position:absolute;z-index:-1;width:35%;right:1%;top:5%;height:90%;color:var(--accent)}
+    .hero18 h3{font-size:22px;line-height:1.2;letter-spacing:-.6px;margin:10px 0 6px;max-width:68%}
+    .hero18 .primary18{margin-top:16px}
+    .caps18{letter-spacing:1.3px;font-weight:750;font-size:11px;color:var(--accent);text-transform:uppercase}
+    .seg18{display:flex;padding:4px;gap:3px;background:var(--card-elev);border-radius:14px}
+    .seg18 button{flex:1;padding:6px 2px;border-radius:11px;color:var(--muted);font-size:12px;min-height:36px}
+    .seg18 button[aria-pressed=true]{background:var(--accent);color:var(--ink)}
+    .o18 .swatch18{border:1px solid var(--border);border-radius:14px;padding:12px;display:flex;align-items:center;gap:8px}
+    .swatch18 i,.dot18{display:inline-block;border-radius:100%;height:12px;width:12px;flex:none}
+    .o18 .swatch18[aria-pressed=true]{border-color:var(--accent);background:var(--soft)}
+    .ring18{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;flex:none;background:conic-gradient(var(--accent) var(--pct),var(--border) 0)}
+    .ring18 b{display:grid;place-items:center;background:var(--card);width:56px;height:56px;border-radius:100%}
+    .hot18{color:var(--hot)}
+    .o18 .entry18{padding:10px 0;border-top:1px solid var(--border);width:100%;text-align:left}
+    .figure18{width:100%;margin:auto;max-height:52vh;max-height:52dvh}
+    .figure18 [data-muscle]{cursor:pointer;transition:fill .15s}
+    .figure18 .picked18{stroke:white;stroke-width:1.4}
+    .o18 .zoom18{max-height:62vh;max-height:62dvh}
+    .o18 .compact18{font-size:12px;color:var(--accent);min-height:34px}
+    .track18{height:8px;border-radius:8px;overflow:hidden;display:flex;background:var(--border)}
+    .track18 i{display:block;height:100%}
+    @media(max-width:365px){.o18 .seg18 button{font-size:11px}.app-topbar .brand-name{font-size:17px}.o18 .panel18{padding:12px}}
+
+
+    .ring18.large18{width:172px;height:172px}
+    .large18>div{width:148px;height:148px;background:var(--card);border-radius:100%;display:flex;flex-direction:column;justify-content:center;align-items:center}
+    .large18 strong{font-size:34px;letter-spacing:-1px}
+    .large18 span{font-size:13px;color:var(--muted)}
+    .brand-name{gap:5px}
+    .modal-sheet .o18 input[type=date]{appearance:none;min-height:43px;max-width:100%}
+    .o18 summary{font-weight:550;cursor:pointer;padding-block:4px}
+    .o18 details[open]>summary{margin-bottom:7px}
+    .o18 button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+    .o18 input[type=number]{width:100%}
+    .modal-sheet input[type=number]{min-width:0}
+    .o18 .hot18{color:var(--hot)}
+    @media(max-width:380px){#main-view{padding-inline:12px}.o18 .row18{flex-wrap:wrap}.o18 .row18 .entry18{flex:1}.app-topbar>.flex{gap:5px}}
   </style>
 </head>
 <body>
@@ -123,14 +205,10 @@
   <div class="app-shell">
     <header class="app-topbar flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-8 h-8 rounded-xl bg-[#E63946] flex items-center justify-center shrink-0">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"></polygon>
-            <circle cx="12" cy="12" r="3"></circle>
-          </svg>
-        </div>
+        <svg class="accent18" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M12 3H21L29 11V20 M20 29H11L3 21V12 M4.5 9L9 4.5 M27.5 23L23 27.5"/></svg>
+
         <div class="min-w-0">
-          <h1 class="brand-name">OCTÁGONO FIT <span>v1.7.1</span></h1>
+          <h1 class="brand-name">OctoFit <span>v1.8</span></h1>
           <p id="header-user-sub" class="text-[11px] text-[#94A3B8] truncate">Modo local</p>
         </div>
       </div>
@@ -718,6 +796,7 @@
 
     function createBlankState() {
       return {
+        theme18:'menta',diary18:{},
         activeTab: 'hoy',
         templateFilter: 'Todas',
         librarySearch: '',
@@ -751,7 +830,7 @@
           grasa_pct: null,
           nivel_actividad: 1.58,
           formula_pref: 'mifflin',
-          vista_nutricion: 'barras' // 'barras' | 'circular'
+          vista_nutricion: 'circular' // 'barras' | 'circular'
         },
         nutriGoals: {
           kcal_objetivo: 2400,
@@ -787,6 +866,8 @@
         const raw=read17();
         if (!raw) return;
         const p = JSON.parse(raw);
+        if(Object.hasOwn(THEMES18,p.theme18))state.theme18=p.theme18;
+        if(p.diary18&&typeof p.diary18==='object')state.diary18=Object.fromEntries(Object.entries(p.diary18).filter(([k,v])=>safeId18(k)&&v?.content));
         if (p.profiles?.length) state.profiles = p.profiles;
         if (p.exercises?.length) {
           const existingExIds = new Set(p.exercises.map(e => e.id));
@@ -824,6 +905,7 @@
         if(storageFailed)return false;
         localStorage.setItem(accountKey,JSON.stringify(state.supabase));
         localStorage.setItem(localKey(), JSON.stringify({
+          theme18:state.theme18,diary18:state.diary18,
           profiles: state.profiles, exercises: state.exercises, templates: state.templates,
           sessions: state.sessions, activeSession: state.activeSession, bodyProfile: state.bodyProfile,
           nutriGoals: state.nutriGoals, foods: state.foods, combos: state.combos,
@@ -1062,6 +1144,331 @@
         });
       });
       return { totals, details };
+    }
+
+    const THEMES18={menta:['Menta','#47dfca'],carbon:['Carbón','#ff5368'],noche:['Medianoche','#91aeff'],coral:['Coral','#ff805f']};
+    const E=escapeHtml, by18=id=>document.getElementById(id);
+    const f18=()=>state.diary18;
+    function setTheme18(){
+      const id=Object.hasOwn(THEMES18,state.theme18)?state.theme18:'menta';
+      if(document.documentElement)document.documentElement.dataset.octo=id;
+      const tag=document.querySelector('meta[name=theme-color]');
+      if(tag)tag.content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+      return THEMES18[id][1];
+    }
+    function themeCard18(){
+      return `<section class="o18 stack18"><h2>Más</h2><div class="panel18 stack18"><h3>Apariencia</h3><div class="pair18">${Object.entries(THEMES18).map(([id,[name,color]])=>`<button class="swatch18" data-action="theme18" data-id="${id}" aria-pressed="${state.theme18===id}"><i style="background:${color}"></i>${name}${state.theme18===id?' ✓':''}</button>`).join('')}</div><small>Tema guardado en este dispositivo para tu perfil.</small></div></section>`;
+    }
+    const safeId18=k=>typeof k==='string'&&/^(act|well|energy|skip|pref)-[a-z0-9-]{1,100}$/i.test(k);
+    function record18(id,content){
+      const old=f18()[id];f18()[id]={content,rev:Math.max(Date.now(),(old?.rev||0)+1),pending:true};
+    }
+    function commit18(msg){
+      if(!saveState()){showToast('Sin espacio para guardar. Exporta tu respaldo.');return}
+      closeModal();render();showToast(msg);if(state.supabase.userId)sync17();
+    }
+    async function diarySync18(uid,pages,api,guard){
+      const table='octofit_diario';
+      function merge(rows){
+        guard();
+        for(const r of rows){
+          if(!safeId18(r.id)||r.user_id!==uid||!r.contenido||typeof r.contenido!=='object'||!Number.isSafeInteger(r.revision))continue;
+          const item=f18()[r.id];
+          if(!item||r.revision>item.rev)f18()[r.id]={rev:r.revision,content:r.contenido,pending:false};
+        }
+      }
+      merge(await pages(table,'user_id=eq.'+encodeURIComponent(uid)));
+      const dirty=Object.entries(f18()).filter(([k,v])=>safeId18(k)&&v.pending);
+      for(let i=0;i<dirty.length;i+=60){
+        const rows=dirty.slice(i,i+60).map(([id,v])=>({user_id:uid,id,revision:v.rev,contenido:v.content}));
+        const sent=await api(table+'?on_conflict=user_id,id',rows);
+        merge(sent);
+        if(sent.length!==rows.length)throw Error('Diario incompleto');
+        for(const r of sent)if(f18()[r.id]?.rev===r.revision)f18()[r.id].pending=false;
+      }
+      if(!saveState())throw Error('No se pudo guardar el diario');
+    }
+    // MET de referencia del Compendio 2024. Las disciplinas sin código directo usan aproximaciones.
+    const sport18={
+      mma:['MMA general',7.3,'hombro_ant abdomen cuadriceps dorsales gluteos'],
+      k1:['Kickboxing / K1',7.3,'hombro_ant abdomen oblicuos cuadriceps pantorrillas'],
+      muay:['Muay Thai',7.3,'cuello hombro_ant oblicuos cuadriceps pantorrillas'],
+      box:['Boxeo técnico',5.3,'hombro_ant triceps oblicuos pantorrillas'],
+      saco:['Saco',5.8,'hombro_ant triceps oblicuos pantorrillas'],
+      spar:['Sparring',7.8,'hombro_ant oblicuos abdomen pantorrillas'],
+      lucha:['Lucha',6,'dorsales espalda_alta antebrazo abdomen cuadriceps'],
+      suelo:['Jiu-jitsu / Grappling',6,'dorsales biceps antebrazo cuello abdomen'],
+      tecnica:['Técnica / Sombra',5.3,'hombro_ant oblicuos pantorrillas'],
+      gym:['Fuerza / Hipertrofia',3.5,''],
+      funcional:['Funcional / Circuito',5,''],
+      cal:['Calistenia',3,''],
+      hiit:['Intervalos / HIIT',7.5,''],
+      movilidad:['Movilidad',2.3,''],
+      andar:['Caminata',3.8,'pantorrillas'],
+      correr:['Trote',7.5,'cuadriceps pantorrillas isquiotibiales'],
+      bici:['Bicicleta',6.8,'cuadriceps gluteos'],
+      nadar:['Natación',5.8,'dorsales hombro_ant'],
+      futbol:['Fútbol recreativo',7,'cuadriceps pantorrillas isquiotibiales'],
+      cerro:['Senderismo',6,'cuadriceps pantorrillas gluteos'],
+      cuerda:['Salto de cuerda',8.3,'pantorrillas']
+    };
+    const isSport18=x=>Object.hasOwn(sport18,x);
+    const kinds18={general:'Sesión general',tecnica:'Técnica suave',saco:'Técnica y saco',spar:'Sparring',intenso:'Fuerza intensa'};
+    const weight18=day=>Number([...state.weightLogs].filter(x=>x.fecha_dia<=day).sort((a,b)=>b.fecha_dia.localeCompare(a.fecha_dia))[0]?.peso_kg||state.bodyProfile.peso_base_kg||75);
+    function energy18(x){
+      const met=({tecnica:5.3,saco:5.8,spar:7.8,intenso:6})[x.kind]||sport18[x.sport]?.[1]||1;
+      return Math.max(0,Math.round((met-1)*.0175*x.kg*(x.minutes-x.rest)))||0;
+    }
+    function activities18(day){
+      return Object.entries(f18()).filter(([id,v])=>id.startsWith('act-')&&isSport18(v.content?.sport)&&(!day||day===v.content.day)).map(([id,v])=>({...v.content,id}));
+    }
+    function wellness18(day=todayISO()){return f18()['well-'+day]?.content}
+    const sessionDay18=s=>todayISO(new Date(s.fecha));
+    const energyId18=s=>'energy-'+Date.parse(s.fecha);
+    function auto18(s){
+      const day=sessionDay18(s),key=energyId18(s),rec=f18()[key]?.content;
+      if(rec)return rec;
+      const kg=weight18(day),duration=Math.max(0,Number(s.duracion_seg)||0)/60;
+      const sets=(s.series||[]).filter(x=>x.completada);
+      let seconds=0,kcal=0,strength=0;
+      for(const x of sets){
+        const ex=getExercise(x.ejercicio_id);
+        if(ex?.tipo==='mma'||ex?.modo_registro==='rounds'){
+          const sec=Number(x.segundos)||0;
+          const code=({mma_saco_boxeo:'saco',mma_saco_patadas:'k1',mma_sombra:'tecnica',mma_grappling:'suelo',mma_sparring:'spar',salto_cuerda_mma:'cuerda',burpees_sprawl:'hiit'})[x.ejercicio_id]||'mma';
+          kcal+=(sport18[code][1]-1)*.0175*kg*sec/60;seconds+=sec;
+        }else strength++;
+      }
+      // Series de fuerza: tramo de sesión incluyendo pausas normales, con límite ante temporizadores olvidados.
+      const block=Math.min(Math.max(0,duration-seconds/60),strength*4);
+      return {day,kg,kcal:Math.round(kcal+block*.0175*kg*2.5)};
+    }
+    function budget18(day){
+      const entries=activities18(day),sessions=state.sessions.filter(s=>sessionDay18(s)===day);
+      const logged=sessions.reduce((n,s)=>n+auto18(s).kcal,0)+entries.filter(x=>!x.plan).reduce((n,x)=>n+energy18(x),0);
+      const planned=entries.filter(x=>x.plan).reduce((n,x)=>n+energy18(x),0);
+      const p=f18()['pref-budget']?.content||{};
+      const dynamic=p.dynamic===true&&Number.isFinite(p.base)&&p.base>0;
+      const base=dynamic?p.base:state.nutriGoals.kcal_objetivo;
+      const goal=base+(dynamic?logged:0);
+      return {entries,sessions,logged,planned,base,goal,dynamic};
+    }
+    const seg18=(name,dict,active)=>`<div class="seg18">${Object.entries(dict).map(([id,label])=>`<button data-action="${name}" data-id="${id}" aria-pressed="${active===id}">${label}</button>`).join('')}</div>`;
+    const close18=t=>`<div class="row18"><h2>${t}</h2><button class="compact18" data-action="close-modal">Cerrar</button></div>`;
+    const slider18=(key,label,v,min=0)=>`<label>${label}<output>${v}/10</output><input type="range" data-rating="1" id="${key}" min="${min}" max="10" step="1" value="${v}"></label>`;
+    const num18=(key,label,v,min,max,step=1)=>`<label>${label}<input type="number" inputmode="${step===1?'numeric':'decimal'}" id="${key}" min="${min}" max="${max}" step="${step}" required value="${Number(v)}"></label>`;
+    function dynamic18(){
+      const current=f18()['pref-budget']?.content;
+      const suggested=computeRecommendedMacros({...state.bodyProfile,nivel_actividad:1.3},state.nutriGoals.objetivo_tipo).kcal;
+      openModal(`<div class="o18 stack18">${close18('Meta dinámica')}
+        <p>Indica tu meta para un día sin deporte. Debe incluir tu actividad cotidiana y el ajuste por tu objetivo.</p>
+        ${num18('base18','Base sin entrenamiento · kcal',current?.base||suggested,1,20000)}
+        <small>Referencia del perfil · ${suggested} kcal con factor 1,30. Revisa tu peso, edad y talla en Más antes de usarla. Tu meta clásica se conserva.</small>
+        <div class="panel18">Base + actividad neta registrada = meta del día</div>
+        <small>Los planes solo cambian la proyección. Las metas de macros se mantienen. Son estimaciones, especialmente en jornadas largas o mixtas.</small>
+        <button class="primary18" data-action="savebase18">Activar modo dinámico</button></div>`);
+    }
+    function actForm18(id='',day=todayISO(),finish=false){
+      const old=f18()[id]?.content||{}, sport=old.sport||'mma';
+      const existing=!!old.sport,plan=finish?false:(old.plan??(day>todayISO()));
+      day=old.day||day;
+      const options=(dict,val)=>Object.entries(dict).map(([i,l])=>`<option value="${i}" ${val===i?'selected':''}>${Array.isArray(l)?l[0]:l}</option>`).join('');
+      openModal(`<div class="o18 stack18">${close18(finish?'Completar plan':existing?'Editar actividad':'Registrar actividad')}
+        <label>Disciplina<select id="sport18">${options(sport18,sport)}</select></label>
+        <div class="pair18"><label>Fecha<input type="date" id="date18" required value="${E(day)}"></label><label>Estado<select id="plan18"><option value="done">Realizada</option><option value="plan" ${plan?'selected':''}>Prevista</option></select></label></div>
+        <div class="pair18">${num18('min18','Total · min',old.minutes||60,1,1440)}${num18('rest18','Descansos · min',old.rest??10,0,1439)}</div>
+        ${slider18('eff18','Esfuerzo percibido',old.rpe||6,1)}
+        <label>Tipo de sesión<select id="kind18">${options(kinds18,old.kind)}</select></label>
+        <details><summary>Detalles y peso de referencia</summary><div class="stack18" style="margin-top:12px">
+        ${num18('kg18','Peso · kg',old.kg||weight18(day),1,500,.1)}
+        <label>Zona principal opcional<select id="mus18"><option value="">Según disciplina</option>${MUSCLES.map(m=>`<option value="${m.id}" ${old.mus===m.id?'selected':''}>${E(m.label)}</option>`).join('')}</select></label>
+        <label>Notas<textarea maxlength="350" id="notes18">${E(old.notes||'')}</textarea></label></div></details>
+        <div id="estimate18" class="panel18"></div>
+        <small>El esfuerzo orienta el mapa de carga. Para una clase con sparring y técnica, registra cada bloque por separado si conoces los minutos. Para las kcal usamos la actividad, su tipo, los minutos activos y el peso. Evita registrar aquí una rutina ya guardada.</small>
+        <button class="primary18" data-action="saveact18" data-id="${E(id)}">Guardar actividad</button>
+        ${existing?`<button class="hot18" data-action="remove18" data-id="${E(id)}">Eliminar registro</button>`:''}</div>`);
+      refresh18();
+    }
+    function inputs18(){
+      const value=k=>by18(k+'18').value;
+      return {sport:value('sport'),day:value('date'),plan:value('plan')==='plan',minutes:+value('min'),rest:+value('rest'),kg:+value('kg'),mus:value('mus'),kind:value('kind'),notes:value('notes').slice(0,350),rpe:+value('eff')};
+    }
+    function refresh18(){
+      const x=inputs18();
+      const combat=['mma','k1','muay','box','saco','spar','lucha','suelo','tecnica'].includes(x.sport);
+      for(const opt of by18('kind18').options)opt.disabled=opt.value!=='general'&&(opt.value==='intenso'?x.sport!=='gym':!combat);
+      if(by18('kind18').selectedOptions[0]?.disabled){by18('kind18').value='general';x.kind='general'}
+      by18('estimate18').textContent=x.minutes>x.rest&&x.rest>=0&&x.kg>0?`≈ ${energy18(x)} kcal activas · ${x.minutes-x.rest} min · ${x.kg} kg`:'Revisa duración, descansos y peso';
+    }
+    function wellForm18(){
+      const w=wellness18()||{};
+      openModal(`<div class="o18 stack18">${close18('¿Cómo te sientes?')}<small>Opcional · Hoy</small>
+        ${num18('sleep18','Horas de sueño',w.sleep??8,0,24,.25)}
+        ${slider18('power18','Energía',w.power??7)}${slider18('tired18','Fatiga general',w.tired??4)}${slider18('sore18','Dolor muscular',w.sore??2)}
+        <label>Molestias o comentarios<textarea id="ache18" maxlength="300" placeholder="Ej. hombro derecho">${E(w.ache||'')}</textarea></label>
+        <button class="primary18" data-action="wellSave18">Guardar</button>
+        <button data-action="close-modal">Omitir por hoy</button></div>`);
+    }
+    // Registro de fuerza y fatiga: la actividad externa no genera series ficticias.
+    function muscleStats18(days){
+      const stats=Object.fromEntries(MUSCLES.map(m=>[m.id,{stim:0,fat:0,direct:0,indirect:0,rounds:0,minutes:0,last:0,items:new Set()}]));
+      const now=Date.now(),start=new Date();start.setHours(0,0,0,0);start.setDate(start.getDate()-days+1);
+      function contribute(m,ts,name,amount,kind,units){
+        const a=stats[m];if(!a||ts<+start||ts>now||!Number.isFinite(ts))return;
+        if(kind==='direct'||kind==='indirect')a.stim+=amount;
+        a[kind]+=units;a.fat+=amount*Math.pow(.5,(now-ts)/129600000);
+        a.last=Math.max(a.last,ts);a.items.add(name);
+      }
+      for(const s of state.sessions){
+        const ts=Date.parse(s.fecha);
+        if(ts<+start)continue;
+        for(const r of s.series||[]){
+          if(!r.completada)continue;
+          const e=getExercise(r.ejercicio_id);if(!e)continue;
+          const combat=e.tipo==='mma'||e.modo_registro==='rounds';
+          const peak=Math.max(1,...Object.values(e.musculos_pct));
+          for(const [m,p] of Object.entries(e.musculos_pct)){
+            const factor= combat ? Math.max(1,r.segundos||180)/180 : 1;
+            contribute(m,ts,e.nombre,p/peak*factor*(.6+.05*(Number(r.rpe)||8)),combat?'rounds':p===peak?'direct':'indirect',1);
+          }
+        }
+      }
+      for(const x of activities18()){
+        if(x.plan)continue;
+        const ts=Math.min(now,Date.parse(x.day+'T'+(x.time||'12:00:00'))),min=x.minutes-x.rest;
+        const areas=x.mus?[x.mus]:sport18[x.sport][2].split(' ');
+        if(x.day>todayISO())continue;
+        for(const m of areas)contribute(m,ts,sport18[x.sport][0],min*x.rpe/120,'minutes',min);
+      }
+      return stats;
+    }
+    // Media figura dibujada en coordenadas locales y reflejada alrededor de la columna.
+    function athlete18(back,zone){
+      const path=(id,d)=>`<path ${id?`data-muscle="${id}" class="${state.selectedMuscle===id?'picked18':''}" fill="url(#tone${zone(id)})"`:'fill="url(#tone0)"'} d="${d}"/>`;
+      const muscle=(id,d)=>path(id,d),skin=d=>path('',d);
+      const half=[
+        skin('M0 7 C12 7 17 14 16 27 L17 28 Q18 37 14 37 Q10 49 0 51'),
+        muscle('cuello','M0 51 Q6 50 11 43 L12 55 Q17 60 31 64 L9 73 L0 67Z'),
+        skin('M0 62 Q28 62 47 71 L43 103 Q27 135 31 153 L37 173 L32 202 L0 212Z'),
+        muscle(back?'hombro_post':'hombro_ant','M30 66 C45 60 56 73 56 91 C49 86 44 91 39 97 Q36 78 30 66Z'),
+        muscle('hombro_lat','M48 69 Q64 74 61 106 Q56 99 46 97 Q57 86 48 69Z'),
+        muscle(back?'triceps':'biceps','M45 96 C62 90 61 113 63 129 L56 136 Q43 122 45 96Z'),
+        muscle(back?'biceps':'triceps','M44 100 Q42 119 56 135 L50 136 Q38 120 44 100Z'),
+        muscle('antebrazo','M51 134 Q57 139 63 128 C73 138 69 151 76 170 L68 174 Q54 154 51 134Z'),
+        skin('M68 174 L76 170 L82 181 L84 196 Q82 201 79 195 L75 186 L74 190 Q71 191 71 185Z'),
+        skin('M8 203 L35 203 Q44 220 32 266 L31 279 Q39 302 28 343 L27 354 L15 354 L14 322 L12 277Z'),
+        skin('M15 350 L27 350 Q28 359 36 366 Q38 370 34 372 L16 372 Q10 372 13 363Z')
+      ];
+      if(!back){
+        half.push(muscle('pectoral','M1 71 Q14 65 30 69 L42 91 C38 107 13 110 1 102Z'),
+          muscle('oblicuos','M18 108 Q31 106 39 98 Q27 131 31 157 L17 169 Q21 137 18 108Z'),
+          muscle('oblicuos','M21 113 L34 106 L30 121 L21 127Z'),
+          muscle('abdomen','M1 106 Q9 109 17 108 L18 124 Q9 121 1 125Z'),
+          muscle('abdomen','M1 127 Q11 124 18 126 L17 142 Q8 138 1 142Z'),
+          muscle('abdomen','M1 144 Q9 141 17 144 L15 158 L1 160Z'),
+          muscle('abdomen','M1 162 L15 160 Q10 182 1 183Z'),
+          muscle('cuadriceps','M6 201 L22 196 Q29 222 23 255 Q9 246 6 201Z'),
+          muscle('cuadriceps','M23 197 L35 191 Q46 226 30 263 L24 253 Q33 226 23 197Z'),
+          muscle('cuadriceps','M6 209 Q10 242 23 254 L19 267 Q9 263 6 209Z'),
+          muscle('tibial','M27 278 Q40 290 26 344 L22 332Z'),
+          muscle('pantorrillas','M14 277 Q24 284 17 326 Q7 300 14 277Z'));
+      }else{
+        half.push(muscle('espalda_alta','M0 49 L11 55 L35 66 Q22 76 18 96 L1 120Z'),
+          muscle('espalda_alta','M32 70 L43 94 Q29 104 19 96Z'),
+          muscle('dorsales','M17 98 Q27 104 43 95 C36 115 28 134 25 147 L9 128Z'),
+          muscle('lumbares','M1 121 L14 104 Q7 138 26 147 L27 158 L1 171Z'),
+          muscle('gluteos','M1 172 Q17 158 30 160 C43 175 41 201 24 204 Q6 208 1 200Z'),
+          muscle('isquiotibiales','M5 205 Q14 211 22 209 L17 257 L11 269Z'),
+          muscle('isquiotibiales','M23 209 Q33 206 38 198 Q43 235 30 267 L20 252Z'),
+          muscle('pantorrillas','M19 273 C10 282 7 307 20 317 Q27 298 19 273Z'),
+          muscle('pantorrillas','M22 273 Q37 274 34 303 L27 317 Q24 287 22 273Z'));
+      }
+      const shorts=back?'<path pointer-events="none" fill="#232e3d" d="M0 201 Q20 212 39 194 L39 204 L9 210 L0 205Z"/><path pointer-events="none" fill="none" stroke="#738492" d="M1 172 Q17 158 30 160"/>':`<path fill="#303b49" d="M0 178 L34 165 Q39 173 39 199 L12 207 L0 200Z"/>`;
+      return `<g stroke="#12191f" stroke-linejoin="round" stroke-width="1.15">${[1,-1].map(k=>`<g transform="scale(${k},1)">${half.join('')}${shorts}</g>`).join('')}</g>`;
+    }
+    function map18(){
+      const mode=state.mapMode||'stim',days=state.mapDays||7,zoom=state.mapZoom||'both',stats=muscleStats18(days);
+      const ref=Math.max(1,...Object.values(stats).map(x=>x.stim));
+      const palette=['#66747f','#66cfbd','#fd986b','#ff6069'];
+      function zone(m){
+        const a=stats[m],v=mode==='fat'?a.fat:mode==='balance'?a.stim/ref*10:a.stim;
+        return v<.1?0:v<3?1:v<7?2:3;
+      }
+      const sel=state.selectedMuscle,a=stats[sel];
+      const labels=mode==='balance'?['Sin carga','Menor','Media','Mayor']:['Sin carga','Baja','Media','Alta'];
+      const info=mode==='fat'?'Carga residual estimada. Su peso se reduce a la mitad cada 36 h como referencia visual, sin medir tu recuperación real.':mode==='balance'?'Compara el estímulo de cada zona con la más trabajada del periodo. No todas necesitan el mismo volumen.':'Series ponderadas según participación y esfuerzo. El combate y las actividades externas se muestran en Recuperación.';
+      return `<section class="o18 stack18"><h2>Mapa muscular</h2>
+        ${seg18('mapMode18',{stim:'Estímulo',fat:'Recuperación',balance:'Balance'},mode)}
+        <div class="row18"><select style="width:auto;margin:0" aria-label="Periodo del mapa" id="days18">${[1,3,7,14,30].map(n=>`<option value="${n}" ${days===n?'selected':''}>${n===1?'Hoy':'Últimos '+n+' días'}</option>`).join('')}</select>
+        <button data-action="zoom18" data-id="${zoom==='both'?'front':'both'}" class="compact18">${zoom==='both'?'Ampliar ↗':'Ver ambas'}</button></div>
+        <svg class="figure18 ${zoom==='both'?'':'zoom18'}" viewBox="0 0 ${zoom==='both'?362:180} 380" role="group" aria-label="Toca una zona muscular"><defs>${palette.map((c,i)=>`<linearGradient id="tone${i}" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="${c}"/><stop offset=".62" stop-color="${c}" stop-opacity=".88"/><stop offset="1" stop-color="${c}" stop-opacity=".52"/></linearGradient>`).join('')}</defs>
+        ${zoom==='back'?'':`<g transform="translate(90 0)">${athlete18(false,zone)}</g>`}
+        ${zoom==='front'?'':`<g transform="translate(${zoom==='both'?272:90} 0)">${athlete18(true,zone)}</g>`}</svg>
+        ${seg18('zoom18',{front:'Frente',both:'Ambas',back:'Espalda'},zoom)}
+        <div class="row18">${labels.map((l,i)=>`<small><i class="dot18" style="background:${palette[i]}"></i> ${l}</small>`).join('')}</div>
+        <div class="panel18 stack18"><select aria-label="Seleccionar músculo" id="select18"><option value="">Toca o elige una zona</option>${MUSCLES.map(m=>`<option value="${m.id}" ${sel===m.id?'selected':''}>${E(m.label)}</option>`).join('')}</select>
+        ${a?`<h3>${E(getMuscleLabel(sel))} · ${labels[zone(sel)]}</h3>
+          <div>Fuerza · ${a.direct} series directas y ${a.indirect} indirectas</div><div>Combate y acondicionamiento · ${a.rounds} bloques</div><div>Actividad externa · ${a.minutes} min</div>
+          <small>${a.last?'Último registro · '+new Date(a.last).toLocaleDateString('es-PE'):'Sin registros del periodo'}</small>
+          ${[...a.items].map(t=>`<small>• ${E(t)}</small>`).join('')}`:''}
+          <small>${info}</small></div></section>`;
+    }
+    function home18(){
+      const {tpl}=getNextRecommendedTemplate(),profile=getActiveProfile(),on=state.activeSession;
+      const ok=tpl&&tpl.ejercicios_config.every(c=>getExercise(c.ejercicio_id)&&isExerciseCompatible(getExercise(c.ejercicio_id),profile));
+      const name=state.bodyProfile.nombre?.trim().split(/\s+/)[0];
+      const day=todayISO(),b=budget18(day),food=Math.round(getDailyNutritionTotals(day).kcal),w=wellness18();
+      const pct=Math.min(100,Math.round(100*food/Math.max(1,b.goal)));
+      const todayText=new Date().toLocaleDateString('es-PE',{weekday:'long',day:'numeric',month:'long'});
+      return `<div class="o18 stack18">
+        <div><h2>${name?'Hola, '+E(name):'Tu día'}</h2><small style="margin-top:5px">${todayText.charAt(0).toUpperCase()+todayText.slice(1)}</small></div>
+        <div class="hero18">
+          <svg viewBox="0 0 120 150" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <g stroke-opacity=".25">${[53,45,37].map(r=>`<path d="M60 75 m0 -${r} l${r*.707} ${r*.293} ${r*.293} ${r*.707} -${r*.293} ${r*.707} -${r*.707} ${r*.293} -${r*.707} -${r*.293} -${r*.293} -${r*.707} ${r*.293} -${r*.707}Z"/>`).join('')}</g>
+            <g transform="rotate(-36 60 75)" fill="var(--card)" stroke-linejoin="round" stroke-width="2.5">
+              <rect x="9" y="71" width="102" height="8" rx="3"/>${[15,26,82,93].map((x,i)=>`<rect x="${x}" y="${i===1||i===2?43:53}" width="11" height="${i===1||i===2?64:44}" rx="4"/>`).join('')}</g>
+          </svg>
+          <div class="caps18">${on?'En curso':'Sesión de hoy'}</div>
+          <h3>${E(on?.nombre||(ok?tpl.nombre:'Arma tu rutina'))}</h3>
+          <small style="max-width:65%">${on?on.items.length+' ejercicios':ok?tpl.ejercicios_config.length+' ejercicios · '+E(tpl.etiqueta):'Según tu tiempo y equipo'}</small>
+          <button class="primary18" data-action="${on?'goto-tab':ok?'start-tpl':'open-smart-gen'}" data-tab="sesion_vivo" data-id="${E(tpl?.id||'')}">▷ &nbsp;${on?'Continuar':ok?'Empezar':'Generar'}</button>
+        </div>
+        ${ok&&!on?'<button class="compact18" data-action="open-smart-gen">Generar otra rutina con mi equipo</button>':''}
+        <button class="panel18 row18" data-action="act18"><span>⊕ &nbsp; Registrar actividad</span><span class="accent18">›</span></button>
+        ${b.entries.filter(x=>x.plan).map(x=>`<button class="row18 panel18" data-action="done18" data-id="${x.id}"><span>${sport18[x.sport][0]} · ${x.minutes} min</span><span class="accent18">Completar</span></button>`).join('')}
+        <button data-action="todayFood18" class="panel18 row18" style="justify-content:flex-start;gap:18px;text-align:left"><div class="ring18" style="--pct:${pct}%"><b>${pct}%</b></div><div><small>Nutrición · ${b.dynamic?'Dinámico':'Clásico'}</small><h3>${food} / ${b.goal} kcal</h3><small>${Math.abs(b.goal-food)} kcal ${food>b.goal?'sobre la meta':'restantes'}</small></div></button>
+        <button data-action="well18" class="panel18 row18" style="text-align:left"><div>☾ &nbsp; ${w?'Tu recuperación':'¿Cómo te sientes?'}${w?`<small>${w.sleep} h de sueño · Energía ${w.power}/10 · Fatiga ${w.tired}/10</small>`:''}</div><span class="accent18">›</span></button>
+        <button class="row18 panel18" data-action="goto-tab" data-tab="progreso"><span>Mapa muscular</span><span class="accent18">Explorar ›</span></button>
+      </div>`;
+    }
+    function log18(x){
+      return `<div class="row18"><button class="row18 entry18" data-action="act18" data-id="${x.id}"><span>${sport18[x.sport][0]}<small>${E(x.day)} · ${x.minutes} min · ${x.plan?'Prevista':'Esfuerzo '+x.rpe+'/10'}</small></span><span class="hot18">≈ ${energy18(x)} kcal</span></button>
+      ${x.plan?`<button class="compact18" data-action="done18" data-id="${x.id}">Completar</button>`:''}</div>`;
+    }
+    function energyCard18(day,b){
+      const sum=b.planned+b.logged;
+      return `<section class="o18 panel18 stack18"><div class="row18"><h3>Actividad del día</h3><button class="compact18" data-action="act18" data-day="${day}">＋ Registrar</button></div>
+        <div class="row18"><span>Registrada</span><b class="hot18">≈ ${b.logged} kcal</b></div>
+        <div class="track18"><i style="background:var(--hot);width:${100*b.logged/Math.max(1,sum)}%"></i><i style="background:#647481;width:${100*b.planned/Math.max(1,sum)}%"></i></div>
+        <div class="row18"><span>Prevista pendiente</span><b>≈ ${b.planned} kcal</b></div>
+        <small>${b.dynamic?`Base ${b.base} + registradas ${b.logged} = ${b.goal} kcal. Proyección si completas los planes: ${b.goal+ b.planned} kcal.`:'Tu meta clásica ya contempla la actividad habitual. El gasto se muestra como referencia.'}</small>
+        ${b.dynamic?'<button class="compact18" data-action="setbase18">Ajustar base sin entrenamiento</button>':''}
+        <details ${sum?'open':''}><summary>Desglose · toca para editar</summary>
+          ${b.entries.map(log18).join('')}
+          ${b.sessions.map(s=>`<button class="entry18 row18" data-action="correct18" data-id="${energyId18(s)}"><span>${E(s.plantilla_nombre)}<small>Rutina · ${Math.round(s.duracion_seg/60)} min</small></span><span>≈ ${auto18(s).kcal} kcal</span></button>`).join('')||(!b.entries.length?'<small>Aún no hay actividad.</small>':'')}
+        </details>
+        <details><summary>Cómo se estima el gasto</summary><small>Gasto adicional aproximado = (MET − 1) × 0,0175 × kg × minutos activos. Las clases mixtas usan actividades similares como referencia. La escala de esfuerzo no mide las kcal. Se excluyen las pausas declaradas. Las rutinas usan los segundos de los rounds y un tramo de pesas a 3,5 MET limitado a 4 min por serie completada, con pausas incluidas. Puedes corregir la cifra o ponerla en cero. La barra compara lo realizado con lo previsto, sin objetivo de quema.</small><a class="accent18" href="https://pacompendium.com/" target="_blank" rel="noopener">Compendio de actividades físicas ↗</a></details>
+      </section>`;
+    }
+    function history18(){
+      const records=activities18().sort((a,b)=>b.day.localeCompare(a.day));
+      const days=Object.keys(f18()).filter(k=>k.startsWith('well-')).sort().reverse();
+      return `<section class="panel18 o18 stack18"><details><summary>Actividades y planes · ${records.length}</summary><div style="max-height:340px;overflow:auto">${records.map(log18).join('')||'<small>Registra una actividad desde Hoy.</small>'}</div></details>
+      <details><summary>Recuperación diaria · ${days.length}</summary><div style="max-height:320px;overflow:auto">${days.map(k=>{const x=f18()[k].content;return `<div class="entry18">${E(k.slice(5))} · ${Number(x.sleep)} h de sueño<small>Energía ${Number(x.power)} · Fatiga ${Number(x.tired)} · Dolor ${Number(x.sore)} /10</small><small>${E(x.ache)}</small></div>`}).join('')||'<small>Aún sin registros.</small>'}</div></details></section>`;
+    }
+    function planLink18(){
+      const plans=activities18(todayISO()).filter(x=>x.plan);
+      return plans.length?`<label class="o18">¿Corresponde a un plan de hoy?<select id="link18"><option value="">Sesión independiente</option>${plans.map(x=>`<option value="${x.id}">${sport18[x.sport][0]} · ${x.minutes} min</option>`).join('')}</select></label>`:'';
     }
 
     function getHeatColor(eff) {
@@ -1317,8 +1724,13 @@
           if(rows.length&&(await api('series_registradas?on_conflict=id',rows)).length!==rows.length)throw Error('Series sin confirmar');
           guard();s.synced=true;saveState();
         }
-        status17('Historial sincronizado · '+state.sessions.length+(state.sessions.length===1?' sesión':' sesiones'));
-        if(['mas','progreso','hoy'].includes(state.activeTab)&&!document.querySelector('#modal-root *'))render();
+        try{
+          await diarySync18(uid,pages,api,guard);guard();
+          status17('Historial y diario sincronizados · '+state.sessions.length+(state.sessions.length===1?' sesión':' sesiones'));
+        }catch(err){
+          guard();status17('Entrenamientos sincronizados · Diario local pendiente. Revisa la Etapa 7 · '+err.message);
+        }
+        if(['nutricion','entrenar','mas','progreso','hoy'].includes(state.activeTab)&&!document.querySelector('#modal-root *'))render();
         try{
           const foods=await pages('alimentos','or=(user_id.is.null,user_id.eq.'+uid+')');guard();
           const byId=new Map(state.foods.map(f=>[f.id,f]));
@@ -1331,22 +1743,6 @@
         const again=busy.again;busy=false;if(again)sync17();
       }
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     // =========================================================================
     // 7. RENDER PRINCIPAL + CHARTS
@@ -1377,6 +1773,7 @@
     }
 
     function render() {
+      setTheme18();
       const profile = getActiveProfile();
       document.getElementById('header-profile-name').textContent = profile ? profile.nombre : 'Sin perfil';
       const userSub = document.getElementById('header-user-sub');
@@ -1427,12 +1824,12 @@
               datasets: [{
                 label: '1RM estimado (kg)',
                 data: pts.map(p => p.rm),
-                borderColor: '#E63946',
+                borderColor: THEMES18[state.theme18][1],
                 backgroundColor: 'rgba(230,57,70,0.16)',
                 fill: true,
                 tension: 0.3,
                 pointRadius: 3.5,
-                pointBackgroundColor: '#E63946'
+                pointBackgroundColor: THEMES18[state.theme18][1]
               }]
             },
             options: {
@@ -1477,78 +1874,7 @@
     }
 
     // --- VISTA 1: HOY ---
-    function renderHoyView() {
-      const profile = getActiveProfile();
-      const { tpl, reason } = getNextRecommendedTemplate();
-      const { totals } = computeMuscleLoad(7);
-      const sortedMuscles = [...MUSCLES].sort((a, b) => totals[b.id] - totals[a.id]);
-      const loadedTop = sortedMuscles.filter(m => totals[m.id] > 0.1).slice(0, 3);
-      const freshTop = sortedMuscles.filter(m => totals[m.id] <= 0.1).slice(0, 4);
-      const incompatibleCount = tpl ? tpl.ejercicios_config.filter(c => !isExerciseCompatible(getExercise(c.ejercicio_id), profile)).length : 0;
-
-      const todayNutri = getDailyNutritionTotals(todayISO());
-      const g = state.nutriGoals;
-      const kcalRem = Math.round(g.kcal_objetivo - todayNutri.kcal);
-      const kcalPct = Math.min(100, Math.round((todayNutri.kcal / Math.max(1, g.kcal_objetivo)) * 100));
-      const wt = computeWeightTrend();
-      const bf = state.bodyProfile.grasa_pct ?? computeUSNavyBodyFat(state.bodyProfile);
-
-      return `
-        <section class="card p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#E63946]">Siguiente sesión</span>
-            <span class="text-[11px] text-[#94A3B8]">${escapeHtml(reason)}</span>
-          </div>
-          ${tpl ? `
-            <div>
-              <h2 class="text-lg font-bold">${escapeHtml(tpl.nombre)}</h2>
-              <p class="text-xs text-[#94A3B8] mt-0.5">${tpl.ejercicios_config.length} ejercicios · ${escapeHtml(tpl.etiqueta)}</p>
-            </div>
-            ${incompatibleCount > 0 ? `<div class="flex items-center gap-2 text-xs text-amber-300 bg-amber-500/10 border border-amber-500/25 rounded-xl px-3 py-2"><i data-lucide="alert-triangle" class="w-4 h-4 shrink-0"></i><span>${incompatibleCount} ejercicio(s) sustituibles en "${escapeHtml(profile.nombre)}"</span></div>` : ''}
-            <div class="flex gap-2 pt-1">
-              <button type="button" data-action="start-tpl" data-id="${tpl.id}" class="btn-accent flex-1 py-2.5 text-sm flex items-center justify-center gap-2"><i data-lucide="play" class="w-4 h-4"></i> Iniciar sesión</button>
-              <button type="button" data-action="goto-tab" data-tab="entrenar" class="btn-ghost px-3.5 py-2.5 text-xs">Cambiar</button>
-            </div>
-          ` : '<p class="text-xs text-[#94A3B8]">Crea tu primera plantilla en Entrenar.</p>'}
-        </section>
-
-        <section class="card p-4 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <div>
-              <h3 class="text-sm font-semibold">Nutrición de hoy</h3>
-              <p class="text-[11px] text-[#94A3B8] capitalize">${escapeHtml(g.objetivo_tipo)} · ${wt.latest ? wt.latest.peso_kg + ' kg' : (state.bodyProfile.peso_base_kg + ' kg base')}${bf ? ' · ' + bf + '% grasa' : ''}</p>
-            </div>
-            <button type="button" data-action="open-add-food" data-block="Almuerzo" class="btn-accent px-3 py-1.5 text-xs flex items-center gap-1"><i data-lucide="plus" class="w-3.5 h-3.5"></i> Comida</button>
-          </div>
-          <div class="flex items-baseline justify-between">
-            <div class="text-lg font-extrabold font-mono">${Math.round(todayNutri.kcal)} <span class="text-xs font-normal text-[#94A3B8]">/ ${g.kcal_objetivo} kcal</span></div>
-            <div class="text-xs font-medium ${kcalRem < 0 ? 'text-[#E63946]' : 'text-[#CBD5E1]'}">${kcalRem >= 0 ? 'Faltan ' + kcalRem : 'Exceso ' + Math.abs(kcalRem)} kcal</div>
-          </div>
-          <div class="h-2 rounded-full bg-[#0F1217] overflow-hidden"><div class="h-full rounded-full bg-[#E63946]" style="width:${kcalPct}%"></div></div>
-          <div class="flex items-center justify-between text-[11px] text-[#94A3B8]">
-            <span>Proteína: <strong class="text-emerald-400">${Math.round(todayNutri.prot)}/${g.proteina_g}g</strong></span>
-            <button type="button" data-action="goto-tab" data-tab="nutricion" class="text-[#E63946] font-medium">Abrir diario</button>
-          </div>
-        </section>
-
-        <section class="card p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="text-sm font-semibold">Semáforo muscular (7 días)</h3>
-            <button type="button" data-action="goto-tab" data-tab="progreso" class="text-xs text-[#E63946] font-medium">Ver mapa 18 zonas</button>
-          </div>
-          <div class="grid grid-cols-2 gap-2.5">
-            <div class="card-elev p-3">
-              <div class="text-[11px] text-[#94A3B8] mb-1.5">Más cargados</div>
-              ${loadedTop.length ? loadedTop.map(m => `<div class="flex items-center justify-between text-xs py-0.5"><span class="truncate pr-1">${escapeHtml(m.label)}</span><span class="font-mono font-semibold text-[#E63946]">${totals[m.id].toFixed(1)}</span></div>`).join('') : '<div class="text-xs text-[#94A3B8]">Sin carga aún esta semana</div>'}
-            </div>
-            <div class="card-elev p-3">
-              <div class="text-[11px] text-[#94A3B8] mb-1.5">Frescos para atacar</div>
-              ${freshTop.map(m => `<div class="text-xs py-0.5 text-[#CBD5E1] truncate">• ${escapeHtml(m.label)}</div>`).join('')}
-            </div>
-          </div>
-        </section>
-      `;
-    }
+    function renderHoyView(){return home18()}
 
     // --- VISTA 2: ENTRENAR ---
     function renderEntrenarView() {
@@ -1556,8 +1882,9 @@
       const filters = ['Todas', 'Hipertrofia', 'Funcional', 'MMA', 'Mixto'];
       const visibleTpls = state.templates.filter(t => state.templateFilter === 'Todas' || t.etiqueta === state.templateFilter);
       return `
+        <section class="o18 stack18"><h2>Entrenar</h2><button data-action="act18" class="row18 panel18"><span>⊕ &nbsp; Registrar actividad</span><span class="accent18">›</span></button></section>
         <div class="flex items-center justify-between gap-2">
-          <div><h2 class="text-base font-bold">Tus Plantillas</h2><p class="text-xs text-[#94A3B8]">Sin límites · ${escapeHtml(profile.nombre)}</p></div>
+          <div><h2 class="text-base font-bold">Mis plantillas</h2><p class="text-xs text-[#94A3B8]">Sin límites · ${escapeHtml(profile.nombre)}</p></div>
           <button type="button" data-action="open-new-tpl" class="btn-accent px-3 py-2 text-xs flex items-center gap-1.5 shrink-0"><i data-lucide="plus" class="w-4 h-4"></i> Nueva</button>
         </div>
         <button type="button" data-action="open-smart-gen" class="w-full card-elev p-3.5 flex items-center justify-between gap-3 border-[#E63946]/40">
@@ -1715,7 +2042,7 @@
       const dateStr = state.nutriDate;
       const isToday = dateStr === todayISO();
       const t = getDailyNutritionTotals(dateStr);
-      const g = state.nutriGoals;
+      const b=budget18(dateStr),g={...state.nutriGoals,kcal_objetivo:b.goal};
       const bp = state.bodyProfile;
       const rem = Math.round(g.kcal_objetivo - t.kcal);
       const pct = (val, target) => Math.min(100, Math.round((val / Math.max(1, target)) * 100));
@@ -1724,6 +2051,7 @@
       const isCircular = bp.vista_nutricion === 'circular';
 
       return `
+        <div class="o18 stack18"><h2>Nutrición</h2>${seg18('mode18',{classic:'Clásico',dynamic:'Dinámico'},b.dynamic?'dynamic':'classic')}</div>
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-1.5">
             <button type="button" data-action="nutri-day-shift" data-delta="-1" class="btn-ghost p-1.5"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
@@ -1738,7 +2066,7 @@
 
         <section class="card p-4 space-y-3">
           <div class="flex items-center justify-between">
-            <span class="text-[10px] uppercase tracking-wider text-[#E63946] font-semibold">${escapeHtml(g.objetivo_tipo)} · Objetivo fijo</span>
+            <span class="text-[10px] uppercase tracking-wider text-[#E63946] font-semibold">${escapeHtml(g.objetivo_tipo)} · ${b.dynamic?'Meta dinámica':'Objetivo fijo'}</span>
             <button type="button" data-action="toggle-nutri-view" class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#0F1217] border border-[#282E3A] text-[10px] font-medium text-[#CBD5E1]">
               <i data-lucide="${isCircular ? 'bar-chart-2' : 'pie-chart'}" class="w-3 h-3 text-[#E63946]"></i>
               ${isCircular ? 'Ver barras' : 'Ver circular'}
@@ -1747,8 +2075,8 @@
 
           ${isCircular ? `
             <!-- VISTA CIRCULAR / ANILLOS -->
-            <div class="flex items-center justify-around py-1 gap-3">
-              ${renderRingSVG(pct(t.kcal, g.kcal_objetivo), 112, 10, '#E63946', Math.round(t.kcal), `/ ${g.kcal_objetivo} kcal`)}
+            <div class="flex flex-col items-center py-1 gap-3">
+              <div class="ring18 large18" style="--pct:${pct(t.kcal,g.kcal_objetivo)}%"><div><strong>${Math.abs(rem)}</strong><span>${rem>=0?'kcal restantes':'kcal extra'}</span></div></div>
               <div class="grid grid-cols-3 gap-2">
                 <div class="flex flex-col items-center gap-1">
                   ${renderRingSVG(pct(t.prot, g.proteina_g), 62, 6, '#10B981', Math.round(t.prot)+'g', '')}
@@ -1765,7 +2093,7 @@
               </div>
             </div>
             <div class="text-center text-xs text-[#94A3B8]">
-              ${rem >= 0 ? `Te faltan <strong class="text-[#F1F5F9]">${rem} kcal</strong> hoy` : `Exceso de <strong class="text-[#E63946]">${Math.abs(rem)} kcal</strong>`}
+              ${Math.round(t.kcal)} de ${g.kcal_objetivo} kcal consumidas
             </div>
           ` : `
             <!-- VISTA BARRAS -->
@@ -1809,6 +2137,7 @@
           ` : ''}
         </section>
 
+        ${energyCard18(dateStr,b)}
         <div class="space-y-2.5">
           ${MEAL_BLOCKS.map(block => {
             const entries = state.foodLogs.filter(x => x.fecha_dia === dateStr && x.bloque === block);
@@ -1852,16 +2181,10 @@
 
     // --- VISTA 4: PROGRESO AVANZADO (MAPA 18 ZONAS + 1RM + PESO + CALENDARIO + BITÁCORA MMA) ---
     function renderProgresoView() {
-      const { totals, details } = computeMuscleLoad(7);
-      const sel = state.selectedMuscle;
-      const selInfo = sel ? MUSCLE_MAP[sel] : null;
-      const selLoad = sel ? totals[sel] : 0;
-      const selExercises = sel ? Object.entries(details[sel] || {}).sort((a,b) => b[1] - a[1]) : [];
-      const c = id => getHeatColor(totals[id] || 0);
-      const cls = id => `muscle-zone ${sel === id ? 'is-selected' : ''}`;
 
       // Calendario últimos 28 días
       const sessionDays = new Set(state.sessions.map(s => todayISO(new Date(s.fecha))));
+      activities18().filter(x=>!x.plan).forEach(x=>sessionDays.add(x.day));
       const calDays = [];
       for (let i = 27; i >= 0; i--) {
         const d = new Date(Date.now() - i * 86400000);
@@ -1873,56 +2196,11 @@
       const mmaLogs = state.sessions.filter(s => (s.notas_mma || '').trim() || (s.molestias || '').trim());
 
       return `
+        ${map18()}${history18()}
         <section class="card p-4 space-y-2"><h2 class="font-bold text-sm">Historial de entrenamiento</h2>
         <p class="sync17 text-xs text-sky-300">${escapeHtml(syncMessage)}</p>
         <select class="w-full text-xs" id="hist-filter"><option value="">Todos los equipos</option>${state.profiles.map(p=>`<option value="${escapeHtml(p.id)}" ${state.historyProfile===p.id?'selected':''}>${escapeHtml(p.nombre)}</option>`).join('')}</select>
         <div class="max-h-60 overflow-y-auto">${state.sessions.filter(s=>!state.historyProfile||s.perfil_equipo_id===state.historyProfile).map(s=>`<details class="py-2 text-xs"><summary>${new Date(s.fecha).toLocaleDateString('es-PE')} · ${escapeHtml(s.plantilla_nombre)} · ${s.series.length} series</summary><p class="text-slate-400">${escapeHtml(state.profiles.find(p=>p.id===s.perfil_equipo_id)?.nombre||s.perfil_equipo_id||'Equipo anterior')}</p>${s.series.map(x=>`<p>${escapeHtml(x.ejercicio_nombre||x.ejercicio_id)} · ${Number(x.segundos)?Number(x.segundos)+' s':Number(x.peso_kg)+' kg × '+Number(x.reps)}</p>`).join('')}</details>`).join('')||'Sin sesiones en este equipo.'}</div></section>
-        <!-- MAPA CORPORAL 18 ZONAS -->
-        <section class="card p-4 space-y-3">
-          <div><h2 class="text-sm font-bold">Mapa de ataque muscular (7 días)</h2><p class="text-[11px] text-[#94A3B8]">Siluetas esculpidas · 18 zonas (Gym + MMA)</p></div>
-          <div class="flex items-center justify-between text-[10px] text-[#94A3B8] px-1">
-            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#262B35] inline-block"></span>Fresco</span>
-            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#CA8A04] inline-block"></span>Ligero</span>
-            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#EA580C] inline-block"></span>Óptimo</span>
-            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#E63946] inline-block"></span>Alto</span>
-          </div>
-          <div class="bg-[#0F1217] rounded-2xl p-3 border border-[#282E3A]">
-            <svg viewBox="0 0 380 310" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
-              <text x="95" y="14" text-anchor="middle" fill="#94A3B8" font-size="10" font-weight="600">VISTA FRONTAL</text>
-              <text x="285" y="14" text-anchor="middle" fill="#94A3B8" font-size="10" font-weight="600">VISTA ESPALDA</text>
-              <path d="M84,26 C84,18 106,18 106,26 C107,35 104,44 95,46 C86,44 83,35 84,26 Z" fill="#1C212B" stroke="#333B4A" stroke-width="1"/>
-              <path data-muscle="cuello" class="${cls('cuello')}" d="M87,45 L103,45 L106,57 L84,57 Z" fill="${c('cuello')}" stroke="#0D0F12" stroke-width="1"/>
-              <path data-muscle="espalda_alta" class="${cls('espalda_alta')}" d="M84,55 L70,61 L83,61 Z M106,55 L120,61 L107,61 Z" fill="${c('espalda_alta')}" stroke="#0D0F12" stroke-width="0.9"/>
-              <path data-muscle="hombro_lat" class="${cls('hombro_lat')}" d="M56,63 C51,69 51,78 55,84 L62,81 L63,63 Z M134,63 C139,69 139,78 135,84 L128,81 L127,63 Z" fill="${c('hombro_lat')}" stroke="#0D0F12" stroke-width="1"/>
-              <path data-muscle="hombro_ant" class="${cls('hombro_ant')}" d="M63,61 L74,62 L73,79 L62,80 Z M127,61 L116,62 L117,79 L128,80 Z" fill="${c('hombro_ant')}" stroke="#0D0F12" stroke-width="1"/>
-              <path data-muscle="pectoral" class="${cls('pectoral')}" d="M75,62 L94,63 L94,86 C86,87 77,85 74,79 Z M115,62 L96,63 L96,86 C104,87 113,85 116,79 Z" fill="${c('pectoral')}" stroke="#0D0F12" stroke-width="1"/>
-              <path data-muscle="biceps" class="${cls('biceps')}" d="M55,85 L68,83 C70,96 67,108 62,116 L52,113 C51,103 52,93 55,85 Z M135,85 L122,83 C120,96 123,108 128,116 L138,113 C139,103 138,93 135,85 Z" fill="${c('biceps')}" stroke="#0D0F12" stroke-width="1"/>
-              <path data-muscle="antebrazo" class="${cls('antebrazo')}" d="M51,115 L62,117 C60,131 55,144 50,154 L43,152 C45,139 48,127 51,115 Z M139,115 L128,117 C130,131 135,144 140,154 L147,152 C145,139 142,127 139,115 Z" fill="${c('antebrazo')}" stroke="#0D0F12" stroke-width="1"/>
-              <path data-muscle="abdomen" class="${cls('abdomen')}" d="M84,88 L106,88 L104,138 L95,143 L86,138 Z" fill="${c('abdomen')}" stroke="#0D0F12" stroke-width="1"/>
-              <path data-muscle="oblicuos" class="${cls('oblicuos')}" d="M74,87 L83,88 L85,136 L75,130 C73,116 73,100 74,87 Z M116,87 L107,88 L105,136 L115,130 C117,116 117,100 116,87 Z" fill="${c('oblicuos')}" stroke="#0D0F12" stroke-width="1"/>
-              <path data-muscle="cuadriceps" class="${cls('cuadriceps')}" d="M73,139 L93,146 L91,208 C84,212 75,210 72,203 C68,182 69,158 73,139 Z M117,139 L97,146 L99,208 C106,212 115,210 118,203 C122,182 121,158 117,139 Z" fill="${c('cuadriceps')}" stroke="#0D0F12" stroke-width="1"/>
-              <ellipse cx="81" cy="214" rx="7" ry="5" fill="#1C212B"/><ellipse cx="109" cy="214" rx="7" ry="5" fill="#1C212B"/>
-              <path data-muscle="tibial" class="${cls('tibial')}" d="M74,221 L88,221 C88,244 86,266 84,284 L75,284 C73,264 72,242 74,221 Z M102,221 L116,221 C118,242 117,264 115,284 L106,284 C104,266 102,244 102,221 Z" fill="${c('tibial_anterior')}" stroke="#0D0F12" stroke-width="1"/>
-              <path d="M274,26 C274,18 296,18 296,26 C297,35 294,44 285,46 C276,44 273,35 274,26 Z" fill="#1C212B" stroke="#333B4A" stroke-width="1"/>
-              <path data-muscle="cuello" class="${cls('cuello')}" d="M277,45 L293,45 L296,55 L274,55 Z" fill="${c('cuello')}" stroke="#0D0F12" stroke-width="1"/>
-              <path data-muscle="espalda_alta" class="${cls('espalda_alta')}" d="M274,55 L296,55 L311,64 L301,92 L285,99 L269,92 L259,64 Z" fill="${c('espalda_alta')}" stroke="#0D0F12" stroke-width="1"/>
-              <path data-muscle="hombro_post" class="${cls('hombro_post')}" d="M245,63 C251,59 258,60 262,65 L264,82 L248,83 C243,77 242,69 245,63 Z M325,63 C319,59 312,60 308,65 L306,82 L322,83 C327,77 328,69 325,63 Z" fill="${c('hombro_post')}" stroke="#0D0F12" stroke-width="1"/>
-              <path data-muscle="dorsales" class="${cls('dorsales')}" d="M261,83 L272,94 L274,124 L264,120 C260,108 259,95 261,83 Z M309,83 L298,94 L296,124 L306,120 C310,108 311,95 309,83 Z" fill="${c('dorsales')}" stroke="#0D0F12" stroke-width="1"/>
-              <path data-muscle="lumbares" class="${cls('lumbares')}" d="M274,97 L285,101 L296,97 L295,132 L275,132 Z" fill="${c('lumbares')}" stroke="#0D0F12" stroke-width="1"/>
-              <path data-muscle="triceps" class="${cls('triceps')}" d="M246,85 L259,84 C260,97 257,108 252,116 L242,113 C241,103 243,93 246,85 Z M324,85 L311,84 C310,97 313,108 318,116 L328,113 C329,103 327,93 324,85 Z" fill="${c('triceps')}" stroke="#0D0F12" stroke-width="1"/>
-              <path data-muscle="antebrazo" class="${cls('antebrazo')}" d="M241,115 L252,117 C250,131 245,144 240,154 L233,152 C235,139 238,127 241,115 Z M329,115 L318,117 C320,131 325,144 330,154 L337,152 C335,139 332,127 329,115 Z" fill="${c('antebrazo')}" stroke="#0D0F12" stroke-width="1"/>
-              <path data-muscle="gluteos" class="${cls('gluteos')}" d="M263,134 L284,134 L284,163 C273,166 263,160 261,151 C260,144 261,138 263,134 Z M307,134 L286,134 L286,163 C297,166 307,160 309,151 C310,144 309,138 307,134 Z" fill="${c('gluteos')}" stroke="#0D0F12" stroke-width="1"/>
-              <path data-muscle="isquiotibiales" class="${cls('isquiotibiales')}" d="M262,164 L283,165 L281,213 L265,213 C261,197 260,179 262,164 Z M308,164 L287,165 L289,213 L305,213 C309,197 310,179 308,164 Z" fill="${c('isquiotibiales')}" stroke="#0D0F12" stroke-width="1"/>
-              <path data-muscle="pantorrillas" class="${cls('pantorrillas')}" d="M264,218 L281,218 C283,234 282,254 277,284 L267,284 C262,258 260,234 264,218 Z M289,218 L306,218 C310,234 308,258 303,284 L293,284 C288,254 287,234 289,218 Z" fill="${c('pantorrillas')}" stroke="#0D0F12" stroke-width="1"/>
-            </svg>
-          </div>
-          ${selInfo ? `
-            <div class="card-elev p-3 space-y-1.5 border-[#E63946]/50">
-              <div class="flex items-center justify-between"><span class="text-sm font-bold">${escapeHtml(selInfo.label)}</span><span class="text-xs font-mono font-bold ${getHeatLabel(selLoad).cls}">${selLoad.toFixed(1)} series ef.</span></div>
-              ${selExercises.length ? selExercises.map(([name, val]) => `<div class="flex justify-between text-xs text-[#CBD5E1]"><span class="truncate pr-2">• ${escapeHtml(name)}</span><span class="font-mono text-[#94A3B8]">+${val.toFixed(1)}</span></div>`).join('') : '<p class="text-xs text-[#94A3B8]">Sin carga en los últimos 7 días.</p>'}
-            </div>
-          ` : ''}
-        </section>
 
         <!-- GRÁFICA 1RM POR EJERCICIO / VARIANTE -->
         <section class="card p-4 space-y-3">
@@ -1980,6 +2258,7 @@
       });
 
       return `
+        ${themeCard18()}
         <!-- CUENTA MULTIUSUARIO SUPABASE -->
         <section class="card p-4 space-y-3 border-[#E63946]/35">
           <div class="flex items-center justify-between">
@@ -1990,10 +2269,10 @@
             <span class="text-[10px] px-2 py-0.5 rounded-full ${state.supabase.accessToken ? 'bg-emerald-500/15 text-emerald-400' : 'bg-[#1F242D] text-[#94A3B8]'}">${state.supabase.accessToken ? 'Cuenta' : 'Local'}</span>
           </div>
           <p class="sync17 text-xs text-sky-300">${escapeHtml(syncMessage)}</p>
-          <p class="text-xs text-slate-400">La sincronización cubre sesiones y series. Los perfiles de equipo se guardan en este dispositivo.</p>
-          <button data-action="reload-app" class="btn-ghost w-full py-2 text-xs">Recargar desde GitHub · v1.7.1</button>
+          <p class="text-xs text-slate-400">Se sincronizan entrenamientos, actividad, recuperación y configuración dinámica. El tema y los perfiles de equipo permanecen en este dispositivo.</p>
+          <button data-action="reload-app" class="btn-ghost w-full py-2 text-xs">Recargar desde GitHub · v1.8</button>
           <button data-action="sync17" class="btn-ghost w-full py-2 text-xs">Sincronizar entrenamientos</button>
-          <button data-action="import17" class="btn-ghost w-full py-2 text-xs">Importar entrenamientos de un respaldo JSON</button><input hidden type="file" id="backup17" accept=".json,application/json">
+          <button data-action="import17" class="btn-ghost w-full py-2 text-xs">Importar entrenamientos y diario de un respaldo JSON</button><input hidden type="file" id="backup17" accept=".json,application/json">
           <div class="grid grid-cols-2 gap-2">
             ${state.supabase.accessToken
               ? `<button type="button" data-action="logout-supabase" class="btn-ghost py-2 text-xs text-[#E63946]">Cerrar sesión</button>`
@@ -2121,9 +2400,10 @@
               <option value="mantenimiento" ${g.objetivo_tipo==='mantenimiento'?'selected':''}>Mantenimiento</option>
               <option value="superavit" ${g.objetivo_tipo==='superavit'?'selected':''}>Superávit (+300 kcal)</option>
             </select>
-            <button type="button" data-action="recalc-body-macros" class="btn-ghost text-xs">Recalcular metas</button>
+            <button type="button" data-action="recalc-body-macros" class="btn-ghost text-xs">Recalcular clásico</button>
           </div>
 
+          <p class="hint18">Las kcal de este perfil corresponden al modo clásico. En modo dinámico modifica la base en Nutrición.</p>
           <div class="grid grid-cols-4 gap-1.5">
             <div><label class="text-[10px] text-[#94A3B8] block mb-1">Kcal</label><input type="number" id="ng-kcal" value="${g.kcal_objetivo}" class="w-full text-center text-xs font-mono"></div>
             <div><label class="text-[10px] text-[#94A3B8] block mb-1">Prot</label><input type="number" id="ng-prot" value="${g.proteina_g}" class="w-full text-center text-xs font-mono"></div>
@@ -2626,7 +2906,7 @@
       const [limit,minutes,warm]=short?[4,40,6]:long?[9,120,12]:[6,75,9];
       const pool=state.exercises.filter(e=>isExerciseCompatible(e,profile)&&!state.avoidedExercises.includes(e.id)
         &&(!['mma_sparring','mma_grappling'].includes(e.id)||partner));
-      const recent=computeMuscleLoad(3).totals;
+      const recent=Object.fromEntries(Object.entries(muscleStats18(3)).map(([m,a])=>[m,a.fat]));
       const moves=[], load={}, used=new Set();
       let total=warm;
       const primary=getPrimaryMuscle;
@@ -2743,7 +3023,7 @@
 
     let smartGenState = { focus: 'fuerza', timeMode: 'normal', splitId: 'ppl', subId: 'empuje', extraMuscles: [] };
     function openSmartGeneratorModal() {
-      const { totals: recentTotals } = computeMuscleLoad(4);
+      const recentTotals=Object.fromEntries(Object.entries(muscleStats18(4)).map(([m,a])=>[m,a.fat]));
       const splitId = state.lastSmartGenSplit || 'ppl';
       const subId = pickRecommendedSubId(splitId, recentTotals);
       smartGenState = { focus:'fuerza',style:'auto',sport:'todo',partner:false, timeMode: state.lastSmartGenTimeMode || 'normal', splitId, subId, extraMuscles: [] };
@@ -2751,7 +3031,7 @@
     }
     function renderSmartGeneratorModal() {
       const profile = getActiveProfile();
-      const { totals: recentTotals } = computeMuscleLoad(4);
+      const recentTotals=Object.fromEntries(Object.entries(muscleStats18(4)).map(([m,a])=>[m,a.fat]));
       const tm = smartGenState.timeMode || 'normal';
       const avCount = state.avoidedExercises.length;
       const activeSplit = getSplitById(smartGenState.splitId);
@@ -2798,7 +3078,7 @@
         <div class="card-elev p-3 space-y-2.5">
           <div class="flex items-center justify-between">
             <label class="text-[11px] font-semibold">1. División (Split)</label>
-            <span class="text-[10px] text-[#94A3B8]">${allSubsFresh ? 'Cuerpo 100% fresco' : 'Calculado según descanso'}</span>
+            <span class="text-[10px] text-[#94A3B8]">${allSubsFresh ? 'Carga reciente baja' : 'Según carga estimada'}</span>
           </div>
           <div class="flex flex-wrap gap-1.5">
             ${SMART_SPLITS.map(sp => `<button type="button" data-action="sg-set-split" data-split="${sp.id}" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition ${activeSplit.id===sp.id ? 'bg-[#E63946] text-white' : 'bg-[#0F1217] text-[#CBD5E1] border border-[#282E3A]'}">${escapeHtml(sp.label)}</button>`).join('')}
@@ -2843,7 +3123,7 @@
     function openFinishSessionModal() {
       const ses = state.activeSession; if(!ses)return; const dur = Math.floor((Date.now() - ses.startTs) / 1000);
       let count = 0, vol = 0; ses.items.forEach(it => it.sets.forEach(st => { if (st.completada) { count++; vol += (parseFloat(st.peso_kg)||0)*(parseInt(st.reps)||0); } }));
-      openModal(`<div class="space-y-3.5"><div class="flex items-center justify-between"><h3 class="text-sm font-bold">Cerrar sesión (10 s)</h3><button type="button" data-action="close-modal" class="text-[#94A3B8]"><i data-lucide="x" class="w-5 h-5"></i></button></div><div class="grid grid-cols-3 gap-2 text-center"><div class="card-elev p-2.5"><div class="text-[10px] text-[#94A3B8]">Tiempo</div><div class="text-sm font-mono font-bold">${formatMMSS(dur)}</div></div><div class="card-elev p-2.5"><div class="text-[10px] text-[#94A3B8]">Series</div><div class="text-sm font-mono font-bold">${count}</div></div><div class="card-elev p-2.5"><div class="text-[10px] text-[#94A3B8]">Volumen</div><div class="text-sm font-mono font-bold">${Math.round(vol)} kg</div></div></div><input type="text" id="fin-notas" class="w-full" placeholder="Notas MMA / Técnica (opcional)"><input type="text" id="fin-molestias" class="w-full" placeholder="Molestias o golpes (opcional)"><button type="button" data-action="confirm-finish-session" class="btn-accent w-full py-2.5 text-sm">Guardar sesión</button></div>`);
+      openModal(`<div class="space-y-3.5"><div class="flex items-center justify-between"><h3 class="text-sm font-bold">Finalizar entrenamiento</h3><button type="button" data-action="close-modal" class="text-[#94A3B8]"><i data-lucide="x" class="w-5 h-5"></i></button></div><div class="grid grid-cols-3 gap-2 text-center"><div class="card-elev p-2.5"><div class="text-[10px] text-[#94A3B8]">Tiempo</div><div class="text-sm font-mono font-bold">${formatMMSS(dur)}</div></div><div class="card-elev p-2.5"><div class="text-[10px] text-[#94A3B8]">Series</div><div class="text-sm font-mono font-bold">${count}</div></div><div class="card-elev p-2.5"><div class="text-[10px] text-[#94A3B8]">Volumen</div><div class="text-sm font-mono font-bold">${Math.round(vol)} kg</div></div></div>${planLink18()}<input type="text" id="fin-notas" class="w-full" placeholder="Notas MMA / Técnica (opcional)"><input type="text" id="fin-molestias" class="w-full" placeholder="Molestias o golpes (opcional)"><button type="button" data-action="confirm-finish-session" class="btn-accent w-full py-2.5 text-sm">Guardar sesión</button></div>`);
     }
     function syncTplDraftInputs() {
       const d = window.__tplDraft; if (!d) return;
@@ -3047,7 +3327,7 @@
     // =========================================================================
     document.addEventListener('click', async e => {
       const navBtn = e.target.closest('.nav-btn');
-      if (navBtn) { state.activeTab = navBtn.dataset.tab; render(); return; }
+      if (navBtn) { if(navBtn.dataset.tab==='nutricion')state.nutriDate=todayISO();window.scrollTo?.(0,0);state.activeTab = navBtn.dataset.tab; render(); return; }
       if (e.target.closest('#floating-pill')) { state.activeTab = 'sesion_vivo'; render(); return; }
       if (e.target.closest('#btn-header-profile')) { state.activeTab = 'mas'; render(); return; }
       const mEl = !e.target.closest('[data-action]') ? e.target.closest('[data-muscle]') : null;
@@ -3056,6 +3336,53 @@
       const btn = e.target.closest('[data-action]');
       if (!btn) return;
       const act = btn.dataset.action;
+
+      const key18=btn.dataset.id;
+      if(act==='theme18'&&Object.hasOwn(THEMES18,key18)){state.theme18=key18;saveState();render();return}
+      if(act==='todayFood18'){state.nutriDate=todayISO();state.activeTab='nutricion';render();return}
+      if(act==='mode18'){
+        if(key18==='dynamic'){dynamic18();return}
+        record18('pref-budget',{...f18()['pref-budget']?.content,dynamic:false});commit18('Meta clásica activada');return;
+      }
+      if(act==='setbase18'){dynamic18();return}
+      if(act==='savebase18'){
+        if(!by18('base18').reportValidity())return;
+        record18('pref-budget',{dynamic:true,base:Number(by18('base18').value)});commit18('Meta dinámica activada');return;
+      }
+      if(act==='act18'||act==='done18'){actForm18(key18||'',btn.dataset.day||todayISO(),act==='done18');return}
+      if(act==='remove18'){
+        if(confirm('¿Eliminar esta actividad del diario?')){record18(key18,{removed:true});commit18('Actividad eliminada')}return;
+      }
+      if(act==='saveact18'){
+        const x=inputs18();
+        if(!['date','min','rest','kg'].every(k=>by18(k+'18').checkValidity())||x.rest>=x.minutes){showToast('Revisa fecha, minutos, pausas y peso');return}
+        if(!x.plan&&x.day>todayISO()){showToast('Para fechas futuras selecciona Prevista');return}
+        if(!x.plan&&x.minutes-x.rest>=180&&!confirm('En sesiones largas la estimación es muy incierta. ¿Guardar este bloque? Puedes separar las distintas disciplinas y pausas para mejorar el registro.'))return;
+        if(!x.plan&&!key18){
+          const planned=activities18(x.day).find(a=>a.sport===x.sport&&a.plan);
+          if(planned&&confirm('Ya hay un plan para esta disciplina. ¿Marcarlo como realizado con estos datos?')){x.id=planned.id}
+        }
+        if(!x.plan&&activities18(x.day).some(a=>a.id!==key18&&!a.plan&&a.sport===x.sport&&a.minutes===x.minutes)&&!confirm('Ya tienes una actividad similar. ¿Registrar otra?'))return;
+        x.time=x.day===todayISO()?new Date().toTimeString().slice(0,8):'12:00:00';
+        record18(key18||x.id||'act-'+crypto.randomUUID(),x);if(state.activeTab==='nutricion')state.nutriDate=x.day;commit18(x.plan?'Plan guardado':'Actividad guardada');return
+      }
+      if(act==='well18'){wellForm18();return}
+      if(act==='wellSave18'){
+        if(!by18('sleep18').reportValidity())return;
+        const num=k=>Number(by18(k+'18').value);
+        record18('well-'+todayISO(),{sleep:num('sleep'),power:num('power'),tired:num('tired'),sore:num('sore'),ache:by18('ache18').value.slice(0,300)});
+        commit18('Registro diario guardado');return;
+      }
+      if(act==='correct18'){
+        const s=state.sessions.find(x=>energyId18(x)===key18);if(!s)return;
+        openModal(`<div class="o18 stack18">${close18('Ajustar estimación')}<p>${E(s.plantilla_nombre)}</p>${num18('burn18','Kcal activas de la sesión',auto18(s).kcal,0,30000)}<small>Usa 0 para excluir esta sesión del gasto. El historial de series no cambia.</small><button class="primary18" data-action="burn18" data-id="${key18}">Guardar</button></div>`);return;
+      }
+      if(act==='burn18'){
+        if(!by18('burn18').reportValidity())return;
+        record18(key18,{kcal:Number(by18('burn18').value)});commit18('Gasto actualizado');return
+      }
+      if(act==='mapMode18'){state.mapMode=key18;render();return}
+      if(act==='zoom18'){state.mapZoom=key18;render();return}
 
       if(act==='begin17'){closeModal();startTemplateSession(window.planDraft);return}
       if(act==='back17'){renderSmartGeneratorModal();return}
@@ -3287,7 +3614,7 @@
       }
       if (act === 'sg-set-split') {
         const fEl = document.getElementById('sg-focus'); if (fEl) smartGenState.focus = fEl.value;
-        const { totals: recentTotals } = computeMuscleLoad(4);
+        const recentTotals=Object.fromEntries(Object.entries(muscleStats18(4)).map(([m,a])=>[m,a.fat]));
         smartGenState.splitId = btn.dataset.split;
         smartGenState.subId = pickRecommendedSubId(smartGenState.splitId, recentTotals);
         renderSmartGeneratorModal(); return;
@@ -3331,209 +3658,6 @@
           <button class="btn-accent w-full py-3" data-action="begin17">Empezar</button><button class="btn-ghost w-full py-2" data-action="back17">Ajustar selección</button></div>`);
         return;
       }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
       if (act === 'toggle-sound') { state.soundOn = !state.soundOn; saveState(); render(); return; }
       if (act === 'open-ex-detail') { openExerciseDetailModal(btn.dataset.id); return; }
@@ -3591,6 +3715,10 @@
         ses.items.forEach(it => { const ex = getExercise(it.ejercicio_id); it.sets.forEach((st, i) => { if (st.completada) { vol += (parseFloat(st.peso_kg)||0)*(parseInt(st.reps)||0); series.push({ ejercicio_id:it.ejercicio_id, ejercicio_nombre:ex?ex.nombre:it.ejercicio_id, orden_serie:i+1, peso_kg:parseFloat(st.peso_kg)||0, reps:parseInt(st.reps)||0, segundos:parseInt(st.segundos)||0, rounds:parseInt(st.rounds)||0, rpe:st.rpe||null, superserie_grupo:it.superserie||null, completada:true }); } }); });
         if(!series.length&&!confirm('No hay series marcadas. ¿Guardar solo el tiempo y las notas?'))return;
         const rec = { id:'ses_'+Date.now(), plantilla_id:ses.plantillaId, plantilla_nombre:ses.nombre, perfil_equipo_id:ses.perfilId, fecha:new Date().toISOString(), duracion_seg:dur, volumen_total_kg:vol, notas_mma:document.getElementById('fin-notas')?.value||'', molestias:document.getElementById('fin-molestias')?.value||'', series };
+        const linked=by18('link18')?.value;
+        if(linked&&f18()[linked]?.content.plan)record18(linked,{removed:true,completed:rec.fecha});
+        const estimate=auto18(rec);
+        if(Number.isFinite(estimate.kcal))record18(energyId18(rec),estimate);
         state.sessions.unshift(rec); state.activeSession = null; state.restTimer.active = false; releaseWakeLock(); state.activeTab = 'progreso';
         const saved=saveState(); closeModal(); render(); showToast(saved?'Guardada en este dispositivo':'Error local. Exporta el historial desde Más'); sync17();return;
       }
@@ -3614,11 +3742,17 @@
         if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url)||!key||key.startsWith('sb_secret_')){showToast('Usa la URL del proyecto y la clave pública');return}
         Object.assign(state.supabase,{url,anonKey:key});saveState();closeModal();render();return;
       }
-      if (act === 'export-json') { const blob = new Blob([JSON.stringify({...state,supabase:undefined,owner17:state.supabase.userId},null,2)], {type:'application/json'}); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'octagono_fit_backup.json'; a.click(); showToast('Respaldo descargado'); return; }
+      if (act === 'export-json') { const blob = new Blob([JSON.stringify({...state,supabase:undefined,owner17:state.supabase.userId},null,2)], {type:'application/json'}); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'OctoFit_1.8_backup.json'; a.click(); showToast('Respaldo descargado'); return; }
     });
 
     document.addEventListener('change', async e => {
       const el=e.target;
+      if(el.id==='days18'){state.mapDays=Number(el.value);render();return}
+      if(el.id==='select18'){state.selectedMuscle=el.value;render();return}
+      if(el.id==='date18'){
+        by18('kg18').value=weight18(el.value);if(el.value>todayISO())by18('plan18').value='plan';refresh18();return
+      }
+      if(el.id==='sport18'||el.id==='kind18'){refresh18();return}
       if(el.id==='hist-filter'){state.historyProfile=el.value;render();return}
       if(el.id==='backup17'&&el.files[0]){
         const owner=state;
@@ -3626,9 +3760,12 @@
           const data=JSON.parse(await el.files[0].text()),uid=data.owner17||data.supabase?.userId;
           if(owner!==state||uid&&uid!==state.supabase.userId||!Array.isArray(data.sessions))throw Error();
           const list=data.sessions.filter(s=>typeof s.plantilla_nombre==='string'&&Number.isFinite(Date.parse(s.fecha))&&Array.isArray(s.series)&&!state.sessions.some(x=>x.fecha===s.fecha&&x.plantilla_nombre===s.plantilla_nombre));
-          if(!list.length){showToast('Sin entrenamientos nuevos');return}
-          if(!confirm('¿Añadir '+list.length+' sesiones propias al historial actual? Se sincronizarán si hay una cuenta conectada.'))return;
+          const diary=Object.entries(data.diary18||{}).filter(([id,v])=>safeId18(id)&&!f18()[id]&&v?.content&&typeof v.content==='object'&&!v.content.removed);
+          if(!list.length&&!diary.length){showToast('Sin registros nuevos');return}
+          if(!confirm('¿Importar '+list.length+' sesiones y '+diary.length+' entradas del diario? Se sincronizarán si hay una cuenta conectada.'))return;
+
           const rows=list.map(s=>({id:crypto.randomUUID(),fecha:s.fecha,plantilla_nombre:s.plantilla_nombre,plantilla_id:s.plantilla_id,perfil_equipo_id:s.perfil_equipo_id,duracion_seg:Number(s.duracion_seg)||0,volumen_total_kg:Number(s.volumen_total_kg)||0,notas_mma:String(s.notas_mma||''),molestias:String(s.molestias||''),series:s.series.map(x=>({...x,id:crypto.randomUUID()}))}));
+          diary.forEach(([id,v])=>record18(id,v.content));
           state.sessions.push(...rows);state.sessions.sort((a,b)=>Date.parse(b.fecha)-Date.parse(a.fecha));saveState();render();sync17();
         }catch{showToast('Revisa el archivo y la cuenta del respaldo')}return;
       }
@@ -3641,6 +3778,8 @@
     });
 
     document.addEventListener('input', e => {
+      if(e.target.dataset.rating){e.target.previousElementSibling.textContent=e.target.value+'/10';return}
+      if(['min18','rest18','kg18'].includes(e.target.id)){refresh18();return}
       if (e.target.id === 'ex-picker-search') { exPickerState.query = e.target.value; renderExercisePickerModal(); return; }
       if (e.target.id === 'sub-search-input') { substituteModalState.query = e.target.value; renderSubstituteModal(); return; }
       if (e.target.id === 'lib-search-input') { state.librarySearch = e.target.value; render(); const inp = document.getElementById('lib-search-input'); if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); } return; }
@@ -3664,7 +3803,7 @@
     loadState();normalize17();
     window.addEventListener('online',()=>sync17());
     document.addEventListener('visibilitychange',()=>{
-      if(document.visibilityState==='visible'&&state.supabase.userId&&!busy&&state.sessions.some(x=>!x.synced))sync17();
+      if(document.visibilityState==='visible'&&state.supabase.userId&&!busy&&(state.sessions.some(x=>!x.synced)||Object.values(f18()).some(x=>x.pending)))sync17();
     });
     if(state.supabase.userId)sync17();
     render();
