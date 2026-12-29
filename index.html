@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#0D0F12">
   <meta name="apple-mobile-web-app-title" content="OctoFit">
-  <title>OctoFit — v1.8</title>
+  <title>OctoFit — v1.9</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -116,7 +116,7 @@
       .brand-name {font-size:12px; gap:4px}
       #btn-header-profile {max-width:31%}
     }
-    /* OctoFit 1.8 */
+    /* OctoFit 1.9 */
     :root{--bg:#101418;--card:#192025;--card-elev:#222b32;--border:#303b43;--accent:#47dfca;--ink:#082721;--muted:#afbdca;--hot:#ff926e;--soft:color-mix(in srgb,var(--accent) 13%,var(--card))}
     :root[data-octo="carbon"]{--bg:#090a0c;--card:#15171b;--card-elev:#202329;--border:#30333b;--accent:#ff5368;--ink:#200009}
     :root[data-octo="noche"]{--bg:#101525;--card:#192239;--card-elev:#232f4a;--border:#344367;--accent:#91aeff;--ink:#071534}
@@ -197,6 +197,26 @@
     .modal-sheet input[type=number]{min-width:0}
     .o18 .hot18{color:var(--hot)}
     @media(max-width:380px){#main-view{padding-inline:12px}.o18 .row18{flex-wrap:wrap}.o18 .row18 .entry18{flex:1}.app-topbar>.flex{gap:5px}}
+    .o18 .stats19{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center}
+    .stats19>div{background:var(--bg);border-radius:12px;padding:11px 2px}
+    .stats19 strong{font-size:21px;line-height:1.25;letter-spacing:-.6px}
+    .stats19 small{font-size:11px;margin-top:3px}
+    .o18 .nav19{background:var(--card-elev);font-size:23px;width:42px;border-radius:12px;flex-shrink:0}
+    #pick19{width:60%;margin:0;text-align:center}
+    .o18 input[type=time]{appearance:none;min-height:44px}
+    .o18 .fight19,.warn19{background:var(--card-elev);padding:12px;border-radius:14px}
+    .warn19{color:#ffbb99;border:1px solid #e48754;font-size:13px}
+    .bars19{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+    .o18 .bars19 button{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;font-size:12px}
+    .bars19 button small{font-size:10px;letter-spacing:-.3px}
+    .bars19 i{border-radius:6px;width:65%;background:var(--accent)}
+    .camp19{background:linear-gradient(120deg,var(--soft),var(--card) 75%)}
+    .o18 .row18>.entry18{flex:1;min-width:0}
+    .o18 .compact18{min-height:40px}
+    .modal-sheet:has(.o18){scroll-padding-bottom:20px}
+    #warning19[hidden]{display:none!important}
+    @media(max-width:380px){.o18 .row18:has(.nav19){flex-wrap:nowrap}.bars19 button small{font-size:9px}.o18 .fight19{padding:8px}}
+
   </style>
 </head>
 <body>
@@ -208,7 +228,7 @@
         <svg class="accent18" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M12 3H21L29 11V20 M20 29H11L3 21V12 M4.5 9L9 4.5 M27.5 23L23 27.5"/></svg>
 
         <div class="min-w-0">
-          <h1 class="brand-name">OctoFit <span>v1.8</span></h1>
+          <h1 class="brand-name">OctoFit <span>v1.9</span></h1>
           <p id="header-user-sub" class="text-[11px] text-[#94A3B8] truncate">Modo local</p>
         </div>
       </div>
@@ -1268,6 +1288,198 @@
         <small>Los planes solo cambian la proyección. Las metas de macros se mantienen. Son estimaciones, especialmente en jornadas largas o mixtas.</small>
         <button class="primary18" data-action="savebase18">Activar modo dinámico</button></div>`);
     }
+    // OctoFit 1.9. Las extensiones se guardan como objetos independientes del diario de la Etapa 7.
+    const read19=id=>f18()[id]?.content;
+    const dates19=(day,n)=>{const d=new Date(day+'T12:00:00');d.setDate(d.getDate()+n);return todayISO(d)};
+    const start19=d=>dates19(d,-((new Date(d+'T12:00:00').getDay()+6)%7));
+    const label19=d=>new Date(d+'T12:00:00').toLocaleDateString('es-PE',{weekday:'short',day:'numeric',month:'short'});
+    const clock19=ts=>new Date(ts).toTimeString().slice(0,5);
+    const camp19=()=>read19('pref-camp19')||{enabled:false,start:'2027-01-01',end:'2027-01-31'};
+    const active19=d=>camp19().enabled&&camp19().start<=d&&camp19().end>=d;
+    const getSession19=s=>'pref-session-'+Date.parse(s.fecha);
+    const isFight19=s=>['mma','muay','box','k1','saco','tecnica','spar','lucha','suelo'].includes(s);
+    const contact19={unknown:'Sin especificar',none:'Sin contacto',drill:'Técnica con compañero',light:'Sparring ligero',hard:'Sparring intenso',grapple:'Lucha / suelo'};
+    const levels19=['Reposo','Muy suave','Suave','Moderado','Algo duro','Duro','Duro +','Muy duro','Muy duro +','Casi máximo','Máximo'];
+    function options19(o,v){return Object.entries(o).map(([k,l])=>`<option value="${E(k)}" ${String(v)===k?'selected':''}>${E(l)}</option>`).join('')}
+    function loadFields19(x,live=false){
+      return `<div class="stack18 o18">
+       <div class="pair18"><label>Inicio local<input type="time" id="clock19" value="${E(x.clock||'')}"></label>
+       ${live?num18('dur19','Duración · min',x.minutes,1,1440):'<label>Turno o sala<input type="text" placeholder="Arena 2" maxlength="35" id="room19" value="'+E(x.room||'')+'"></label>'}</div>
+       <label>RPE global · esfuerzo de toda la sesión<select id="rpe19"><option value="">Valorar después</option>${options19(levels19.map((l,i)=>i+' · '+l),x.rpe)}</select></label>
+       <small id="load19">Tiempo total × RPE de sesión. Las pausas entre clases se excluyen.</small>
+       ${live?`<label>Disciplina<select id="sport19">${options19(Object.fromEntries(Object.entries(sport18).map(([k,v])=>[k,v[0]])),x.sport)}</select></label>`:''}
+       <details class="fight19" id="fight19" ${isFight19(x.sport)?'open':''}><summary>Combate y contacto</summary>
+        <div class="stack18"><label>Contacto<select id="contact19">${options19(contact19,x.contact||'unknown')}</select></label>
+        <div class="pair18">${num18('round19','Rounds totales',x.rounds||0,0,200)}${num18('spar19','De sparring',x.spar||0,0,200)}</div>
+        <div class="pair18">${num18('len19','Min por round',x.lengthMin??3,.25,60,.25)}${num18('head19','Rounds con golpes a la cabeza',x.head||0,0,200)}</div>
+        <small>Los rounds de sparring y con impacto forman parte del total. No se suman de nuevo al tiempo ni a las kcal.</small>
+        <label><input type="checkbox" id="sym19" ${x.sym?'checked':''}>Síntomas tras un golpe (mareo, dolor de cabeza, confusión u otros)</label>
+        <div id="warning19" ${x.sym?'':'hidden'}>${warning19()}</div></div>
+       </details></div>`;
+    }
+    function warning19(){return '<div class="warn19">Posible conmoción. Suspende el entrenamiento y busca evaluación médica. No vuelvas ese día ni antes de recibir autorización médica. Si hay dolor de cabeza creciente, vómitos repetidos, convulsiones o dificultad para despertar, acude a urgencias.</div>'}
+    function rpe19(){const val=by18('rpe19')?.value;return val==null||val===''?null:Number(val)}
+    function preview19(){
+      const box=by18('load19');if(!box)return;
+      const m=Number((by18('dur19')||by18('min18'))?.value),r=rpe19(),plan=by18('plan18')?.value==='plan';
+      box.textContent=r==null?'Valora cómo se sintió toda la sesión, no la serie más dura. Puedes añadir el RPE después.':(plan?'Proyección':'Carga')+' · '+m+' min × '+r+' = '+(m*r)+' UA';
+      by18('warning19').hidden=!by18('sym19').checked;
+    }
+    function details19(minutes,rest=0,plan=false){
+      const n=id=>Number(by18(id+'19').value);
+      const x={clock:by18('clock19').value,room:by18('room19')?.value.trim()||'',rpe:rpe19(),rounds:n('round'),spar:n('spar'),lengthMin:n('len'),head:n('head'),contact:by18('contact19').value,sym:by18('sym19').checked};
+      if(!['round','spar','len','head'].every(k=>by18(k+'19').checkValidity())||x.head>x.rounds||x.spar>x.rounds||x.rounds*x.lengthMin>minutes-rest+.001){
+        by18('fight19').open=true;showToast('Revisa los rounds y su duración frente al tiempo activo');return null}
+      if(x.contact==='none'&&(x.head||x.spar)){showToast('Revisa el tipo de contacto');return null}
+      if(plan&&(x.sym||x.head)){showToast('Los síntomas e impactos se registran después de entrenar');return null}
+      return x;
+    }
+    function defaultLive19(sets,ts,dur){
+      const fights=sets.filter(s=>getExercise(s.ejercicio_id)?.modo_registro==='rounds'||getExercise(s.ejercicio_id)?.tipo==='mma');
+      const spar=fights.filter(x=>x.ejercicio_id==='mma_sparring').length;
+      const rounds=fights.filter(x=>getExercise(x.ejercicio_id)?.modo_registro==='rounds');
+      const length=rounds.length?Math.max(.25,Math.round(rounds.reduce((n,x)=>n+Number(x.segundos||180),0)/rounds.length/15)/4):3;
+      return {sport:fights.length?'mma':'gym',clock:clock19(ts),minutes:Math.max(1,Math.round(dur/60)),rpe:null,rounds:rounds.length,spar:Math.min(spar,rounds.length),lengthMin:length,contact:fights.length?'unknown':'none'};
+    }
+    function live19(s){
+      const data=read19(getSession19(s));
+      return {...defaultLive19((s.series||[]).filter(r=>r.completada),Date.parse(s.fecha)-s.duracion_seg*1000,s.duracion_seg),...data,id:getSession19(s),day:sessionDay18(s),title:s.plantilla_nombre,live:true};
+    }
+    function day19(d){
+      const items=[...activities18(d).map(a=>({...a,title:sport18[a.sport][0],clock:a.clock||'',live:false})),...state.sessions.filter(s=>sessionDay18(s)===d).map(live19)]
+        .sort((a,b)=>(a.clock||'99').localeCompare(b.clock||'99'));
+      const done=items.filter(x=>!x.plan),plans=items.filter(x=>x.plan),rated=done.filter(x=>Number.isFinite(x.rpe));
+      const sum=k=>done.reduce((t,x)=>t+(Number(x[k])||0),0);
+      return {day:d,items,done,plans,minutes:sum('minutes'),missing:done.length-rated.length,load:rated.reduce((s,x)=>s+x.minutes*x.rpe,0),rounds:sum('rounds'),spar:sum('spar'),head:sum('head'),sym:done.some(x=>x.sym),fight:done.filter(x=>isFight19(x.sport)).length};
+    }
+    function collision19(d,x,ignore){
+      if(!x.clock)return false;
+      const min=c=>Number(c.slice(0,2))*60+Number(c.slice(3,5));
+      return day19(d).items.some(y=>y.id!==ignore&&!!y.clock&&min(x.clock)<min(y.clock)+y.minutes&&min(y.clock)<min(x.clock)+x.minutes);
+    }
+    const stat19=(label,val)=>`<div><strong>${E(String(val))}</strong><small>${label}</small></div>`;
+    function strip19(b){return `<div class="stats19">${stat19('Sesiones',b.done.length)}${stat19('Minutos',b.minutes)}${stat19('Carga · UA',b.done.length===b.missing?'—':b.load)}</div>${b.missing?`<small>Falta RPE en ${b.missing} sesión(es). La carga mostrada es parcial.</small>`:''}`}
+    function campSettings19(){
+      const c=camp19();
+      openModal(`<div class="o18 stack18">${close18('Modo campamento')}<label><input type="checkbox" id="campOn19" ${c.enabled?'checked':''}>Activar durante estas fechas</label>
+        <div class="pair18"><label>Inicio<input type="date" id="from19" value="${E(c.start)}"></label><label>Fin<input type="date" id="to19" value="${E(c.end)}"></label></div>
+        <small>Durante el campamento, Hoy prioriza la agenda, los turnos y la recuperación. No hay una cuota diaria. Podrás seguir usando el registro y el resumen semanal al desactivarlo.</small>
+        <button class="primary18" data-action="savecamp19">Guardar fechas</button></div>`);
+    }
+    function banner19(){
+      const b=day19(todayISO()),c=camp19(),on=active19(b.day),w=wellness18();
+      return `<section class="panel18 stack18 o18 camp19">
+        <div class="row18"><span class="caps18">${on?'Campamento · Día '+(1+Math.round((Date.parse(b.day)-Date.parse(c.start))/86400000)):'Carga de hoy'}</span><button class="compact18" data-action="camp19">${on?'Ajustes':c.enabled?'Ver fechas':'Campamento'}</button></div>
+        ${b.sym?warning19():''}${strip19(b)}
+        ${on&&b.plans.length?`<small>Agenda · ${b.plans.map(x=>(x.clock||'Sin hora')+' '+sport18[x.sport][0]).map(E).join(' · ')}</small>`:''}
+        ${on?`<small>${b.plans.length} por realizar · ${b.spar} rounds de sparring · ${b.head} con impacto en cabeza</small>
+          <button class="entry18 row18" data-action="well19"><span>${w?'Recuperación · '+Number(w.sleep)+' h de sueño':'Registrar recuperación'}</span><span>＋</span></button>`:''}
+        <div class="pair18"><button class="primary18" data-action="day19">Agenda</button><button class="btn-ghost" data-action="week19">Mi semana</button></div>
+      </section>`;
+    }
+    function daily19(d){
+      const b=day19(d);
+      openModal(`<div class="o18 stack18">${close18('Agenda')}
+        <div class="row18"><button class="nav19" data-action="day19" data-day="${dates19(d,-1)}">‹</button><input type="date" id="pick19" aria-label="Día" value="${d}"><button class="nav19" data-action="day19" data-day="${dates19(d,1)}">›</button></div>
+        ${b.sym?warning19():''}${strip19(b)}
+        <small>${b.plans.length} previstas · ${b.rounds} rounds registrados · ${b.spar} de sparring · ${b.head} con impacto en cabeza</small>
+        <button class="primary18" data-action="act18" data-day="${d}">＋ Añadir sesión</button>
+        ${b.items.map(x=>`<div class="row18"><button class="entry18" style="flex:1;min-width:0" data-action="${x.live?'live19':'act18'}" data-id="${x.id}">
+          <span class="caps18">${E(x.clock||'Sin hora')} · ${x.plan?'Prevista':'Realizada'}</span><br>${E(x.title)}${x.room?' · '+E(x.room):''}
+          <small>${x.minutes} min · ${x.plan?'Sin sumar':x.rpe==null?'Añadir RPE':'RPE '+x.rpe+' · '+x.minutes*x.rpe+' UA'}${x.rounds?' · '+x.rounds+' rounds':''}</small>
+          ${isFight19(x.sport)?`<small>${E(contact19[x.contact]||'Contacto sin indicar')} · ${Number(x.spar)||0} de sparring</small>`:''}</button>
+          ${x.plan?`<button class="compact18" data-action="done18" data-id="${x.id}">Completar</button>`:''}</div>`).join('')||'<small>Sin sesiones. Puedes dejar el día libre.</small>'}
+        ${d<=todayISO()?`<button data-action="well19" data-day="${d}" class="btn-ghost">Recuperación y controles</button>`:''}
+        <button data-action="week19" data-day="${d}">Ver semana</button>
+      </div>`);
+    }
+    const checks19=d=>Object.entries(f18()).filter(([k,v])=>k.startsWith('pref-check-')&&v.content.day===d).map(([id,v])=>({...v.content,id})).sort((a,b)=>a.clock.localeCompare(b.clock));
+    function recovery19(d){
+      const w=wellness18(d),checks=checks19(d);
+      openModal(`<div class="stack18 o18">${close18('Recuperación')}<small>${label19(d)}</small>
+        <button class="panel18" data-action="well18" data-day="${d}">${w?`Sueño ${w.sleep} h · Energía ${w.power}/10<small>Fatiga ${w.tired}/10 · Dolor ${w.sore}/10 · Editar</small>`:'Registrar sueño y estado al despertar'}</button>
+        <h3>Entre turnos</h3>
+        ${checks.map(x=>`<button class="entry18" data-action="check19" data-id="${x.id}" data-day="${d}">${E(x.clock)} · Energía ${Number(x.power)}/10 · Fatiga ${Number(x.tired)}/10<small>Dolor ${Number(x.sore)}/10 · ${E(x.note)}</small></button>`).join('')}
+        <button data-action="check19" data-day="${d}" class="primary18">＋ Control entre sesiones</button>
+        <small>Son registros subjetivos. El mapa y estos controles no determinan si es seguro volver a entrenar.</small>
+        <button data-action="day19" data-day="${d}">Volver a la agenda</button></div>`);
+    }
+    function checkForm19(d,id){
+      const x=read19(id)||{};
+      openModal(`<div class="stack18 o18">${close18('Control entre sesiones')}<small>${label19(d)}</small>
+        <label>Hora<input id="timecheck19" type="time" value="${E(x.clock||clock19(Date.now()))}"></label>
+        ${slider18('power18','Energía',x.power??5)}${slider18('tired18','Fatiga',x.tired??5)}${slider18('sore18','Dolor muscular',x.sore??0)}
+        <label>Molestias y notas<textarea id="note19" maxlength="300">${E(x.note||'')}</textarea></label>
+        <button data-action="savecheck19" data-day="${d}" data-id="${id||''}" class="primary18">Guardar control</button></div>`);
+    }
+    // Un cierre fija ingesta y objetivos del día. El ejercicio se recalcula al editar el diario.
+    function invalidate19(d){
+      const id='pref-day-'+d,old=read19(id);
+      if(old?.closed){record18(id,{...old,invalidated:true});if(state.supabase.userId)sync17()}
+    }
+    function food19(day){
+      const b=budget18(day),meals=state.foodLogs.filter(x=>x.fecha_dia===day),kcal=Math.round(getDailyNutritionTotals(day).kcal);
+      const end=read19('pref-day-'+day),closed=!!end?.closed;
+      const changed=closed&&(end.invalidated||meals.length>0&&(end.kcal!==kcal||end.count!==meals.length));
+      const base=closed?Number(end.base):b.base,dyn=closed?end.dynamic:b.dynamic;
+      const goal=base+(dyn?b.logged:0);
+      const cost=closed&&end.maintenance?Number(end.maintenance)+b.logged:null;
+      return {closed,changed,goal,cost,meals:meals.length,kcal:closed?end.kcal:kcal,exercise:b.logged,base,dyn};
+    }
+    function closeFood19(day){
+      const b=budget18(day),t=Math.round(getDailyNutritionTotals(day).kcal),x=food19(day);
+      const last=Object.keys(f18()).filter(k=>k.startsWith('pref-day-')&&read19(k).maintenance&&k.slice(9)<=day).sort().pop();
+      openModal(`<div class="o18 stack18">${close18('Cierre de comidas')}<small>${label19(day)} · ${x.meals} registros locales</small>
+        <h3>${t} kcal consumidas · ${b.goal} de meta</h3>
+        <p>Confirma solo un día con todas las comidas registradas. El cierre guarda la ingesta y la configuración actual de la meta.</p>
+        <label>Mantenimiento sin entrenamiento · kcal (opcional)<input type="number" min="1" max="20000" id="maint19" inputmode="numeric" placeholder="Sin estimación" value="${Number(read19(last)?.maintenance)||''}"></label>
+        <small>Incluye tu día habitual sin deporte, sin déficit ni superávit. Se añade el gasto deportivo neto una vez. Si no lo conoces, déjalo vacío y verás solo la comparación con tu meta.</small>
+        ${x.closed?`<small>Cierre anterior · ${x.kcal} kcal. Verifica que todas las comidas estén en este dispositivo antes de sustituirlo.</small><button data-action="reopen19" data-day="${day}">Reabrir día</button>`:''}
+        ${x.meals&&day<=todayISO()?`<button class="primary18" data-action="seal19" data-day="${day}">${x.closed?'Actualizar cierre':'Confirmar día completo'}</button>`:'<small>Registra primero las comidas del día en este dispositivo.</small>'}</div>`);
+    }
+    function report19(day){
+      const monday=start19(day),days=Array.from({length:7},(_,i)=>dates19(monday,i));
+      const rows=days.map(d=>({...day19(d),nutrition:food19(d),well:wellness18(d),checks:checks19(d)}));
+      const total=k=>rows.reduce((n,b)=>n+b[k],0);
+      const closed=rows.map(x=>x.nutrition).filter(x=>x.closed&&!x.changed),estimated=closed.filter(x=>x.cost!=null);
+      const sum=(arr,k)=>arr.reduce((n,x)=>n+x[k],0);
+      const done=rows.flatMap(x=>x.done),prev=Array.from({length:7},(_,i)=>day19(dates19(monday,i-7)));
+      const prevEquivalent=prev.slice(0,days.filter(d=>d<=todayISO()).length);
+      const sleep=rows.filter(x=>x.well);
+      return {monday,days,rows,done,minutes:total('minutes'),load:total('load'),missing:total('missing'),rounds:total('rounds'),head:total('head'),spar:total('spar'),fight:total('fight'),
+        past:prevEquivalent.flatMap(d=>d.done).length?sum(prevEquivalent,'load'):null,pastMissing:sum(prevEquivalent,'missing'),
+        closed:closed.length,kcal:sum(closed,'kcal'),goal:sum(closed,'goal'),active:sum(rows.map(x=>x.nutrition),'exercise'),
+        est:estimated.length,balance:sum(estimated,'kcal')-sum(estimated,'cost'),sleep:sleep.length?(sleep.reduce((n,b)=>n+Number(b.well.sleep),0)/sleep.length).toFixed(1):null};
+    }
+    const sign19=n=>(n>0?'+':'')+Math.round(n);
+    function week19(day){
+      const w=report19(day),max=Math.max(1,...w.rows.map(x=>x.load));
+      const disciplines=[...new Set(w.done.map(x=>x.sport))];
+      openModal(`<div class="o18 stack18">${close18('Mi semana')}
+        <div class="row18"><button class="nav19" data-action="week19" data-day="${dates19(w.monday,-7)}">‹</button>
+        <span>${label19(w.monday)} – ${label19(w.days[6])}</span><button class="nav19" data-action="week19" data-day="${dates19(w.monday,7)}">›</button></div>
+        ${w.rows.some(x=>x.sym)?warning19():''}
+        <div class="panel18 stack18"><span class="caps18">Carga sRPE</span>${strip19(w)}
+        <div class="bars19">${w.rows.map((r,i)=>`<button data-action="day19" data-day="${r.day}" aria-label="${label19(r.day)}"><small>${r.done.length>r.missing?r.load:'–'}</small><i style="height:${Math.round(59*r.load/max)+2}px;opacity:${r.load?1:.3}"></i>${'LMXJVSD'[i]}</button>`).join('')}</div>
+        <small>Previo · ${w.past==null?'Sin datos comparables':w.past+' UA'+(w.pastMissing?' (parcial)':'')} · Mismos días de la semana anterior.</small>
+        <details><summary>Cómo leer la carga</summary><small>UA = minutos totales de clase, incluidas las pausas internas, × esfuerzo global de 0 a 10. Valora cada sesión por separado. Las previsiones y las sesiones sin RPE no suman carga. Una barra vacía no confirma descanso. No es una medida de seguridad ni una meta.</small></details></div>
+        <div class="panel18 stack18"><h3>Disciplinas y combate</h3>
+        ${disciplines.map(key=>{const group=w.done.filter(x=>x.sport===key);return `<div class="row18"><span>${E(sport18[key]?.[0])} × ${group.length}</span><small>${group.reduce((s,x)=>s+x.minutes,0)} min · ${group.reduce((s,x)=>s+x.minutes*(x.rpe||0),0)} UA${group.some(x=>x.rpe==null)?'*':''}</small></div>`}).join('')||'<small>Sin actividad registrada.</small>'}
+        ${w.missing?'<small>* Faltan valoraciones.</small>':''}
+        <small>${w.fight} sesiones de combate · ${w.rounds} rounds anotados en total · ${w.spar} de sparring · ${w.head} con golpes a la cabeza. Un cero puede significar falta de registro.</small></div>
+        <div class="panel18 stack18"><h3>Balance energético</h3>
+        <div class="row18"><span>Deporte · toda la semana</span><b>≈ ${w.active} kcal</b></div>
+        <small>Comidas completas · ${w.closed}/7 días. Se excluyen días abiertos o con cambios pendientes.</small>
+        ${w.closed?`<div class="row18"><span>Ingesta / meta</span><b>${w.kcal} / ${w.goal}</b></div><div class="row18">Frente a tu meta<b>${sign19(w.kcal-w.goal)} kcal</b></div>`:''}
+        <div class="row18">Balance estimado<b>${w.est?sign19(w.balance)+' kcal':'Sin estimación'}</b></div>
+        <small>Ingesta menos mantenimiento sin entrenamiento y gasto deportivo neto. Solo ${w.est} días cerrados con mantenimiento indicado. No equivale a la diferencia frente a la meta.</small>
+        ${w.rows.map(r=>`<button class="entry18 row18" data-action="closefood19" data-day="${r.day}"><span>${label19(r.day)}</span><small>${r.nutrition.changed?'Revisar cierre':r.nutrition.closed?r.nutrition.kcal+' kcal · Cerrado':r.nutrition.meals?'Cerrar día':'Sin cierre'}</small></button>`).join('')}</div>
+        <div class="panel18 stack18"><h3>Recuperación</h3><small>${w.sleep?'Sueño medio · '+w.sleep+' h':'Sin sueño registrado'} · ${w.rows.filter(x=>x.well).length}/7 días</small>
+        ${w.rows.filter(r=>r.day<=todayISO()).map(r=>`<button data-action="well19" data-day="${r.day}" class="entry18"><span>${label19(r.day)} · ${r.checks.length} controles</span><small>${r.well?'Sueño '+Number(r.well.sleep)+' h · Fatiga '+Number(r.well.tired)+'/10 · Dolor '+Number(r.well.sore)+'/10':'Sin registro al despertar'}</small></button>`).join('')}</div>
+        <details><summary>Referencias y límites</summary><p class="hint18">Las kcal y la carga muscular son orientativas. La carga sRPE se basa en tu percepción y no permite predecir lesiones.</p><p><a target="_blank" rel="noopener" class="accent18" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5673663/">Método sRPE ↗</a></p><p><a target="_blank" rel="noopener" class="accent18" href="https://www.cdc.gov/heads-up/response/index.html">CDC · Conmoción cerebral ↗</a></p></details>
+        <button data-action="day19" data-day="${day}">Volver a la agenda</button></div>`);
+    }
+
     function actForm18(id='',day=todayISO(),finish=false){
       const old=f18()[id]?.content||{}, sport=old.sport||'mma';
       const existing=!!old.sport,plan=finish?false:(old.plan??(day>todayISO()));
@@ -1277,21 +1489,21 @@
         <label>Disciplina<select id="sport18">${options(sport18,sport)}</select></label>
         <div class="pair18"><label>Fecha<input type="date" id="date18" required value="${E(day)}"></label><label>Estado<select id="plan18"><option value="done">Realizada</option><option value="plan" ${plan?'selected':''}>Prevista</option></select></label></div>
         <div class="pair18">${num18('min18','Total · min',old.minutes||60,1,1440)}${num18('rest18','Descansos · min',old.rest??10,0,1439)}</div>
-        ${slider18('eff18','Esfuerzo percibido',old.rpe||6,1)}
+        ${loadFields19({...old,sport,rpe:finish?null:old.rpe,clock:old.clock||''})}
         <label>Tipo de sesión<select id="kind18">${options(kinds18,old.kind)}</select></label>
         <details><summary>Detalles y peso de referencia</summary><div class="stack18" style="margin-top:12px">
         ${num18('kg18','Peso · kg',old.kg||weight18(day),1,500,.1)}
         <label>Zona principal opcional<select id="mus18"><option value="">Según disciplina</option>${MUSCLES.map(m=>`<option value="${m.id}" ${old.mus===m.id?'selected':''}>${E(m.label)}</option>`).join('')}</select></label>
         <label>Notas<textarea maxlength="350" id="notes18">${E(old.notes||'')}</textarea></label></div></details>
         <div id="estimate18" class="panel18"></div>
-        <small>El esfuerzo orienta el mapa de carga. Para una clase con sparring y técnica, registra cada bloque por separado si conoces los minutos. Para las kcal usamos la actividad, su tipo, los minutos activos y el peso. Evita registrar aquí una rutina ya guardada.</small>
+        <small>Si mezclas técnica y sparring en una clase, registra los rounds dentro de la sesión. No vuelvas a sumar ese tiempo. Las kcal son aproximadas.</small>
         <button class="primary18" data-action="saveact18" data-id="${E(id)}">Guardar actividad</button>
         ${existing?`<button class="hot18" data-action="remove18" data-id="${E(id)}">Eliminar registro</button>`:''}</div>`);
-      refresh18();
+      refresh18();preview19();
     }
     function inputs18(){
       const value=k=>by18(k+'18').value;
-      return {sport:value('sport'),day:value('date'),plan:value('plan')==='plan',minutes:+value('min'),rest:+value('rest'),kg:+value('kg'),mus:value('mus'),kind:value('kind'),notes:value('notes').slice(0,350),rpe:+value('eff')};
+      return {sport:value('sport'),day:value('date'),plan:value('plan')==='plan',minutes:+value('min'),rest:+value('rest'),kg:+value('kg'),mus:value('mus'),kind:value('kind'),notes:value('notes').slice(0,350),rpe:rpe19()};
     }
     function refresh18(){
       const x=inputs18();
@@ -1300,13 +1512,13 @@
       if(by18('kind18').selectedOptions[0]?.disabled){by18('kind18').value='general';x.kind='general'}
       by18('estimate18').textContent=x.minutes>x.rest&&x.rest>=0&&x.kg>0?`≈ ${energy18(x)} kcal activas · ${x.minutes-x.rest} min · ${x.kg} kg`:'Revisa duración, descansos y peso';
     }
-    function wellForm18(){
-      const w=wellness18()||{};
-      openModal(`<div class="o18 stack18">${close18('¿Cómo te sientes?')}<small>Opcional · Hoy</small>
+    function wellForm18(day=todayISO()){
+      const w=wellness18(day)||{};
+      openModal(`<div class="o18 stack18">${close18('¿Cómo te sientes?')}<small>Al despertar · ${label19(day)}</small>
         ${num18('sleep18','Horas de sueño',w.sleep??8,0,24,.25)}
         ${slider18('power18','Energía',w.power??7)}${slider18('tired18','Fatiga general',w.tired??4)}${slider18('sore18','Dolor muscular',w.sore??2)}
         <label>Molestias o comentarios<textarea id="ache18" maxlength="300" placeholder="Ej. hombro derecho">${E(w.ache||'')}</textarea></label>
-        <button class="primary18" data-action="wellSave18">Guardar</button>
+        <button class="primary18" data-action="wellSave18" data-day="${day}">Guardar</button>
         <button data-action="close-modal">Omitir por hoy</button></div>`);
     }
     // Registro de fuerza y fatiga: la actividad externa no genera series ficticias.
@@ -1338,7 +1550,7 @@
         const ts=Math.min(now,Date.parse(x.day+'T'+(x.time||'12:00:00'))),min=x.minutes-x.rest;
         const areas=x.mus?[x.mus]:sport18[x.sport][2].split(' ');
         if(x.day>todayISO())continue;
-        for(const m of areas)contribute(m,ts,sport18[x.sport][0],min*x.rpe/120,'minutes',min);
+        for(const m of areas)contribute(m,ts,sport18[x.sport][0],min*(x.rpe??0)/120,'minutes',min);
       }
       return stats;
     }
@@ -1422,6 +1634,7 @@
       const todayText=new Date().toLocaleDateString('es-PE',{weekday:'long',day:'numeric',month:'long'});
       return `<div class="o18 stack18">
         <div><h2>${name?'Hola, '+E(name):'Tu día'}</h2><small style="margin-top:5px">${todayText.charAt(0).toUpperCase()+todayText.slice(1)}</small></div>
+        ${banner19()}
         <div class="hero18">
           <svg viewBox="0 0 120 150" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
             <g stroke-opacity=".25">${[53,45,37].map(r=>`<path d="M60 75 m0 -${r} l${r*.707} ${r*.293} ${r*.293} ${r*.707} -${r*.293} ${r*.707} -${r*.707} ${r*.293} -${r*.707} -${r*.293} -${r*.293} -${r*.707} ${r*.293} -${r*.707}Z"/>`).join('')}</g>
@@ -1435,14 +1648,14 @@
         </div>
         ${ok&&!on?'<button class="compact18" data-action="open-smart-gen">Generar otra rutina con mi equipo</button>':''}
         <button class="panel18 row18" data-action="act18"><span>⊕ &nbsp; Registrar actividad</span><span class="accent18">›</span></button>
-        ${b.entries.filter(x=>x.plan).map(x=>`<button class="row18 panel18" data-action="done18" data-id="${x.id}"><span>${sport18[x.sport][0]} · ${x.minutes} min</span><span class="accent18">Completar</span></button>`).join('')}
+        ${!active19(day)?b.entries.filter(x=>x.plan).map(x=>`<button class="row18 panel18" data-action="done18" data-id="${x.id}"><span>${sport18[x.sport][0]} · ${x.minutes} min</span><span class="accent18">Completar</span></button>`).join(''):''}
         <button data-action="todayFood18" class="panel18 row18" style="justify-content:flex-start;gap:18px;text-align:left"><div class="ring18" style="--pct:${pct}%"><b>${pct}%</b></div><div><small>Nutrición · ${b.dynamic?'Dinámico':'Clásico'}</small><h3>${food} / ${b.goal} kcal</h3><small>${Math.abs(b.goal-food)} kcal ${food>b.goal?'sobre la meta':'restantes'}</small></div></button>
-        <button data-action="well18" class="panel18 row18" style="text-align:left"><div>☾ &nbsp; ${w?'Tu recuperación':'¿Cómo te sientes?'}${w?`<small>${w.sleep} h de sueño · Energía ${w.power}/10 · Fatiga ${w.tired}/10</small>`:''}</div><span class="accent18">›</span></button>
+        <button data-action="well19" class="panel18 row18" style="text-align:left"><div>☾ &nbsp; ${w?'Tu recuperación':'¿Cómo te sientes?'}${w?`<small>${w.sleep} h de sueño · Energía ${w.power}/10 · Fatiga ${w.tired}/10</small>`:''}</div><span class="accent18">›</span></button>
         <button class="row18 panel18" data-action="goto-tab" data-tab="progreso"><span>Mapa muscular</span><span class="accent18">Explorar ›</span></button>
       </div>`;
     }
     function log18(x){
-      return `<div class="row18"><button class="row18 entry18" data-action="act18" data-id="${x.id}"><span>${sport18[x.sport][0]}<small>${E(x.day)} · ${x.minutes} min · ${x.plan?'Prevista':'Esfuerzo '+x.rpe+'/10'}</small></span><span class="hot18">≈ ${energy18(x)} kcal</span></button>
+      return `<div class="row18"><button class="row18 entry18" data-action="act18" data-id="${x.id}"><span>${sport18[x.sport][0]}<small>${E(x.day)} ${E(x.clock||'')} · ${x.minutes} min · ${x.plan?'Prevista':x.rpe==null?'RPE pendiente':'RPE '+x.rpe+' · '+x.minutes*x.rpe+' UA'}</small></span><span class="hot18">≈ ${energy18(x)} kcal</span></button>
       ${x.plan?`<button class="compact18" data-action="done18" data-id="${x.id}">Completar</button>`:''}</div>`;
     }
     function energyCard18(day,b){
@@ -1468,7 +1681,7 @@
     }
     function planLink18(){
       const plans=activities18(todayISO()).filter(x=>x.plan);
-      return plans.length?`<label class="o18">¿Corresponde a un plan de hoy?<select id="link18"><option value="">Sesión independiente</option>${plans.map(x=>`<option value="${x.id}">${sport18[x.sport][0]} · ${x.minutes} min</option>`).join('')}</select></label>`:'';
+      return plans.length?`<label class="o18">¿Corresponde a un plan de hoy?<select id="link18"><option value="">Sesión independiente</option>${plans.map(x=>`<option value="${x.id}">${E(x.clock||'Sin hora')} · ${sport18[x.sport][0]} ${E(x.room||'')} · ${x.minutes} min</option>`).join('')}</select></label>`:'';
     }
 
     function getHeatColor(eff) {
@@ -1883,6 +2096,7 @@
       const visibleTpls = state.templates.filter(t => state.templateFilter === 'Todas' || t.etiqueta === state.templateFilter);
       return `
         <section class="o18 stack18"><h2>Entrenar</h2><button data-action="act18" class="row18 panel18"><span>⊕ &nbsp; Registrar actividad</span><span class="accent18">›</span></button></section>
+        <div class="o18 pair18"><button class="panel18" data-action="day19">Agenda diaria</button><button class="panel18" data-action="week19">Mi semana</button></div>
         <div class="flex items-center justify-between gap-2">
           <div><h2 class="text-base font-bold">Mis plantillas</h2><p class="text-xs text-[#94A3B8]">Sin límites · ${escapeHtml(profile.nombre)}</p></div>
           <button type="button" data-action="open-new-tpl" class="btn-accent px-3 py-2 text-xs flex items-center gap-1.5 shrink-0"><i data-lucide="plus" class="w-4 h-4"></i> Nueva</button>
@@ -2137,6 +2351,7 @@
           ` : ''}
         </section>
 
+        <div class="o18 panel18 stack18"><div class="pair18"><button class="btn-ghost" data-action="week19" data-day="${dateStr}">Mi semana</button><button class="primary18" data-action="closefood19" data-day="${dateStr}">${food19(dateStr).closed?'Ver cierre':'Cerrar comidas'}</button></div><small>${food19(dateStr).changed?'Hay cambios en tus comidas. Actualiza el cierre para incluir el día.':'Confirma tu ingesta al terminar el día para incluirla en el balance semanal.'}</small></div>
         ${energyCard18(dateStr,b)}
         <div class="space-y-2.5">
           ${MEAL_BLOCKS.map(block => {
@@ -2196,6 +2411,7 @@
       const mmaLogs = state.sessions.filter(s => (s.notas_mma || '').trim() || (s.molestias || '').trim());
 
       return `
+        <div class="o18 pair18"><button data-action="week19" class="primary18">Carga semanal</button><button class="btn-ghost" data-action="day19">Agenda</button></div>
         ${map18()}${history18()}
         <section class="card p-4 space-y-2"><h2 class="font-bold text-sm">Historial de entrenamiento</h2>
         <p class="sync17 text-xs text-sky-300">${escapeHtml(syncMessage)}</p>
@@ -2259,6 +2475,7 @@
 
       return `
         ${themeCard18()}
+        <section class="o18 panel18 stack18"><div class="row18"><h3>Modo campamento</h3><button class="compact18" data-action="camp19">Configurar</button></div><small>${camp19().enabled?E(camp19().start)+' → '+E(camp19().end):'Desactivado · Agenda y carga disponibles todo el año'}</small></section>
         <!-- CUENTA MULTIUSUARIO SUPABASE -->
         <section class="card p-4 space-y-3 border-[#E63946]/35">
           <div class="flex items-center justify-between">
@@ -2269,8 +2486,8 @@
             <span class="text-[10px] px-2 py-0.5 rounded-full ${state.supabase.accessToken ? 'bg-emerald-500/15 text-emerald-400' : 'bg-[#1F242D] text-[#94A3B8]'}">${state.supabase.accessToken ? 'Cuenta' : 'Local'}</span>
           </div>
           <p class="sync17 text-xs text-sky-300">${escapeHtml(syncMessage)}</p>
-          <p class="text-xs text-slate-400">Se sincronizan entrenamientos, actividad, recuperación y configuración dinámica. El tema y los perfiles de equipo permanecen en este dispositivo.</p>
-          <button data-action="reload-app" class="btn-ghost w-full py-2 text-xs">Recargar desde GitHub · v1.8</button>
+          <p class="text-xs text-slate-400">Se sincronizan entrenamientos, agenda, recuperación, configuración dinámica y cierres de comidas. El tema, el equipo y el detalle del diario alimentario se consultan en este dispositivo.</p>
+          <button data-action="reload-app" class="btn-ghost w-full py-2 text-xs">Recargar desde GitHub · v1.9</button>
           <button data-action="sync17" class="btn-ghost w-full py-2 text-xs">Sincronizar entrenamientos</button>
           <button data-action="import17" class="btn-ghost w-full py-2 text-xs">Importar entrenamientos y diario de un respaldo JSON</button><input hidden type="file" id="backup17" accept=".json,application/json">
           <div class="grid grid-cols-2 gap-2">
@@ -3123,7 +3340,10 @@
     function openFinishSessionModal() {
       const ses = state.activeSession; if(!ses)return; const dur = Math.floor((Date.now() - ses.startTs) / 1000);
       let count = 0, vol = 0; ses.items.forEach(it => it.sets.forEach(st => { if (st.completada) { count++; vol += (parseFloat(st.peso_kg)||0)*(parseInt(st.reps)||0); } }));
-      openModal(`<div class="space-y-3.5"><div class="flex items-center justify-between"><h3 class="text-sm font-bold">Finalizar entrenamiento</h3><button type="button" data-action="close-modal" class="text-[#94A3B8]"><i data-lucide="x" class="w-5 h-5"></i></button></div><div class="grid grid-cols-3 gap-2 text-center"><div class="card-elev p-2.5"><div class="text-[10px] text-[#94A3B8]">Tiempo</div><div class="text-sm font-mono font-bold">${formatMMSS(dur)}</div></div><div class="card-elev p-2.5"><div class="text-[10px] text-[#94A3B8]">Series</div><div class="text-sm font-mono font-bold">${count}</div></div><div class="card-elev p-2.5"><div class="text-[10px] text-[#94A3B8]">Volumen</div><div class="text-sm font-mono font-bold">${Math.round(vol)} kg</div></div></div>${planLink18()}<input type="text" id="fin-notas" class="w-full" placeholder="Notas MMA / Técnica (opcional)"><input type="text" id="fin-molestias" class="w-full" placeholder="Molestias o golpes (opcional)"><button type="button" data-action="confirm-finish-session" class="btn-accent w-full py-2.5 text-sm">Guardar sesión</button></div>`);
+      const finished=ses.items.flatMap(it=>it.sets.filter(st=>st.completada).map(st=>({...st,ejercicio_id:it.ejercicio_id})));
+      const defaults=defaultLive19(finished,ses.startTs,dur);
+      openModal(`<div class="space-y-3.5"><div class="flex items-center justify-between"><h3 class="text-sm font-bold">Finalizar entrenamiento</h3><button type="button" data-action="close-modal" class="text-[#94A3B8]"><i data-lucide="x" class="w-5 h-5"></i></button></div><div class="grid grid-cols-3 gap-2 text-center"><div class="card-elev p-2.5"><div class="text-[10px] text-[#94A3B8]">Tiempo</div><div class="text-sm font-mono font-bold">${formatMMSS(dur)}</div></div><div class="card-elev p-2.5"><div class="text-[10px] text-[#94A3B8]">Series</div><div class="text-sm font-mono font-bold">${count}</div></div><div class="card-elev p-2.5"><div class="text-[10px] text-[#94A3B8]">Volumen</div><div class="text-sm font-mono font-bold">${Math.round(vol)} kg</div></div></div>${planLink18()}${loadFields19(defaults,true)}<input type="text" id="fin-notas" class="w-full" placeholder="Notas MMA / Técnica (opcional)"><input type="text" id="fin-molestias" class="w-full" placeholder="Molestias o golpes (opcional)"><button type="button" data-action="confirm-finish-session" class="btn-accent w-full py-2.5 text-sm">Guardar sesión</button></div>`);
+      preview19();
     }
     function syncTplDraftInputs() {
       const d = window.__tplDraft; if (!d) return;
@@ -3300,7 +3520,12 @@
       state.activeTab = 'sesion_vivo'; requestWakeLock(); saveState(); render();
     }
     function startTimer(sec, label = 'Descanso', mode = 'rest') { state.restTimer = { active: true, mode, endTs: Date.now() + sec * 1000, totalSec: sec, label }; render(); }
+    let currentDay19=todayISO();
     function updateTimersTick() {
+      if(currentDay19!==todayISO()&&!document.querySelector('#modal-root *')){
+        if(state.nutriDate===currentDay19)state.nutriDate=todayISO();
+        currentDay19=todayISO();if(!state.activeSession)render();
+      }
       if (state.activeSession) {
         const elapsed = Math.floor((Date.now() - state.activeSession.startTs) / 1000);
         const el = document.getElementById('live-elapsed'); if (el) el.textContent = formatMMSS(elapsed);
@@ -3339,6 +3564,45 @@
 
       const key18=btn.dataset.id;
       if(act==='theme18'&&Object.hasOwn(THEMES18,key18)){state.theme18=key18;saveState();render();return}
+      const d19=btn.dataset.day||todayISO();
+      if(act==='camp19'){campSettings19();return}
+      if(act==='savecamp19'){
+        const start=by18('from19').value,end=by18('to19').value;
+        if(!start||!end||end<start){showToast('Revisa las fechas');return}
+        record18('pref-camp19',{start,end,enabled:by18('campOn19').checked});commit18('Campamento actualizado');return;
+      }
+      if(act==='week19'){week19(d19);return}
+      if(act==='day19'){daily19(d19);return}
+      if(act==='well19'){recovery19(d19);return}
+      if(act==='check19'){checkForm19(d19,key18);return}
+      if(act==='savecheck19'){
+        const clock=by18('timecheck19').value;
+        if(!clock){showToast('Indica la hora');return}
+        record18(key18||'pref-check-'+crypto.randomUUID(),{day:d19,clock,power:+by18('power18').value,tired:+by18('tired18').value,sore:+by18('sore18').value,note:by18('note19').value});
+        commit18('Control guardado');recovery19(d19);return;
+      }
+      if(act==='live19'){
+        const s=state.sessions.find(x=>getSession19(x)===key18);if(!s)return;
+        const x=live19(s);
+        openModal(`<div class="o18 stack18">${close18('Detalles de sesión')}<small>${E(x.title)} · ${label19(x.day)}</small>${loadFields19(x,true)}
+        <small>La duración ajustada se usa para la carga. El temporizador original y la estimación de kcal se conservan. Puedes corregir las kcal en Nutrición.</small>
+        <button data-action="savelive19" data-id="${key18}" class="primary18">Guardar valoración</button></div>`);preview19();return
+      }
+      if(act==='savelive19'){
+        const s=state.sessions.find(x=>getSession19(x)===key18);if(!s||!by18('dur19').reportValidity())return;
+        const minutes=Number(by18('dur19').value),a=details19(minutes);if(!a)return;
+        record18(key18,{...a,sport:by18('sport19').value,minutes});commit18('Carga actualizada');daily19(sessionDay18(s));return;
+      }
+      if(act==='closefood19'){closeFood19(d19);return}
+      if(act==='reopen19'){record18('pref-day-'+d19,{closed:false});commit18('Día reabierto');return}
+      if(act==='seal19'){
+        if(!by18('maint19').reportValidity())return;
+        const b=budget18(d19),count=state.foodLogs.filter(m=>m.fecha_dia===d19).length;
+        if(d19>todayISO()||!count)return;
+        record18('pref-day-'+d19,{closed:true,base:b.base,dynamic:b.dynamic,count,kcal:Math.round(getDailyNutritionTotals(d19).kcal),maintenance:+by18('maint19').value||null});
+        commit18('Día confirmado');week19(d19);return
+      }
+
       if(act==='todayFood18'){state.nutriDate=todayISO();state.activeTab='nutricion';render();return}
       if(act==='mode18'){
         if(key18==='dynamic'){dynamic18();return}
@@ -3356,21 +3620,26 @@
       if(act==='saveact18'){
         const x=inputs18();
         if(!['date','min','rest','kg'].every(k=>by18(k+'18').checkValidity())||x.rest>=x.minutes){showToast('Revisa fecha, minutos, pausas y peso');return}
+        const extra=details19(x.minutes,x.rest,x.plan);if(!extra)return;
+        Object.assign(x,extra);
+        if(!x.plan&&x.sym&&!confirm('Suspende el entrenamiento y busca evaluación médica. No vuelvas hoy ni sin autorización médica. ¿Guardar este aviso en tu diario?'))return;
+        if(collision19(x.day,x,key18)&&!confirm('El horario coincide con otro registro. Si es la misma clase, cancela y completa el plan desde Agenda. ¿Guardar de todos modos?'))return;
         if(!x.plan&&x.day>todayISO()){showToast('Para fechas futuras selecciona Prevista');return}
         if(!x.plan&&x.minutes-x.rest>=180&&!confirm('En sesiones largas la estimación es muy incierta. ¿Guardar este bloque? Puedes separar las distintas disciplinas y pausas para mejorar el registro.'))return;
-        if(!x.plan&&!key18){
-          const planned=activities18(x.day).find(a=>a.sport===x.sport&&a.plan);
-          if(planned&&confirm('Ya hay un plan para esta disciplina. ¿Marcarlo como realizado con estos datos?')){x.id=planned.id}
-        }
-        if(!x.plan&&activities18(x.day).some(a=>a.id!==key18&&!a.plan&&a.sport===x.sport&&a.minutes===x.minutes)&&!confirm('Ya tienes una actividad similar. ¿Registrar otra?'))return;
-        x.time=x.day===todayISO()?new Date().toTimeString().slice(0,8):'12:00:00';
-        record18(key18||x.id||'act-'+crypto.randomUUID(),x);if(state.activeTab==='nutricion')state.nutriDate=x.day;commit18(x.plan?'Plan guardado':'Actividad guardada');return
+        if(!x.plan&&!key18&&!x.clock&&activities18(x.day).some(a=>!a.plan&&a.sport===x.sport&&a.minutes===x.minutes)&&!confirm('Ya registraste una sesión similar. ¿Es otra clase?'))return;
+        x.time=x.clock?x.clock+':00':(x.day===todayISO()?clock19(Date.now())+':00':'12:00:00');
+
+
+
+
+
+        record18(key18||'act-'+crypto.randomUUID(),x);if(state.activeTab==='nutricion')state.nutriDate=x.day;commit18(x.plan?'Plan guardado':'Actividad guardada');return
       }
-      if(act==='well18'){wellForm18();return}
+      if(act==='well18'){wellForm18(d19);return}
       if(act==='wellSave18'){
         if(!by18('sleep18').reportValidity())return;
         const num=k=>Number(by18(k+'18').value);
-        record18('well-'+todayISO(),{sleep:num('sleep'),power:num('power'),tired:num('tired'),sore:num('sore'),ache:by18('ache18').value.slice(0,300)});
+        record18('well-'+d19,{sleep:num('sleep'),power:num('power'),tired:num('tired'),sore:num('sore'),ache:by18('ache18').value.slice(0,300)});
         commit18('Registro diario guardado');return;
       }
       if(act==='correct18'){
@@ -3498,14 +3767,14 @@
         const f = getFood(foodModalState.selectedFoodId); const gVal = parseFloat(document.getElementById('fm-grams')?.value) || foodModalState.grams || 100;
         if (!f) return;
         const entry = { id:'fl_'+Date.now(), fecha_dia:state.nutriDate, bloque:foodModalState.block, nombre:f.nombre, alimento_id:f.id, gramos:gVal, porcion_label:`${gVal} g`, kcal:Math.round(f.kcal_100g*gVal/100), proteina_g:Math.round(f.prot_100g*gVal/10)/10, carbos_g:Math.round(f.carb_100g*gVal/10)/10, grasas_g:Math.round(f.grasa_100g*gVal/10)/10 };
-        state.foodLogs.unshift(entry); saveState(); closeModal(); render(); showToast(`+${entry.kcal} kcal`);
+        state.foodLogs.unshift(entry); invalidate19(state.nutriDate);saveState(); closeModal(); render(); showToast(`+${entry.kcal} kcal`);
         supabasePost('registro_comidas', { fecha_dia:entry.fecha_dia, bloque:entry.bloque, nombre:entry.nombre, alimento_id:entry.alimento_id, gramos:entry.gramos, porcion_label:entry.porcion_label, kcal:entry.kcal, proteina_g:entry.proteina_g, carbos_g:entry.carbos_g, grasas_g:entry.grasas_g, es_entrada_rapida:false });
         return;
       }
       if (act === 'apply-combo') {
         const cb = state.combos.find(c => c.id === btn.dataset.id); if (!cb) return;
         cb.items.forEach((it, idx) => { const f = getFood(it.alimento_id); if (!f) return; state.foodLogs.unshift({ id:'fl_'+Date.now()+'_'+idx, fecha_dia:state.nutriDate, bloque:foodModalState.block, nombre:f.nombre, alimento_id:f.id, gramos:it.gramos, porcion_label:`${it.gramos} g`, kcal:Math.round(f.kcal_100g*it.gramos/100), proteina_g:Math.round(f.prot_100g*it.gramos/10)/10, carbos_g:Math.round(f.carb_100g*it.gramos/10)/10, grasas_g:Math.round(f.grasa_100g*it.gramos/10)/10 }); });
-        saveState(); closeModal(); render(); showToast(`Combo "${cb.nombre}" añadido`); return;
+        invalidate19(state.nutriDate);saveState(); closeModal(); render(); showToast(`Combo "${cb.nombre}" añadido`); return;
       }
       if (act === 'start-camera-scan') { startCameraBarcodeScan(); return; }
       if (act === 'stop-camera-scan') { stopBarcodeCamera(); return; }
@@ -3533,10 +3802,15 @@
       }
       if (act === 'confirm-quick-add') {
         const kcal = parseFloat(document.getElementById('qa-kcal').value) || 0; if (kcal <= 0) { showToast('Ingresa calorías'); return; }
-        state.foodLogs.unshift({ id:'fl_'+Date.now(), fecha_dia:state.nutriDate, bloque:foodModalState.block, nombre:(document.getElementById('qa-name').value||'').trim()||'Comida rápida', alimento_id:null, gramos:0, porcion_label:'Manual', kcal, proteina_g:parseFloat(document.getElementById('qa-prot').value)||0, carbos_g:parseFloat(document.getElementById('qa-carb').value)||0, grasas_g:parseFloat(document.getElementById('qa-fat').value)||0 });
+        invalidate19(state.nutriDate);state.foodLogs.unshift({ id:'fl_'+Date.now(), fecha_dia:state.nutriDate, bloque:foodModalState.block, nombre:(document.getElementById('qa-name').value||'').trim()||'Comida rápida', alimento_id:null, gramos:0, porcion_label:'Manual', kcal, proteina_g:parseFloat(document.getElementById('qa-prot').value)||0, carbos_g:parseFloat(document.getElementById('qa-carb').value)||0, grasas_g:parseFloat(document.getElementById('qa-fat').value)||0 });
         saveState(); closeModal(); render(); showToast(`+${kcal} kcal`); return;
       }
-      if (act === 'del-food-log') { state.foodLogs = state.foodLogs.filter(x => x.id !== btn.dataset.id); saveState(); render(); return; }
+      if (act === 'del-food-log') {
+        const date=state.foodLogs.find(x=>x.id===btn.dataset.id)?.fecha_dia;
+        state.foodLogs=state.foodLogs.filter(x=>x.id!==btn.dataset.id);
+        if(date)invalidate19(date);
+        saveState();render();return;
+      }
       if (act === 'add-water') { const d = state.nutriDate; if (!state.waterLogs[d]) state.waterLogs[d] = {agua_ml:0,suplementos_marcados:[]}; state.waterLogs[d].agua_ml += parseInt(btn.dataset.ml)||250; saveState(); render(); return; }
       if (act === 'toggle-supp') { const d = state.nutriDate; if (!state.waterLogs[d]) state.waterLogs[d] = {agua_ml:0,suplementos_marcados:[]}; const a = state.waterLogs[d].suplementos_marcados; const v = btn.dataset.val; state.waterLogs[d].suplementos_marcados = a.includes(v) ? a.filter(x=>x!==v) : [...a,v]; saveState(); render(); return; }
       if (act === 'open-weight-modal') { openWeightModal(); return; }
@@ -3715,6 +3989,10 @@
         ses.items.forEach(it => { const ex = getExercise(it.ejercicio_id); it.sets.forEach((st, i) => { if (st.completada) { vol += (parseFloat(st.peso_kg)||0)*(parseInt(st.reps)||0); series.push({ ejercicio_id:it.ejercicio_id, ejercicio_nombre:ex?ex.nombre:it.ejercicio_id, orden_serie:i+1, peso_kg:parseFloat(st.peso_kg)||0, reps:parseInt(st.reps)||0, segundos:parseInt(st.segundos)||0, rounds:parseInt(st.rounds)||0, rpe:st.rpe||null, superserie_grupo:it.superserie||null, completada:true }); } }); });
         if(!series.length&&!confirm('No hay series marcadas. ¿Guardar solo el tiempo y las notas?'))return;
         const rec = { id:'ses_'+Date.now(), plantilla_id:ses.plantillaId, plantilla_nombre:ses.nombre, perfil_equipo_id:ses.perfilId, fecha:new Date().toISOString(), duracion_seg:dur, volumen_total_kg:vol, notas_mma:document.getElementById('fin-notas')?.value||'', molestias:document.getElementById('fin-molestias')?.value||'', series };
+        if(!by18('dur19').reportValidity())return;
+        const minutes=Number(by18('dur19').value),data=details19(minutes);if(!data)return;
+        if(collision19(todayISO(),{clock:data.clock,minutes},by18('link18')?.value)&&!confirm('Coincide con un registro. Vincula el plan correspondiente o evita duplicar la misma clase. ¿Guardar como otra sesión?'))return;
+        record18(getSession19(rec),{...data,sport:by18('sport19').value,minutes});
         const linked=by18('link18')?.value;
         if(linked&&f18()[linked]?.content.plan)record18(linked,{removed:true,completed:rec.fecha});
         const estimate=auto18(rec);
@@ -3742,11 +4020,14 @@
         if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url)||!key||key.startsWith('sb_secret_')){showToast('Usa la URL del proyecto y la clave pública');return}
         Object.assign(state.supabase,{url,anonKey:key});saveState();closeModal();render();return;
       }
-      if (act === 'export-json') { const blob = new Blob([JSON.stringify({...state,supabase:undefined,owner17:state.supabase.userId},null,2)], {type:'application/json'}); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'OctoFit_1.8_backup.json'; a.click(); showToast('Respaldo descargado'); return; }
+      if (act === 'export-json') { const blob = new Blob([JSON.stringify({...state,supabase:undefined,owner17:state.supabase.userId},null,2)], {type:'application/json'}); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'OctoFit_1.9_backup.json'; a.click(); showToast('Respaldo descargado'); return; }
     });
 
     document.addEventListener('change', async e => {
       const el=e.target;
+      if(el.id==='pick19'&&el.value){daily19(el.value);return}
+      if(el.id==='sport18'||el.id==='sport19')by18('fight19').open=isFight19(el.value);
+      if(['sym19','rpe19','plan18'].includes(el.id))preview19();
       if(el.id==='days18'){state.mapDays=Number(el.value);render();return}
       if(el.id==='select18'){state.selectedMuscle=el.value;render();return}
       if(el.id==='date18'){
@@ -3778,6 +4059,7 @@
     });
 
     document.addEventListener('input', e => {
+      if(['sym19','rpe19','min18','dur19','plan18'].includes(e.target.id))preview19();
       if(e.target.dataset.rating){e.target.previousElementSibling.textContent=e.target.value+'/10';return}
       if(['min18','rest18','kg18'].includes(e.target.id)){refresh18();return}
       if (e.target.id === 'ex-picker-search') { exPickerState.query = e.target.value; renderExercisePickerModal(); return; }
